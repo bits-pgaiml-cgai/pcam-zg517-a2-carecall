@@ -1,2 +1,80 @@
 # pcam-zg517-a2-carecall
-BITS PGAIML PCAMZG517 Conversational Gen AI Mini Project 2: CareCall Emotion-Aware Helpdesk (Variant 31, 2025paml586)
+
+**BITS Pilani WILP · PGAIML · PCAMZG517 Conversational Generative AI**  
+**Mini Project 2 · Variant 31 · Individual**  
+**Domain:** CareCall — Emotion-Aware Helpdesk  
+
+**Author:** Venkata Srinivasa Rao Tunuguntla (`venkat-tunuguntla`)  
+**Student ID:** `2025paml586`  
+**GitHub:** [bits-pgaiml-cgai/pcam-zg517-a2-carecall](https://github.com/bits-pgaiml-cgai/pcam-zg517-a2-carecall)
+
+CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and shares an error screenshot. The bot hears (VAD → ASR), sees (CLIP triage → VLM), reasons with an open-weight LLM in a ReAct tool loop, grounds every claim in evidence, repairs low-confidence inputs, applies responsible-AI rails, and replies by voice (TTS) plus on-screen detail. A speech-emotion model (e.g. emotion2vec) drives escalation when distress is high.
+
+## Variant
+
+| Item | Value |
+|------|--------|
+| Variant # | 31 |
+| Name | CareCall Emotion-Aware Helpdesk |
+| User / inputs | Customer; voice call + error screenshot |
+| Languages | **English + Telugu** (code-mixed supported) |
+| Suggested tools | `lookup_order(order_id)`, `create_ticket(issue)`, `escalate_to_human(reason)` |
+| Extra mandatory | Speech-emotion model driving escalation |
+| Optional dataset | RAVDESS (emotion probe / bias check) |
+| Compute | Free Google Colab (T4) or CPU laptop; 4-bit quantised models OK |
+
+## Mandatory open-weight stack (planned)
+
+| Role | Planned model (pin in notebook) |
+|------|----------------------------------|
+| LLM | Qwen2.5-7B-Instruct (4-bit) or Llama-3.2-3B-Instruct |
+| VLM | Qwen2.5-VL-3B-Instruct |
+| Image–text | CLIP ViT-B/32 |
+| ASR | Whisper small (+ language set/detect for `en` / `te`) |
+| VAD | Silero VAD |
+| TTS | MMS-TTS / Piper (EN) + Indic TTS path for Telugu |
+| Emotion | emotion2vec (or equivalent open-weight SER) |
+
+Exact names and versions are pinned in the Colab notebook and reported in D2.
+
+## Six conversation behaviours
+
+1. **Hear** — VAD → ASR → transcript logged with confidence  
+2. **See** — CLIP triage → VLM describe-then-answer over screenshot  
+3. **Act** — ≥3 schema-valid tools; ≥1 multi-step ReAct task; emotion-driven escalate  
+4. **Ground** — claims cite bbox / transcript span / order record  
+5. **Repair** — ≥2 paths (e.g. low ASR → confirm; blurry screenshot → retake guidance)  
+6. **Reply** — short spoken gist (TTS) + screen details (marked image / steps / table)
+
+## Where to run
+
+| Environment | How |
+|-------------|-----|
+| **Google Colab (graded path)** | Open `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb` → Runtime → Run all |
+| **Local Windows (dev)** | `powershell -ExecutionPolicy Bypass -File scripts\local_windows_bootstrap.ps1` |
+
+```bash
+git clone https://github.com/bits-pgaiml-cgai/pcam-zg517-a2-carecall.git
+cd pcam-zg517-a2-carecall
+```
+
+## Repo map
+
+| Path | Purpose |
+|------|---------|
+| `notebooks/` | End-to-end Colab notebook (D1) |
+| `docs/ARCHITECTURE.md` | Architecture design + Mermaid source (D6) |
+| `src/` | Pipeline modules, tools, guardrails, emotion |
+| `data/` | Mock orders/tickets + sample inputs (no real PII) |
+| `tests/` | Unit tests for schemas, rails, tools |
+| `results/` | Eval tables, attack suite, latency |
+| `logs/` | PII-redacted JSON turn traces (D4) |
+| `scripts/` | Bootstrap / packaging helpers |
+
+## Deliverables (LMS ZIP)
+
+Submit `MP2_V31_2025paml586.zip` containing D1–D5; keep D6 editable source in `docs/`.
+
+## Licence / ethics
+
+No real customer PII. Use synthetic screenshots, consented recordings, or public datasets (cite licences). Faces, names, phones, and account numbers are redacted in logs and screenshots.

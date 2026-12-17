@@ -1,0 +1,26 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "status": "payment_failed",
+    "items": ["Wireless mouse", "USB-C hub"],
+    "amount_inr": 2499,
+    "currency": "INR",
+    "customer_mask": "U-***586"
+  },
+  {
+    "order_id": "ORD-2044",
+    "status": "shipped",
+    "items": ["Laptop sleeve"],
+    "amount_inr": 899,
+    "currency": "INR",
+    "customer_mask": "U-***210"
+  },
+  {
+    "order_id": "ORD-3310",
+    "status": "delivered",
+    "items": ["Keyboard"],
+    "amount_inr": 3499,
+    "currency": "INR",
+    "customer_mask": "U-***077"
+  }
+]
