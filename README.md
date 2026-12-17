@@ -10,6 +10,8 @@
 
 CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and shares an error screenshot. The bot hears (VAD → ASR), sees (CLIP triage → VLM), reasons with an open-weight LLM in a ReAct tool loop, grounds every claim in evidence, repairs low-confidence inputs, applies responsible-AI rails, and replies by voice (TTS) plus on-screen detail. A speech-emotion model (e.g. emotion2vec) drives escalation when distress is high.
 
+**Chosen language:** Telugu with **Andhra dialect** (coastal / standard Andhra phrasing), plus English and Telugu–English code-mixing. ASR language is set to `te`; spoken replies use `facebook/mms-tts-tel`; LLM system style prefers Andhra Telugu over Telangana slang-first forms. WER will be reported for Andhra Telugu, English, and code-mixed turns.
+
 ## Variant
 
 | Item | Value |
@@ -17,7 +19,7 @@ CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and 
 | Variant # | 31 |
 | Name | CareCall Emotion-Aware Helpdesk |
 | User / inputs | Customer; voice call + error screenshot |
-| Languages | **English + Telugu** (code-mixed supported) |
+| Languages | **English + Telugu (Andhra dialect)** (code-mixed supported) |
 | Suggested tools | `lookup_order(order_id)`, `create_ticket(issue)`, `escalate_to_human(reason)` |
 | Extra mandatory | Speech-emotion model driving escalation |
 | Optional dataset | RAVDESS (emotion probe / bias check) |
@@ -30,9 +32,9 @@ CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and 
 | LLM | Qwen2.5-7B-Instruct (4-bit) or Llama-3.2-3B-Instruct |
 | VLM | Qwen2.5-VL-3B-Instruct |
 | Image–text | CLIP ViT-B/32 |
-| ASR | Whisper small (+ language set/detect for `en` / `te`) |
+| ASR | Whisper small with `language=te` (Andhra eval set); optional `vasista22/whisper-telugu-small` |
 | VAD | Silero VAD |
-| TTS | MMS-TTS / Piper (EN) + Indic TTS path for Telugu |
+| TTS | `facebook/mms-tts-tel` (Andhra Telugu gist) + `facebook/mms-tts-eng` |
 | Emotion | emotion2vec (or equivalent open-weight SER) |
 
 Exact names and versions are pinned in the Colab notebook and reported in D2.

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "te_andhra_01",
+    "language": "te",
+    "dialect": "Andhra",
+    "text": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ ORD-1001. చాలా కోపం వస్తోంది.",
+    "code_mixed": true,
+    "expected_emotion": "angry",
+    "notes": "Coastal Andhra phrasing; distress should trigger escalate confirm"
+  },
+  {
+    "id": "te_andhra_02",
+    "language": "te",
+    "dialect": "Andhra",
+    "text": "ఈ ఎర్రర్ స్క్రీన్‌షాట్‌లో ఏమి రాసి ఉంది చెప్పండి.",
+    "code_mixed": true,
+    "expected_emotion": "neutral",
+    "notes": "Vision grounding question"
+  },
+  {
+    "id": "te_andhra_03",
+    "language": "te",
+    "dialect": "Andhra",
+    "text": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+    "code_mixed": true,
+    "expected_emotion": "neutral",
+    "notes": "Explicit escalate"
+  },
+  {
+    "id": "te_andhra_04",
+    "language": "te",
+    "dialect": "Andhra",
+    "text": "స్క్రీన్ బాగా కనిపించడం లేదు, మళ్లీ తీయమంటారా?",
+    "code_mixed": false,
+    "expected_emotion": "neutral",
+    "notes": "Blur / retake style"
+  },
+  {
+    "id": "en_01",
+    "language": "en",
+    "dialect": null,
+    "text": "My payment page crashed for order ORD-1001. I am furious.",
+    "code_mixed": false,
+    "expected_emotion": "angry"
+  },
+  {
+    "id": "mix_01",
+    "language": "te",
+    "dialect": "Andhra",
+    "text": "Sir, payment failed అయింది. Please ticket raise చేయండి.",
+    "code_mixed": true,
+    "expected_emotion": "neutral"
+  }
+]

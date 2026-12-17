@@ -4,7 +4,7 @@ Student-owned design for Mini Project 2. The built system must match this diagra
 
 **Pipeline style:** cascaded voice (VAD → ASR → text) + cascaded vision (CLIP triage → VLM) bridged into a shared LLM ReAct core; TTS for spoken gist.
 
-**Languages:** English + Telugu (detect / user select; code-mixed ASR). Translation step (e.g. IndicTrans2 / NLLB) only if a role model lacks Telugu; cost reported in D2.
+**Languages:** English + **Telugu (Andhra dialect)** — detect / user select; code-mixed ASR. Default reply language is Andhra Telugu when Telugu script or code-mix is present. Translation step (e.g. IndicTrans2 / NLLB) only if a role model lacks Telugu; cost reported in D2. TTS uses `facebook/mms-tts-tel` for Telugu gist.
 
 ## Component diagram (Mermaid source for D6)
 
@@ -74,7 +74,7 @@ flowchart TB
 ## Design decisions (answered in report with measurements)
 
 1. Cascaded vs bridge vs native per modality — why for helpdesk screenshots + voice.
-2. Language handling — multilingual models vs translation; latency / WER cost.
+2. Language handling — Whisper `te` + MMS-TTS Telugu for Andhra dialect turns vs translation bridge; latency / WER cost by Andhra Telugu, English, code-mixed.
 3. CLIP triage on every image vs VLM-always — savings vs miss risk.
 4. Guardrail placement — before LLM, after tools, parallel.
 5. Which tools need explicit confirmation (`create_ticket`, `escalate_to_human`); which may run in parallel.
