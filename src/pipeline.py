@@ -26,9 +26,6 @@ from src.repair import (
 )
 
 
-ORDER_RE = re.compile(r"\bORD-[A-Z0-9]+\b")
-
-
 @dataclass
 class TurnTrace:
     transcript: str = ""
