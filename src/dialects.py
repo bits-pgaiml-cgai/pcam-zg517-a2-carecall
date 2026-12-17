@@ -30,7 +30,7 @@ TELUGU_DIALECTS: dict[str, TeluguDialect] = {
         common_name="Coastal Andhra",
         te_name="తీరాంధ్ర / కోస్తా ఆంధ్ర",
         iso_note="Central dialect; basis of modern standard Telugu",
-        districts_example=("Krishna", "Guntur", "East Godavari", "West Godavari", "Prakasam", "Nellore"),
+        districts_example=("Guntur", "Krishna", "East Godavari", "West Godavari"),
         style_en=(
             "Use clear coastal Andhra / standard Telugu. "
             "Prefer forms like చేస్తాను, చూడండి, ఉంది, వస్తోంది. Avoid heavy Telangana slang."

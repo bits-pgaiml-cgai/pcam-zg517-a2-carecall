@@ -6,11 +6,14 @@ import re
 
 from src.config import CHOSEN_DIALECT_ID, CHOSEN_LANGUAGE_NAME
 from src.dialects import (
-    detect_dialect,
     dialect_reply,
-    dialect_style_prompt,
     get_dialect,
     list_dialects,
+)
+from src.subdialects import (
+    list_subdialects,
+    resolve_variety,
+    variety_style_prompt,
 )
 
 TELUU_CHAR_RE = re.compile(r"[\u0C00-\u0C7F]")
@@ -22,8 +25,9 @@ Supported Telugu dialects (reply in the user's dialect when detected or selected
 2. Northern — Telangana
 3. Southern — Rayalaseema
 4. Eastern — North Andhra / Kalingandhra
-Default project preference: {get_dialect(CHOSEN_DIALECT_ID).common_name}.
-{dialect_style_prompt(CHOSEN_DIALECT_ID)}
+Default project preference: {get_dialect(CHOSEN_DIALECT_ID).common_name} (Guntur / Central standard-leaning).
+Also support district-level sub-dialects (Godavari, Nellore, Srikakulam, Hyderabad, Warangal, …).
+{variety_style_prompt(CHOSEN_DIALECT_ID, "guntur")}
 Keep spoken gist to at most two short sentences. Put numbers and tables on screen.
 If the user speaks English only, reply in English.
 Ground every factual claim in evidence (bbox, transcript span, or tool record id).
@@ -78,9 +82,20 @@ def asr_language_code(language: str) -> str:
     return "te" if language.startswith("te") else "en"
 
 
-def resolve_dialect(text: str, *, preferred: str | None = None) -> dict:
-    """If preferred is set for the session, use it; else detect from text cues."""
-    return detect_dialect(text, preferred=preferred)
+def resolve_dialect(
+    text: str,
+    *,
+    preferred: str | None = None,
+    preferred_subdialect: str | None = None,
+    preferred_district: str | None = None,
+) -> dict:
+    """Resolve parent dialect + district sub-dialect (preference or cues)."""
+    return resolve_variety(
+        text,
+        preferred_dialect=preferred,
+        preferred_subdialect=preferred_subdialect,
+        preferred_district=preferred_district,
+    )
 
 
 DIALECT_DEMO_UTTERANCES = [
@@ -152,7 +167,9 @@ __all__ = [
     "get_dialect",
     "is_code_mixed",
     "list_dialects",
+    "list_subdialects",
     "normalize_spoken_numbers",
     "reply",
     "resolve_dialect",
+    "variety_style_prompt",
 ]

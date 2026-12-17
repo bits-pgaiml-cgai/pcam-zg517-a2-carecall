@@ -12,16 +12,19 @@ CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and 
 
 **Chosen language:** Telugu + English (code-mixed supported).
 
-**Telugu dialects supported** (Wikipedia / Krishnamurti four-way split):
+**Telugu dialects supported** (Wikipedia / Krishnamurti four-way split), plus **district-level sub-dialects**:
 
-| Region | Dialect | Id |
-|--------|---------|-----|
-| Central | Coastal Andhra (default reply preference) | `coastal_andhra` |
-| Northern | Telangana | `telangana` |
-| Southern | Rayalaseema | `rayalaseema` |
-| Eastern | North Andhra / Kalingandhra | `north_andhra` |
+| Region | Dialect | Id | Example district sub-dialects |
+|--------|---------|-----|-------------------------------|
+| Central | Coastal Andhra (default) | `coastal_andhra` | Guntur, Krishna, Godavari |
+| Northern | Telangana | `telangana` | Hyderabad, Warangal, Karimnagar, Khammam, … |
+| Southern | Rayalaseema | `rayalaseema` | Kurnool, Kadapa, Chittoor, Anantapur, Nellore* |
+| Eastern | North Andhra / Kalingandhra | `north_andhra` | Visakhapatnam, Vizianagaram, Srikakulam |
 
-Dialect is selected by the user/session or detected from lexical cues (`src/dialects.py`). ASR uses `language=te`; TTS uses `facebook/mms-tts-tel`. WER / bias probes report per dialect, English, and code-mixed turns.
+\*Nellore–Prakasam are geographically coastal but often grouped with the Southern dialect area (LDC Appen).
+
+Full district map: `src/subdialects.py` and `data/telugu_district_subdialects.json`.  
+Select via `dialect_id` / `subdialect_id` / `district`, or detect from cues. Canned replies use the **parent** dialect overlay; LLM style prompt includes the district sub-dialect. ASR `te` + TTS `facebook/mms-tts-tel`. WER / bias probes can slice by dialect and sub-dialect.
 
 ## Variant
 

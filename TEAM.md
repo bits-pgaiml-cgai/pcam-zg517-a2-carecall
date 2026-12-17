@@ -14,7 +14,7 @@
 | Repo | [pcam-zg517-a2-carecall](https://github.com/bits-pgaiml-cgai/pcam-zg517-a2-carecall) |
 | Variant | 31 · CareCall Emotion-Aware Helpdesk |
 | Chosen language | **Telugu** (+ English; code-mixed) |
-| Telugu dialects | Coastal Andhra (default), Telangana, Rayalaseema, North Andhra |
+| Telugu dialects | 4 regions + district sub-dialects (default: Coastal Andhra / Guntur) |
 | Extra mandatory | Speech-emotion model driving escalation |
 
 This mini project is **individual**. Build only for variant 31.

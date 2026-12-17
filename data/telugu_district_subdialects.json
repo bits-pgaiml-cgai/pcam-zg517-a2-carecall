@@ -1,0 +1,243 @@
+[
+  {
+    "id": "guntur",
+    "parent_id": "coastal_andhra",
+    "common_name": "Guntur",
+    "te_name": "గుంటూరు మాండలికం",
+    "districts": [
+      "Guntur",
+      "Palnadu",
+      "Bapatla"
+    ],
+    "note": "Often cited as close to modern standard colloquial Telugu."
+  },
+  {
+    "id": "krishna",
+    "parent_id": "coastal_andhra",
+    "common_name": "Krishna",
+    "te_name": "కృష్ణా / విజయవాడ",
+    "districts": [
+      "Krishna",
+      "NTR",
+      "Vijayawada"
+    ],
+    "note": ""
+  },
+  {
+    "id": "godavari",
+    "parent_id": "coastal_andhra",
+    "common_name": "Godavari",
+    "te_name": "గోదావరి మాండలికం",
+    "districts": [
+      "East Godavari",
+      "West Godavari",
+      "Konaseema",
+      "Kakinada",
+      "Eluru"
+    ],
+    "note": "Widely named district-cluster sub-dialect in Coastal Andhra."
+  },
+  {
+    "id": "visakhapatnam",
+    "parent_id": "north_andhra",
+    "common_name": "Visakhapatnam",
+    "te_name": "విశాఖపట్నం",
+    "districts": [
+      "Visakhapatnam",
+      "Anakapalli",
+      "Vizag"
+    ],
+    "note": ""
+  },
+  {
+    "id": "vizianagaram",
+    "parent_id": "north_andhra",
+    "common_name": "Vizianagaram",
+    "te_name": "విజయనగరం",
+    "districts": [
+      "Vizianagaram"
+    ],
+    "note": ""
+  },
+  {
+    "id": "srikakulam",
+    "parent_id": "north_andhra",
+    "common_name": "Srikakulam",
+    "te_name": "శ్రీకాకుళం",
+    "districts": [
+      "Srikakulam",
+      "Manyam"
+    ],
+    "note": "LDC notes Srikakulam can be hard for standard-dialect listeners."
+  },
+  {
+    "id": "nellore",
+    "parent_id": "rayalaseema",
+    "common_name": "Nellore",
+    "te_name": "నెల్లూరు మాండలికం",
+    "districts": [
+      "Nellore",
+      "Sri Potti Sriramulu Nellore",
+      "Prakasam",
+      "Ongole"
+    ],
+    "note": "Geographically coastal, dialectologically often Southern with Rayalaseema."
+  },
+  {
+    "id": "kurnool",
+    "parent_id": "rayalaseema",
+    "common_name": "Kurnool",
+    "te_name": "కర్నూలు",
+    "districts": [
+      "Kurnool",
+      "Nandyal"
+    ],
+    "note": ""
+  },
+  {
+    "id": "kadapa",
+    "parent_id": "rayalaseema",
+    "common_name": "Kadapa",
+    "te_name": "కడప",
+    "districts": [
+      "Kadapa",
+      "YSR Kadapa",
+      "Cuddapah",
+      "Annamayya"
+    ],
+    "note": ""
+  },
+  {
+    "id": "chittoor",
+    "parent_id": "rayalaseema",
+    "common_name": "Chittoor",
+    "te_name": "చిత్తూరు",
+    "districts": [
+      "Chittoor",
+      "Tirupati",
+      "Chittoor district"
+    ],
+    "note": ""
+  },
+  {
+    "id": "anantapur",
+    "parent_id": "rayalaseema",
+    "common_name": "Anantapur",
+    "te_name": "అనంతపురం",
+    "districts": [
+      "Anantapur",
+      "Ananthapuram",
+      "Sri Sathya Sai"
+    ],
+    "note": ""
+  },
+  {
+    "id": "hyderabad",
+    "parent_id": "telangana",
+    "common_name": "Hyderabad",
+    "te_name": "హైదరాబాదు",
+    "districts": [
+      "Hyderabad",
+      "Rangareddy",
+      "Medchal",
+      "Cyberabad"
+    ],
+    "note": "City speech often shows Urdu influence on Telangana base."
+  },
+  {
+    "id": "warangal",
+    "parent_id": "telangana",
+    "common_name": "Warangal",
+    "te_name": "వరంగల్",
+    "districts": [
+      "Warangal",
+      "Hanamkonda",
+      "Kazipet"
+    ],
+    "note": ""
+  },
+  {
+    "id": "karimnagar",
+    "parent_id": "telangana",
+    "common_name": "Karimnagar",
+    "te_name": "కరీంనగర్",
+    "districts": [
+      "Karimnagar",
+      "Peddapalli",
+      "Jagtial"
+    ],
+    "note": ""
+  },
+  {
+    "id": "nizamabad",
+    "parent_id": "telangana",
+    "common_name": "Nizamabad",
+    "te_name": "నిజామాబాద్",
+    "districts": [
+      "Nizamabad",
+      "Kamareddy"
+    ],
+    "note": ""
+  },
+  {
+    "id": "khammam",
+    "parent_id": "telangana",
+    "common_name": "Khammam",
+    "te_name": "ఖమ్మం",
+    "districts": [
+      "Khammam",
+      "Bhadradri Kothagudem"
+    ],
+    "note": "Often noted as Telangana with coastal influence."
+  },
+  {
+    "id": "mahbubnagar",
+    "parent_id": "telangana",
+    "common_name": "Mahbubnagar",
+    "te_name": "మహబూబ్‌నగర్",
+    "districts": [
+      "Mahbubnagar",
+      "Nagarkurnool",
+      "Wanaparthy",
+      "Narayanpet"
+    ],
+    "note": "Often noted as Telangana with Rayalaseema influence."
+  },
+  {
+    "id": "adilabad",
+    "parent_id": "telangana",
+    "common_name": "Adilabad",
+    "te_name": "ఆదిలాబాద్",
+    "districts": [
+      "Adilabad",
+      "Mancherial",
+      "Nirmal",
+      "Komaram Bheem"
+    ],
+    "note": "LDC notes Adilabad can diverge strongly from standard."
+  },
+  {
+    "id": "nalgonda",
+    "parent_id": "telangana",
+    "common_name": "Nalgonda",
+    "te_name": "నల్గొండ",
+    "districts": [
+      "Nalgonda",
+      "Yadadri",
+      "Suryapet"
+    ],
+    "note": ""
+  },
+  {
+    "id": "medak",
+    "parent_id": "telangana",
+    "common_name": "Medak",
+    "te_name": "మెదక్",
+    "districts": [
+      "Medak",
+      "Sangareddy",
+      "Siddipet"
+    ],
+    "note": ""
+  }
+]

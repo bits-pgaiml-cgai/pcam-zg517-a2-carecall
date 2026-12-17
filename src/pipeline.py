@@ -35,6 +35,8 @@ class TurnTrace:
     code_mixed: bool = False
     dialect: str | None = "Coastal Andhra"
     dialect_id: str | None = "coastal_andhra"
+    subdialect: str | None = "Guntur"
+    subdialect_id: str | None = "guntur"
     dialect_meta: dict | None = None
     asr_confidence: float | None = None
     emotion: dict | None = None
@@ -66,6 +68,8 @@ def run_turn(
     image_path: str | None = None,
     language: str | None = None,
     dialect_id: str | None = None,
+    subdialect_id: str | None = None,
+    district: str | None = None,
     asr_confidence: float | None = None,
     blur_score: float | None = None,
     image_labels: list[str] | None = None,
@@ -96,13 +100,22 @@ def run_turn(
     trace.code_mixed = is_code_mixed(text)
 
     if lang.startswith("te"):
-        dmeta = resolve_dialect(text, preferred=dialect_id)
+        dmeta = resolve_dialect(
+            text,
+            preferred=dialect_id,
+            preferred_subdialect=subdialect_id,
+            preferred_district=district,
+        )
         trace.dialect_meta = dmeta
         trace.dialect_id = dmeta["dialect_id"]
         trace.dialect = dmeta["common_name"]
+        trace.subdialect_id = dmeta.get("subdialect_id")
+        trace.subdialect = dmeta.get("subdialect_name")
     else:
         trace.dialect_id = None
         trace.dialect = None
+        trace.subdialect_id = None
+        trace.subdialect = None
         trace.dialect_meta = None
 
     did = trace.dialect_id
@@ -262,6 +275,8 @@ def run_text_stub_turn(
     *,
     language: str = "te",
     dialect_id: str | None = None,
+    subdialect_id: str | None = None,
+    district: str | None = None,
     asr_confidence: float = 0.9,
     blur_score: float = 200.0,
     image_labels: list[str] | None = None,
@@ -277,6 +292,8 @@ def run_text_stub_turn(
         transcript=text,
         language=language,
         dialect_id=dialect_id,
+        subdialect_id=subdialect_id,
+        district=district,
         asr_confidence=asr_confidence,
         blur_score=blur_score,
         image_labels=image_labels,
@@ -292,6 +309,7 @@ def demo_conversation() -> list[dict[str, Any]]:
         transcript="పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ ORD-1001. చాలా కోపం వస్తోంది.",
         language="te",
         dialect_id="coastal_andhra",
+        subdialect_id="guntur",
         image_labels=["payment failed dialog", "app crash dialog"],
         vlm_description="Step1: Red dialog visible with text Payment failed code E-402.",
         asr_confidence=0.91,
@@ -302,6 +320,7 @@ def demo_conversation() -> list[dict[str, Any]]:
         transcript="హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
         language="te",
         dialect_id="coastal_andhra",
+        subdialect_id="guntur",
         image_labels=["payment failed dialog"],
         vlm_description="Same payment error dialog E-402.",
         has_prior_visual=True,
