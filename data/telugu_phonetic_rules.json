@@ -1,0 +1,202 @@
+[
+  {
+    "id": "tg_che_to_je",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "Telangana che → je",
+    "description": "In many Telangana colloquial forms, initial/cluster చె (che) surfaces as జె (je), e.g. standard చేశారు ≈ Telangana జేసిండ్రు / జేశారు.",
+    "standard_example": "చేశారు / చెప్పారు",
+    "regional_example": "జేసిండ్రు / జెప్పారు",
+    "detect_patterns": [
+      "జేసి",
+      "జేశా",
+      "జెప్ప",
+      "jesindru",
+      "jesaru"
+    ]
+  },
+  {
+    "id": "tg_vowel_drop",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "Telangana vowel reduction / final destress",
+    "description": "Telangana speech often drops or shortens vowels and softens end-of-phrase stress relative to Coastal standard.",
+    "standard_example": "చేస్తున్నాను",
+    "regional_example": "చేస్తున్నా / చేస్తా",
+    "detect_patterns": [
+      "చేస్తా",
+      "చూస్తా",
+      "అన్నా",
+      "కదా"
+    ]
+  },
+  {
+    "id": "tg_less_aspiration",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "Reduced aspiration",
+    "description": "Telangana colloquial speech tends to have fewer aspirated consonants than careful Coastal/Sanskritic style.",
+    "standard_example": "భోజనం / భవనం",
+    "regional_example": "బోజనం / బవనం (more often deaspirated in casual speech)",
+    "detect_patterns": []
+  },
+  {
+    "id": "tg_sibilant_merge",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "ś → ṣ / s tendency",
+    "description": "Standard/most dialects often realize ś as s; Telangana varieties more often merge ś toward ṣ (e.g. దేశం ~ దేషం / దేసం).",
+    "standard_example": "దేశం / ఇష్టం → istam (Coastal informal)",
+    "regional_example": "దేషం / ఇష్టం with ṣ colour (Telangana)",
+    "detect_patterns": [
+      "దేషం",
+      "ఇష్టం"
+    ]
+  },
+  {
+    "id": "tg_pandukunta",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "Epenthesis in some verb stems",
+    "description": "Example: Coastal పడుకుంటా vs Telangana పండుకుంటా (‘to sleep’).",
+    "standard_example": "పడుకుంటా",
+    "regional_example": "పండుకుంటా",
+    "detect_patterns": [
+      "పండుకు",
+      "panduku"
+    ]
+  },
+  {
+    "id": "hyd_urdu_contact",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [
+      "hyderabad"
+    ],
+    "name": "Hyderabad Urdu/Dakhni contact",
+    "description": "Hyderabad Telugu often borrows Urdu/Dakhni vocabulary (e.g. కబ్జా) while keeping Telangana phonology.",
+    "standard_example": "ఆక్రమించారు",
+    "regional_example": "కబ్జా జేశారు",
+    "detect_patterns": [
+      "కబ్జా",
+      "kabja",
+      "ఫికర్",
+      "మజా"
+    ]
+  },
+  {
+    "id": "plural_eyes_coastal",
+    "regions": [
+      "coastal_andhra"
+    ],
+    "subdialects": [],
+    "name": "Coastal plural of ‘eye’",
+    "description": "kannu-lu → Coastal కళ్ళు (kaḷḷu) is a classic regional morpho-phonemic example.",
+    "standard_example": "కన్నులు",
+    "regional_example": "కళ్ళు (Coastal)",
+    "detect_patterns": [
+      "కళ్ళు"
+    ]
+  },
+  {
+    "id": "plural_eyes_rayalaseema",
+    "regions": [
+      "rayalaseema"
+    ],
+    "subdialects": [],
+    "name": "Rayalaseema plural of ‘eye’",
+    "description": "Rayalaseema often shows కండ్లు / కణ్ళు-type plurals vs Coastal కళ్ళు.",
+    "standard_example": "కళ్ళు (Coastal)",
+    "regional_example": "కండ్లు / కణ్ళు (Rayalaseema)",
+    "detect_patterns": [
+      "కండ్లు",
+      "కణ్ళు"
+    ]
+  },
+  {
+    "id": "plural_eyes_telangana",
+    "regions": [
+      "telangana"
+    ],
+    "subdialects": [],
+    "name": "Telangana plural of ‘eye’",
+    "description": "Telangana often simplifies to కన్లు (kanlu).",
+    "standard_example": "కళ్ళు",
+    "regional_example": "కన్లు",
+    "detect_patterns": [
+      "కన్లు"
+    ]
+  },
+  {
+    "id": "central_eastern_ae",
+    "regions": [
+      "coastal_andhra",
+      "north_andhra"
+    ],
+    "subdialects": [],
+    "name": "æː (EE) phoneme",
+    "description": "Krishnamurti notes the long low front vowel æː occurs in Central and Eastern dialects, not as a stable phoneme across all regions.",
+    "standard_example": "(Central/Eastern educated colloquial)",
+    "regional_example": "æː present in Central+Eastern; absent as phoneme in some others",
+    "detect_patterns": []
+  },
+  {
+    "id": "godavari_seppeenu",
+    "regions": [
+      "coastal_andhra"
+    ],
+    "subdialects": [
+      "godavari"
+    ],
+    "name": "Godavari సెప్పేను",
+    "description": "Godavari yaasa often has సెప్పేను-type forms for standard చెప్పాను.",
+    "standard_example": "చెప్పాను",
+    "regional_example": "సెప్పేను",
+    "detect_patterns": [
+      "సెప్పే",
+      "సెప్ప",
+      "ఆయ్",
+      "అండి"
+    ]
+  },
+  {
+    "id": "coastal_aspiration_informal",
+    "regions": [
+      "coastal_andhra",
+      "north_andhra"
+    ],
+    "subdialects": [],
+    "name": "Coastal informal deaspiration",
+    "description": "Even Coastal educated speech reduces aspirates and simplifies sibilants in informal style (Sjoberg), e.g. భోజనం→బోజనం, దుఃఖం→దుకం.",
+    "standard_example": "భోజనం / దుఃఖం",
+    "regional_example": "బోజనం / దుకం (informal)",
+    "detect_patterns": []
+  },
+  {
+    "id": "eastern_oriya_contact",
+    "regions": [
+      "north_andhra"
+    ],
+    "subdialects": [
+      "srikakulam",
+      "vizianagaram",
+      "visakhapatnam"
+    ],
+    "name": "Eastern border contact",
+    "description": "North Andhra (esp. Srikakulam) adjoins Odia-speaking areas; some lexicon and rhythm may diverge from Central standard (LDC notes Srikakulam as harder for standard listeners).",
+    "standard_example": "Central Coastal intelligibility baseline",
+    "regional_example": "Eastern rhythm/lexicon; keep mutual intelligibility in helpdesk replies",
+    "detect_patterns": []
+  }
+]

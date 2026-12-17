@@ -324,6 +324,9 @@ def detect_subdialect(
     preferred_district: str | None = None,
 ) -> dict | None:
     """Detect district-level sub-dialect from preference or cues."""
+    from src.lexicon import score_lexicon_cues
+    from src.phonetics import score_phonetic_cues
+
     if preferred_district:
         sid = normalize_subdialect_id(preferred_district)
         if sid:
@@ -351,29 +354,39 @@ def detect_subdialect(
             }
 
     lowered = text.lower()
-    scores = {sid: 0 for sid in TELUGU_SUBDIALECTS}
+    scores = {sid: 0.0 for sid in TELUGU_SUBDIALECTS}
     for sid, sd in TELUGU_SUBDIALECTS.items():
         for cue in sd.cues:
             if cue.lower() in lowered:
-                scores[sid] += 1
+                scores[sid] += 1.0
         for dist in sd.districts:
             if dist.lower() in lowered:
-                scores[sid] += 1
+                scores[sid] += 1.0
+
+    lex = score_lexicon_cues(text)
+    pho = score_phonetic_cues(text)
+    for sid, bump in lex["subdialect"].items():
+        if sid in scores:
+            scores[sid] += bump
+    for sid, bump in pho["subdialect"].items():
+        if sid in scores:
+            scores[sid] += bump
 
     best = max(scores, key=lambda k: scores[k])
-    if scores[best] == 0:
+    if scores[best] <= 0:
         return None
 
     sd = TELUGU_SUBDIALECTS[best]
-    total = sum(scores.values()) or 1
+    total = sum(scores.values()) or 1.0
     return {
         "subdialect_id": sd.id,
         "common_name": sd.common_name,
         "parent_id": sd.parent_id,
         "districts": list(sd.districts),
         "confidence": round(scores[best] / total, 3),
-        "source": "lexical_cues",
+        "source": "lexical_phonetic_cues",
         "scores": {k: v for k, v in scores.items() if v},
+        "lexicon_hits": lex.get("hits", []),
     }
 
 
@@ -386,6 +399,8 @@ def resolve_variety(
 ) -> dict:
     """Resolve parent dialect + optional district sub-dialect for a turn."""
     from src.dialects import detect_dialect
+    from src.lexicon import score_lexicon_cues
+    from src.phonetics import score_phonetic_cues
 
     sub = detect_subdialect(
         text, preferred=preferred_subdialect, preferred_district=preferred_district
@@ -398,14 +413,39 @@ def resolve_variety(
         parent["source"] = f"from_subdialect:{sub['source']}"
     else:
         parent = detect_dialect(text, preferred=None)
+        # Re-rank parent using phonetic + slang bumps when no explicit preference.
+        lex = score_lexicon_cues(text)
+        pho = score_phonetic_cues(text)
+        combined = {
+            k: float(parent.get("scores", {}).get(k, 0))
+            + lex["dialect"].get(k, 0)
+            + pho["dialect"].get(k, 0)
+            for k in TELUGU_DIALECTS
+        }
+        if any(combined.values()):
+            best = max(combined, key=lambda k: (combined[k], k == DEFAULT_DIALECT_ID))
+            if combined[best] > 0:
+                d = TELUGU_DIALECTS[best]
+                parent = {
+                    "dialect_id": best,
+                    "common_name": d.common_name,
+                    "region": d.region,
+                    "confidence": round(
+                        combined[best] / (sum(combined.values()) or 1), 3
+                    ),
+                    "source": "dialect_lexicon_phonetics",
+                    "scores": combined,
+                }
 
     out = dict(parent)
+    out["phonetics"] = score_phonetic_cues(text)
+    out["lexicon"] = score_lexicon_cues(text)
     if sub:
-        # If user forced a parent that conflicts with sub, keep parent preference
-        # but still record detected sub for logging when sources differ.
         if preferred_dialect and normalize_dialect_id(preferred_dialect) != sub["parent_id"]:
             out["subdialect"] = sub
             out["subdialect_applied"] = False
+            out["subdialect_id"] = sub["subdialect_id"]
+            out["subdialect_name"] = sub["common_name"]
         else:
             out["subdialect_id"] = sub["subdialect_id"]
             out["subdialect_name"] = sub["common_name"]
@@ -431,15 +471,19 @@ def variety_style_prompt(
     subdialect_id: str | None = None,
 ) -> str:
     from src.dialects import dialect_style_prompt, get_dialect
+    from src.lexicon import lexicon_style_block
+    from src.phonetics import phonetic_style_block
 
     base = dialect_style_prompt(dialect_id)
     sd = get_subdialect(subdialect_id)
-    if not sd:
-        return base
-    parent = get_dialect(sd.parent_id)
-    return (
-        f"{base} "
-        f"District-level sub-dialect: {sd.common_name} ({sd.te_name}) "
-        f"under {parent.common_name}. Districts: {', '.join(sd.districts)}. "
-        f"{sd.style_en}"
-    )
+    parts = [base]
+    if sd:
+        parent = get_dialect(sd.parent_id)
+        parts.append(
+            f"District-level sub-dialect: {sd.common_name} ({sd.te_name}) "
+            f"under {parent.common_name}. Districts: {', '.join(sd.districts)}. "
+            f"{sd.style_en}"
+        )
+    parts.append(phonetic_style_block(dialect_id or (sd.parent_id if sd else None), subdialect_id))
+    parts.append(lexicon_style_block(dialect_id or (sd.parent_id if sd else None), subdialect_id))
+    return "\n".join(parts)

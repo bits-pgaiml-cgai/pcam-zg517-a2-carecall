@@ -1,0 +1,56 @@
+[
+  {
+    "text": "కొత్తంత పండగ లేదు — అల్లుడంత చుట్టము లేడు",
+    "gloss_en": "No festival like the new-harvest feast; no relative like a son-in-law (Telangana harvest culture).",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad",
+      "warangal",
+      "mahbubnagar"
+    ],
+    "when_to_use": "Optional cultural colour on-screen; never as evidence for order facts."
+  },
+  {
+    "text": "ఆలస్యం అమృతం విషం",
+    "gloss_en": "Delay turns nectar into poison — act promptly.",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "guntur",
+      "krishna",
+      "godavari"
+    ],
+    "when_to_use": "Soft nudge when user delays confirming a ticket (screen only)."
+  },
+  {
+    "text": "చెట్టు కింద నీడ — అబ్బాయి కింద ఆసరా",
+    "gloss_en": "Shade under a tree; support under a good person (shared moral proverb).",
+    "parent_id": "rayalaseema",
+    "subdialect_ids": [
+      "kurnool",
+      "kadapa",
+      "chittoor",
+      "anantapur"
+    ],
+    "when_to_use": "Optional empathy colour; not a factual claim."
+  },
+  {
+    "text": "ఊరు పొమ్మన్నా పొద్దు పొమ్మనదు",
+    "gloss_en": "Even if the village says go, the sun won’t — persistence / inevitability.",
+    "parent_id": "north_andhra",
+    "subdialect_ids": [
+      "visakhapatnam",
+      "vizianagaram",
+      "srikakulam"
+    ],
+    "when_to_use": "Rare screen flavour; keep helpdesk tone serious for outages."
+  },
+  {
+    "text": "అన్నం పెట్టినవాడే దేవుడు",
+    "gloss_en": "The one who feeds you is like God — gratitude / hospitality.",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "when_to_use": "Not for payment disputes; avoid blaming the user."
+  }
+]

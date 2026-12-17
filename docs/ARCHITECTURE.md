@@ -5,7 +5,7 @@ Student-owned design for Mini Project 2. The built system must match this diagra
 **Pipeline style:** cascaded voice (VAD → ASR → text) + cascaded vision (CLIP triage → VLM) bridged into a shared LLM ReAct core; TTS for spoken gist.
 
 **Languages:** English + **Telugu** — detect / user select; code-mixed ASR.  
-**Telugu dialects (all four) + district sub-dialects:** Central Coastal Andhra (default Guntur), Northern Telangana, Southern Rayalaseema (incl. Nellore cluster), Eastern North Andhra / Kalingandhra. Session may set `dialect_id`, `subdialect_id`, or `district`; otherwise cues in `src/dialects.py` + `src/subdialects.py`. Reply overlays are parent-dialect; LLM style includes district flavour. Translation step only if a role model lacks Telugu. TTS: `facebook/mms-tts-tel`.
+**Telugu dialects (all four) + district sub-dialects + phonetics/lexicon:** Central Coastal Andhra (default Guntur), Northern Telangana, Southern Rayalaseema (incl. Nellore cluster), Eastern North Andhra / Kalingandhra. Session may set `dialect_id`, `subdialect_id`, or `district`; otherwise cues in `src/dialects.py` + `src/subdialects.py`, boosted by `src/phonetics.py` (sound shifts) and `src/lexicon.py` (slang/proverbs). Reply overlays are parent-dialect; LLM style includes district phonetics + slang; proverbs are screen-only colour, never evidence. TTS: `facebook/mms-tts-tel`.
 
 ## Component diagram (Mermaid source for D6)
 

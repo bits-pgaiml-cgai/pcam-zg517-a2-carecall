@@ -26,6 +26,15 @@ CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and 
 Full district map: `src/subdialects.py` and `data/telugu_district_subdialects.json`.  
 Select via `dialect_id` / `subdialect_id` / `district`, or detect from cues. Canned replies use the **parent** dialect overlay; LLM style prompt includes the district sub-dialect. ASR `te` + TTS `facebook/mms-tts-tel`. WER / bias probes can slice by dialect and sub-dialect.
 
+**Phonetics + slang/proverbs**
+
+| Module | What it encodes |
+|--------|-----------------|
+| `src/phonetics.py` | Sound/morpho shifts (e.g. Telangana చె→జె, vowel drop, less aspiration; Coastal కళ్ళు vs TG కన్లు vs Seema కండ్లు; Godavari సెప్పేను; Hyderabad Urdu contact) |
+| `src/lexicon.py` | District slang/particles (ఆయ్/అండి, కబ్జా, బాయి, …) + a few regional proverbs for optional screen colour |
+
+Detection scores combine district names, phonetic patterns, and slang hits. Style prompts feed the LLM; customer TTS stays clear and polite.
+
 ## Variant
 
 | Item | Value |

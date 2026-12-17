@@ -1,0 +1,235 @@
+[
+  {
+    "term": "ఆయ్",
+    "meaning_en": "vocative / address particle",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "ఆయ్, ఏమిటండి?",
+    "register": "polite_particle"
+  },
+  {
+    "term": "అండి",
+    "meaning_en": "respectful address",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari",
+      "guntur",
+      "krishna"
+    ],
+    "example": "చెప్పండి అండి",
+    "register": "polite_particle"
+  },
+  {
+    "term": "సెప్పేను",
+    "meaning_en": "I told (Godavari)",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "నేను ముందే సెప్పేను",
+    "register": "colloquial"
+  },
+  {
+    "term": "గోదారి",
+    "meaning_en": "Godavari river (local form)",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "గోదారి పొంగింది",
+    "register": "colloquial"
+  },
+  {
+    "term": "రేవు",
+    "meaning_en": "river bank / shore",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "రేవు దగ్గర",
+    "register": "colloquial"
+  },
+  {
+    "term": "లంక",
+    "meaning_en": "river island",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "లంకలో ఉంది",
+    "register": "colloquial"
+  },
+  {
+    "term": "డిబ్బ",
+    "meaning_en": "raised ground in lanka",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "డిబ్బ మీద",
+    "register": "colloquial"
+  },
+  {
+    "term": "ఎల్లొద్దు",
+    "meaning_en": "don’t go (Godavari colour)",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "godavari"
+    ],
+    "example": "అటేపు ఎల్లొద్దంటే",
+    "register": "colloquial"
+  },
+  {
+    "term": "చూడండి",
+    "meaning_en": "please look (Central polite)",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "guntur",
+      "krishna"
+    ],
+    "example": "స్క్రీన్ చూడండి",
+    "register": "polite_particle"
+  },
+  {
+    "term": "వస్తోంది",
+    "meaning_en": "is coming (Central)",
+    "parent_id": "coastal_andhra",
+    "subdialect_ids": [
+      "guntur",
+      "krishna",
+      "godavari"
+    ],
+    "example": "కోపం వస్తోంది",
+    "register": "colloquial"
+  },
+  {
+    "term": "జేసిండ్రు",
+    "meaning_en": "they did (TG)",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad",
+      "warangal",
+      "karimnagar"
+    ],
+    "example": "కబ్జా జేసిండ్రు",
+    "register": "colloquial"
+  },
+  {
+    "term": "కబ్జా",
+    "meaning_en": "encroachment (Urdu contact)",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad"
+    ],
+    "example": "ప్లాట్ కబ్జా",
+    "register": "contact"
+  },
+  {
+    "term": "బాయి",
+    "meaning_en": "well (bavi→bayi)",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad",
+      "warangal",
+      "nalgonda"
+    ],
+    "example": "బాయి నీళ్లు",
+    "register": "colloquial"
+  },
+  {
+    "term": "కైనీడ",
+    "meaning_en": "lamp shadow (vs క్రీనీడ)",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad",
+      "medak"
+    ],
+    "example": "కైనీడలో",
+    "register": "colloquial"
+  },
+  {
+    "term": "కదా",
+    "meaning_en": "tag question",
+    "parent_id": "telangana",
+    "subdialect_ids": [],
+    "example": "అయింది కదా",
+    "register": "polite_particle"
+  },
+  {
+    "term": "బావుంది",
+    "meaning_en": "it’s good/fine (TG)",
+    "parent_id": "telangana",
+    "subdialect_ids": [],
+    "example": "బావుంది అన్ని",
+    "register": "colloquial"
+  },
+  {
+    "term": "అన్ని",
+    "meaning_en": "discourse particle",
+    "parent_id": "telangana",
+    "subdialect_ids": [],
+    "example": "చెప్పు అన్ని",
+    "register": "colloquial"
+  },
+  {
+    "term": "పండుకుంటా",
+    "meaning_en": "I sleep (TG)",
+    "parent_id": "telangana",
+    "subdialect_ids": [],
+    "example": "పండుకుంటా",
+    "register": "colloquial"
+  },
+  {
+    "term": "గంజు",
+    "meaning_en": "market / bazaar (TG sense)",
+    "parent_id": "telangana",
+    "subdialect_ids": [
+      "hyderabad",
+      "warangal"
+    ],
+    "example": "గంజులకు పోయిండా?",
+    "register": "colloquial"
+  },
+  {
+    "term": "రాయలసీమ",
+    "meaning_en": "region self-name",
+    "parent_id": "rayalaseema",
+    "subdialect_ids": [],
+    "example": "రాయలసీమ నుంచి",
+    "register": "colloquial"
+  },
+  {
+    "term": "సీమ",
+    "meaning_en": "Rayalaseema shorthand",
+    "parent_id": "rayalaseema",
+    "subdialect_ids": [
+      "kurnool",
+      "kadapa",
+      "anantapur"
+    ],
+    "example": "సీమ యాస",
+    "register": "colloquial"
+  },
+  {
+    "term": "ఉత్తరాంధ్ర",
+    "meaning_en": "North Andhra self-name",
+    "parent_id": "north_andhra",
+    "subdialect_ids": [],
+    "example": "ఉత్తరాంధ్ర యాస",
+    "register": "colloquial"
+  },
+  {
+    "term": "కళింగాంధ్ర",
+    "meaning_en": "Kalingandhra",
+    "parent_id": "north_andhra",
+    "subdialect_ids": [
+      "srikakulam",
+      "vizianagaram",
+      "visakhapatnam"
+    ],
+    "example": "కళింగాంధ్ర",
+    "register": "colloquial"
+  }
+]
