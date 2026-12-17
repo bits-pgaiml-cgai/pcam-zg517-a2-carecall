@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from src.dialects import DEFAULT_DIALECT_ID, TELUGU_DIALECTS, get_dialect
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 LOG_DIR = ROOT / "logs"
@@ -13,11 +15,18 @@ LANGUAGES = ("en", "te")
 DEFAULT_LANGUAGE = "te"
 CHOSEN_LANGUAGE = "te"
 CHOSEN_LANGUAGE_NAME = "Telugu"
-CHOSEN_DIALECT = "Andhra"
+
+# Four main Telugu dialects (Central / Northern / Southern / Eastern).
+# Default reply preference for this student: Coastal Andhra (Central).
+CHOSEN_DIALECT_ID = DEFAULT_DIALECT_ID
+CHOSEN_DIALECT = get_dialect(CHOSEN_DIALECT_ID).common_name
+SUPPORTED_TELUU_DIALECTS = tuple(TELUGU_DIALECTS.keys())
 CHOSEN_DIALECT_NOTE = (
-    "Coastal Andhra / standard Andhra Telugu (not Telangana slang-first). "
-    "ASR language forced to te; LLM replies use Andhra-leaning vocabulary; "
-    "WER reported separately for Andhra Telugu, English, and code-mixed turns."
+    "Supports all four main Telugu regional dialects: "
+    "Central (Coastal Andhra), Northern (Telangana), Southern (Rayalaseema), "
+    "Eastern (North Andhra / Kalingandhra). "
+    f"Default reply dialect: {CHOSEN_DIALECT}. "
+    "ASR language te; WER reported by dialect group, English, and code-mixed turns."
 )
 
 MODEL_PLAN = {

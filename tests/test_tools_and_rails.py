@@ -37,17 +37,19 @@ def test_andhra_telugu_distress_asks_confirm():
     turn = run_turn(
         transcript="పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ ORD-1001. చాలా కోపం వస్తోంది.",
         language="te",
+        dialect_id="coastal_andhra",
         image_labels=["payment error"],
         confirm_writes=False,
     )
     assert turn.language == "te"
-    assert turn.dialect == "Andhra"
+    assert turn.dialect_id == "coastal_andhra"
+    assert turn.dialect == "Coastal Andhra"
     assert turn.emotion["label"] == "angry"
     assert "హ్యూమన్" in turn.reply_text or "human" in turn.reply_text.lower()
 
 
 def test_andhra_reply_templates():
-    assert "స్క్రీన్" in reply("ticket_done", "te")
+    assert "స్క్రీన్" in reply("ticket_done", "te", dialect_id="coastal_andhra")
     assert detect_language("పేమెంట్ failed అయింది") == "te"
     assert is_code_mixed("payment failed అయింది")
 

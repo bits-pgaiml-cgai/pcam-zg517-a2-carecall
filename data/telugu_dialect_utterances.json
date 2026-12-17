@@ -1,0 +1,34 @@
+[
+  {
+    "id": "te_coastal_01",
+    "dialect_id": "coastal_andhra",
+    "region": "Central",
+    "dialect": "Coastal Andhra",
+    "text": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ ORD-1001. చాలా కోపం వస్తోంది.",
+    "expected_emotion": "angry"
+  },
+  {
+    "id": "te_telangana_01",
+    "dialect_id": "telangana",
+    "region": "Northern",
+    "dialect": "Telangana",
+    "text": "పేమెంట్ ఫెయిల్ అయింది అన్ని. ORD-1001. చాలా కోపం వస్తోంది కదా.",
+    "expected_emotion": "angry"
+  },
+  {
+    "id": "te_rayalaseema_01",
+    "dialect_id": "rayalaseema",
+    "region": "Southern",
+    "dialect": "Rayalaseema",
+    "text": "రాయలసీమ నుంచి మాట్లాడుతున్నాను. పేమెంట్ ఎర్రర్ వచ్చింది ORD-1001.",
+    "expected_emotion": "neutral"
+  },
+  {
+    "id": "te_north_andhra_01",
+    "dialect_id": "north_andhra",
+    "region": "Eastern",
+    "dialect": "North Andhra",
+    "text": "విశాఖ నుంచి కాల్. ఉత్తరాంధ్ర యాసలో — ఆర్డర్ ORD-1001 పేమెంట్ ఫెయిల్.",
+    "expected_emotion": "neutral"
+  }
+]

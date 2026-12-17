@@ -10,7 +10,18 @@
 
 CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and shares an error screenshot. The bot hears (VAD → ASR), sees (CLIP triage → VLM), reasons with an open-weight LLM in a ReAct tool loop, grounds every claim in evidence, repairs low-confidence inputs, applies responsible-AI rails, and replies by voice (TTS) plus on-screen detail. A speech-emotion model (e.g. emotion2vec) drives escalation when distress is high.
 
-**Chosen language:** Telugu with **Andhra dialect** (coastal / standard Andhra phrasing), plus English and Telugu–English code-mixing. ASR language is set to `te`; spoken replies use `facebook/mms-tts-tel`; LLM system style prefers Andhra Telugu over Telangana slang-first forms. WER will be reported for Andhra Telugu, English, and code-mixed turns.
+**Chosen language:** Telugu + English (code-mixed supported).
+
+**Telugu dialects supported** (Wikipedia / Krishnamurti four-way split):
+
+| Region | Dialect | Id |
+|--------|---------|-----|
+| Central | Coastal Andhra (default reply preference) | `coastal_andhra` |
+| Northern | Telangana | `telangana` |
+| Southern | Rayalaseema | `rayalaseema` |
+| Eastern | North Andhra / Kalingandhra | `north_andhra` |
+
+Dialect is selected by the user/session or detected from lexical cues (`src/dialects.py`). ASR uses `language=te`; TTS uses `facebook/mms-tts-tel`. WER / bias probes report per dialect, English, and code-mixed turns.
 
 ## Variant
 
@@ -19,7 +30,8 @@ CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and 
 | Variant # | 31 |
 | Name | CareCall Emotion-Aware Helpdesk |
 | User / inputs | Customer; voice call + error screenshot |
-| Languages | **English + Telugu (Andhra dialect)** (code-mixed supported) |
+| Languages | **English + Telugu** (code-mixed supported) |
+| Telugu dialects | All **four** main dialects: Coastal Andhra (Central, default), Telangana (Northern), Rayalaseema (Southern), North Andhra / Kalingandhra (Eastern) |
 | Suggested tools | `lookup_order(order_id)`, `create_ticket(issue)`, `escalate_to_human(reason)` |
 | Extra mandatory | Speech-emotion model driving escalation |
 | Optional dataset | RAVDESS (emotion probe / bias check) |
