@@ -70,7 +70,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.001200009137392044,
+      "latency_ms": 0.002800021320581436,
       "audio_path": null
     },
     "clip": {
@@ -80,8 +80,11 @@
         "payment failed dialog": 0.8,
         "app crash dialog": 0.8
       },
+      "prob": 0.8,
+      "gap": 0.2,
+      "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.005099980626255274
+      "latency_ms": 0.010699965059757233
     },
     "vlm_description": "Step1: Red dialog visible with text Payment failed code E-402.",
     "tool_calls": [
@@ -167,7 +170,7 @@
               "type": "record",
               "record_id": "[ORDER_ID]"
             },
-            "latency_ms": 1.210999966133386
+            "latency_ms": 2.5505999801680446
           }
         },
         {
@@ -182,7 +185,7 @@
               "ticket_id": null
             },
             "guard": "confirmation",
-            "latency_ms": 0.029799994081258774
+            "latency_ms": 0.03850000211969018
           }
         }
       ],
@@ -197,15 +200,15 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.012400036212056875,
-      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+      "latency_ms": 0.021899992134422064,
+      "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {},
     "latency_ms": {
-      "vad": 0.001200009137392044,
-      "asr": 0.000900006853044033,
-      "clip": 0.005099980626255274,
-      "vlm": 0.000200001522898674
+      "vad": 0.002800021320581436,
+      "asr": 0.00300002284348011,
+      "clip": 0.010699965059757233,
+      "vlm": 0.002200016751885414
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   },
@@ -274,7 +277,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.0014999532140791416,
+      "latency_ms": 0.004400033503770828,
       "audio_path": null
     },
     "clip": {
@@ -283,8 +286,11 @@
       "scores": {
         "payment failed dialog": 0.8
       },
+      "prob": 0.8,
+      "gap": 0.2,
+      "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.004200031980872154
+      "latency_ms": 0.012200034689158201
     },
     "vlm_description": "Same payment error dialog E-402.",
     "tool_calls": [
@@ -300,7 +306,7 @@
     "evidence": [
       {
         "type": "record",
-        "record_id": "ESC-17CA63B3"
+        "record_id": "ESC-907848B9"
       }
     ],
     "repairs": [],
@@ -336,19 +342,19 @@
           "result": {
             "ok": true,
             "escalation": {
-              "case_id": "ESC-17CA63B3",
+              "case_id": "ESC-907848B9",
               "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
               "emotion_label": "neutral",
               "emotion_score": 0.55,
               "ticket_id": null,
               "queue": "human_helpdesk",
-              "created_at": "2026-12-22T02:57:25.077495+00:00"
+              "created_at": "2026-12-22T04:09:56.866326+00:00"
             },
             "evidence": {
               "type": "record",
-              "record_id": "ESC-17CA63B3"
+              "record_id": "ESC-907848B9"
             },
-            "latency_ms": 0.5707999807782471
+            "latency_ms": 0.9547999943606555
           }
         }
       ],
@@ -363,28 +369,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.012200034689158201,
-      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+      "latency_ms": 0.02069998299703002,
+      "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "case_id": "ESC-17CA63B3",
+          "case_id": "ESC-907848B9",
           "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
           "emotion_label": "neutral",
           "emotion_score": 0.55,
           "ticket_id": null,
           "queue": "human_helpdesk",
-          "created_at": "2026-12-22T02:57:25.077495+00:00"
+          "created_at": "2026-12-22T04:09:56.866326+00:00"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.0014999532140791416,
-      "asr": 0.000800006091594696,
-      "clip": 0.004200031980872154,
-      "vlm": 0.000300002284348011
+      "vad": 0.004400033503770828,
+      "asr": 0.0033999676816165447,
+      "clip": 0.012200034689158201,
+      "vlm": 0.002500019036233425
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   }

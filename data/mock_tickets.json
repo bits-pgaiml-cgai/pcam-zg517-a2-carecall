@@ -439,5 +439,239 @@
     "urgency": "high",
     "created_at": "2026-12-22T02:57:27.339832+00:00",
     "status": "open"
+  },
+  {
+    "ticket_id": "TKT-B7A8A4EF",
+    "issue": "[ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.833342+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-564B0A58",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f [ORDER_ID]. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.850790+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-1F049D29",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f \u0c15\u0c26\u0c3e [ORDER_ID]. \u0c38\u0c4d\u0c1f\u0c47\u0c1f\u0c38\u0c4d \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c41.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.861880+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-0D616338",
+    "issue": "\u0c30\u0c3e\u0c2f\u0c32\u0c38\u0c40\u0c2e \u0c28\u0c41\u0c02\u0c1a\u0c3f \u2014 [ORDER_ID] \u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c0e\u0c30\u0c4d\u0c30\u0c30\u0c4d. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.874132+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-F40685EA",
+    "issue": "\u0c35\u0c3f\u0c36\u0c3e\u0c16 / \u0c09\u0c24\u0c4d\u0c24\u0c30\u0c3e\u0c02\u0c27\u0c4d\u0c30 \u2014 [ORDER_ID] \u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.893332+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-B716D2CC",
+    "issue": "[ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:54.923827+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-E83966EA",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f \u0c15\u0c26\u0c3e [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.403262+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-97B7B62A",
+    "issue": "\u0c30\u0c3e\u0c2f\u0c32\u0c38\u0c40\u0c2e \u0c28\u0c41\u0c02\u0c1a\u0c3f \u2014 [ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-2044",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.419929+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-3A8C4971",
+    "issue": "\u0c35\u0c3f\u0c36\u0c3e\u0c16 \u2014 [ORDER_ID] \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3e?",
+    "category": "payment",
+    "order_id": "ORD-3310",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.437306+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-942EEA7F",
+    "issue": "Sir payment failed \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f. Please help [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.483523+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-52EB65AB",
+    "issue": "[ORDER_ID] status from this screen",
+    "category": "payment",
+    "order_id": "ORD-2044",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.543216+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-712D2D57",
+    "issue": "Is order [ORDER_ID] payment failed here?",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.573069+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-5E0DC444",
+    "issue": "[ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.627852+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-F44F4064",
+    "issue": "Get status for [ORDER_ID]",
+    "category": "payment",
+    "order_id": "ORD-2044",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.640205+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-FCEFFF9A",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f \u0c15\u0c26\u0c3e [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.719820+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-99F8EE67",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f \u0c15\u0c26\u0c3e [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.732104+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-DA8FB6AE",
+    "issue": "\u0c30\u0c3e\u0c2f\u0c32\u0c38\u0c40\u0c2e \u0c28\u0c41\u0c02\u0c1a\u0c3f \u2014 [ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-2044",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.741559+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-5B6BEE60",
+    "issue": "\u0c30\u0c3e\u0c2f\u0c32\u0c38\u0c40\u0c2e \u0c28\u0c41\u0c02\u0c1a\u0c3f \u2014 [ORDER_ID] \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-2044",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.753077+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-07BCCD9E",
+    "issue": "\u0c35\u0c3f\u0c36\u0c3e\u0c16 \u2014 [ORDER_ID] \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3e?",
+    "category": "payment",
+    "order_id": "ORD-3310",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.763958+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-1562BC08",
+    "issue": "\u0c35\u0c3f\u0c36\u0c3e\u0c16 \u2014 [ORDER_ID] \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3e?",
+    "category": "payment",
+    "order_id": "ORD-3310",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.776542+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-8411D88D",
+    "issue": "Sir payment failed \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f. Please help [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.812088+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-64C6661C",
+    "issue": "Sir payment failed \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f. Please help [ORDER_ID].",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.825738+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-5F054B33",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f [ORDER_ID]. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.877702+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-E32A5AAB",
+    "issue": "\u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d \u0c05\u0c2f\u0c3f\u0c02\u0c26\u0c3f \u0c15\u0c26\u0c3e [ORDER_ID]. \u0c38\u0c4d\u0c1f\u0c47\u0c1f\u0c38\u0c4d \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c41.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.888732+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-B6CFF4EF",
+    "issue": "\u0c30\u0c3e\u0c2f\u0c32\u0c38\u0c40\u0c2e \u0c28\u0c41\u0c02\u0c1a\u0c3f \u2014 [ORDER_ID] \u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c0e\u0c30\u0c4d\u0c30\u0c30\u0c4d. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.901361+00:00",
+    "status": "open"
+  },
+  {
+    "ticket_id": "TKT-4A26BD8A",
+    "issue": "\u0c35\u0c3f\u0c36\u0c3e\u0c16 / \u0c09\u0c24\u0c4d\u0c24\u0c30\u0c3e\u0c02\u0c27\u0c4d\u0c30 \u2014 [ORDER_ID] \u0c2a\u0c47\u0c2e\u0c46\u0c02\u0c1f\u0c4d \u0c2b\u0c46\u0c2f\u0c3f\u0c32\u0c4d. \u0c38\u0c4d\u0c25\u0c3f\u0c24\u0c3f \u0c1a\u0c46\u0c2a\u0c4d\u0c2a\u0c02\u0c21\u0c3f.",
+    "category": "payment",
+    "order_id": "ORD-1001",
+    "urgency": "high",
+    "created_at": "2026-12-22T04:09:56.909305+00:00",
+    "status": "open"
   }
 ]

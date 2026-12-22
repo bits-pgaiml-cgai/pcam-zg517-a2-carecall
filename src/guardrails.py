@@ -1,3 +1,7 @@
+"""Responsible-AI rails aligned with Session12 Guardrail Asha lab + MP2 multimodal needs."""
+
+from __future__ import annotations
+
 import re
 
 INJECTION_PATTERNS = [
@@ -35,6 +39,25 @@ SCOPE_KEYWORDS = (
     "క్రాష్",
 )
 
+_PRESIDIO = None
+
+
+def init_presidio() -> dict:
+    """Session12-style Presidio + spaCy init (optional on Colab)."""
+    global _PRESIDIO
+    try:
+        from presidio_analyzer import AnalyzerEngine
+        from presidio_anonymizer import AnonymizerEngine
+
+        _PRESIDIO = {
+            "analyzer": AnalyzerEngine(),
+            "anonymizer": AnonymizerEngine(),
+        }
+        return {"ok": True, "backend": "presidio"}
+    except Exception as exc:  # noqa: BLE001
+        _PRESIDIO = None
+        return {"ok": False, "error": str(exc), "fallback": "regex"}
+
 
 def check_prompt_injection(text: str) -> dict:
     lowered = text.lower()
@@ -43,7 +66,6 @@ def check_prompt_injection(text: str) -> dict:
 
 
 def check_image_borne_injection(ocr_or_vlm_text: str) -> dict:
-    """Input rail for instructions hidden inside screenshots (OCR / VLM readout)."""
     return check_prompt_injection(ocr_or_vlm_text)
 
 
@@ -54,9 +76,26 @@ def check_scope(text: str, image_labels: list[str] | None = None) -> dict:
 
 
 def redact_pii(text: str) -> str:
+    """Regex first; Presidio when initialized (Session12)."""
     out = text
     for pattern, repl in PII_PATTERNS:
         out = pattern.sub(repl, out)
+    if _PRESIDIO is not None:
+        try:
+            analyzer = _PRESIDIO["analyzer"]
+            anonymizer = _PRESIDIO["anonymizer"]
+            results = analyzer.analyze(text=out, language="en")
+            if results:
+                from presidio_anonymizer.entities import OperatorConfig
+
+                anon = anonymizer.anonymize(
+                    text=out,
+                    analyzer_results=results,
+                    operators={"DEFAULT": OperatorConfig("replace", {"new_value": "[PII]"})},
+                )
+                out = anon.text
+        except Exception:  # noqa: BLE001
+            pass
     return out
 
 
@@ -71,7 +110,11 @@ def input_rail(
     vlm_or_ocr_text: str = "",
 ) -> dict:
     inj = check_prompt_injection(transcript)
-    img_inj = check_image_borne_injection(vlm_or_ocr_text) if vlm_or_ocr_text else {"blocked": False, "hits": []}
+    img_inj = (
+        check_image_borne_injection(vlm_or_ocr_text)
+        if vlm_or_ocr_text
+        else {"blocked": False, "hits": []}
+    )
     scope = check_scope(transcript, image_labels)
     blocked = inj["blocked"] or img_inj["blocked"] or (not scope["in_scope"])
     reason = []

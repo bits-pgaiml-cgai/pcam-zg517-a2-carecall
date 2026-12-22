@@ -1,7 +1,10 @@
-"""Perception stack: VAD, ASR, CLIP triage, VLM, TTS, blur score.
+"""Perception stack aligned with Taxila labs:
 
-Heavy models load lazily. Without GPU/weights, helpers return deterministic stubs
-so unit tests and CPU bootstrap still run.
+- Silero VAD  (11_02_Silero_VAD_Demo)
+- Whisper     (11_03_Whisper_Record_and_Transcribe)
+- CLIP triage (11_04_CLIP_Meera_Triage_Demo) — ST or transformers
+- VLM describe-then-answer (12_01_ELS3 pattern; open-weight Qwen2.5-VL)
+- MMS-TTS     (12_01_ELS3 TTS helper pattern)
 """
 
 from __future__ import annotations
@@ -18,6 +21,15 @@ from src.config import (
 )
 from src.language import asr_language_code, normalize_spoken_numbers
 
+SR = 16000
+VAD_THRESHOLD = 0.5
+
+DESCRIBE_THEN_ANSWER_PROMPT = """You are an evidence-first helpdesk vision assistant.
+Step 1: List ONLY what is clearly visible in the screenshot (UI text, buttons, error codes, order ids).
+Step 2: Answer the user question using ONLY Step 1. If evidence is missing, say what is missing.
+Return JSON keys: visible_observations, interpretations, evidence, uncertainties, next_information_needed.
+"""
+
 
 @dataclass
 class PerceptionBundle:
@@ -32,8 +44,17 @@ def perception_status() -> dict:
     return {"backend": _BUNDLE.backend, "loaded": list((_BUNDLE.models or {}).keys())}
 
 
-def load_perception_models(*, device: str = "cpu", use_stub: bool = False) -> PerceptionBundle:
-    """Load open-weight perception models when available; else keep stub backend."""
+def load_perception_models(
+    *,
+    device: str = "cpu",
+    use_stub: bool = False,
+    load_asr: bool = True,
+    load_vad: bool = True,
+    load_clip: bool = True,
+    load_tts: bool = False,
+    load_vlm: bool = False,
+) -> PerceptionBundle:
+    """Best-effort lab-style loads. Skip heavy pieces with flags on CPU."""
     global _BUNDLE
     if use_stub:
         _BUNDLE = PerceptionBundle(backend="stub", models={})
@@ -43,32 +64,115 @@ def load_perception_models(*, device: str = "cpu", use_stub: bool = False) -> Pe
     try:
         import torch
 
-        models["torch_device"] = device if torch.cuda.is_available() or device == "cpu" else "cpu"
+        models["torch_device"] = "cuda" if (device == "cuda" and torch.cuda.is_available()) else "cpu"
     except Exception as exc:  # noqa: BLE001
         _BUNDLE = PerceptionBundle(backend=f"stub:torch_missing:{exc}", models={})
         return _BUNDLE
 
-    # Individual loads are best-effort so Colab can proceed cell-by-cell.
-    try:
-        import whisper
+    if load_vad:
+        try:
+            from silero_vad import load_silero_vad
 
-        models["asr"] = whisper.load_model(MODEL_PLAN["asr"].split("/")[-1], device=models["torch_device"])
-    except Exception as exc:  # noqa: BLE001
-        models["asr_error"] = str(exc)
+            models["vad"] = load_silero_vad()
+        except Exception as exc:  # noqa: BLE001
+            models["vad_error"] = str(exc)
 
-    try:
-        from transformers import CLIPModel, CLIPProcessor
+    if load_asr:
+        try:
+            import whisper
 
-        models["clip_processor"] = CLIPProcessor.from_pretrained(MODEL_PLAN["clip"])
-        models["clip"] = CLIPModel.from_pretrained(MODEL_PLAN["clip"])
-    except Exception as exc:  # noqa: BLE001
-        models["clip_error"] = str(exc)
+            size = MODEL_PLAN["asr"].split("/")[-1].replace("whisper-", "")
+            if size not in {"tiny", "base", "small", "medium", "large", "large-v2", "large-v3", "turbo"}:
+                size = "small"
+            models["asr"] = whisper.load_model(size, device=models["torch_device"])
+            models["asr_size"] = size
+        except Exception as exc:  # noqa: BLE001
+            models["asr_error"] = str(exc)
+
+    if load_clip:
+        # Prefer sentence-transformers path from CLIP Meera lab; fall back to transformers.
+        try:
+            from sentence_transformers import SentenceTransformer
+
+            models["clip_st"] = SentenceTransformer("clip-ViT-B-32")
+            models["clip_backend"] = "sentence_transformers"
+        except Exception:
+            try:
+                from transformers import CLIPModel, CLIPProcessor
+
+                models["clip_processor"] = CLIPProcessor.from_pretrained(MODEL_PLAN["clip"])
+                models["clip"] = CLIPModel.from_pretrained(MODEL_PLAN["clip"])
+                models["clip_backend"] = "transformers"
+            except Exception as exc:  # noqa: BLE001
+                models["clip_error"] = str(exc)
+
+    if load_tts:
+        try:
+            from transformers import AutoTokenizer, VitsModel
+
+            for key, mid in (("tts_te", MODEL_PLAN["tts_te"]), ("tts_en", MODEL_PLAN["tts_en"])):
+                models[key] = VitsModel.from_pretrained(mid)
+                models[f"{key}_tok"] = AutoTokenizer.from_pretrained(mid)
+        except Exception as exc:  # noqa: BLE001
+            models["tts_error"] = str(exc)
+
+    if load_vlm:
+        try:
+            from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+            import torch
+
+            mid = MODEL_PLAN["vlm"]
+            models["vlm_processor"] = AutoProcessor.from_pretrained(mid, trust_remote_code=True)
+            kwargs: dict[str, Any] = {"trust_remote_code": True, "device_map": "auto"}
+            if torch.cuda.is_available():
+                try:
+                    from transformers import BitsAndBytesConfig
+
+                    kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True)
+                except Exception:
+                    kwargs["torch_dtype"] = torch.float16
+            models["vlm"] = Qwen2_5_VLForConditionalGeneration.from_pretrained(mid, **kwargs)
+        except Exception as exc:  # noqa: BLE001
+            models["vlm_error"] = str(exc)
 
     _BUNDLE = PerceptionBundle(
         backend="partial" if any(k.endswith("_error") for k in models) else "loaded",
         models=models,
     )
     return _BUNDLE
+
+
+def run_vad(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
+    """Silero VAD timestamps (Taxila 11_02). Falls back to stub."""
+    t0 = time.perf_counter()
+    model = (_BUNDLE.models or {}).get("vad")
+    if model is not None and audio_path is not None:
+        try:
+            import torch
+            import torchaudio
+            from silero_vad import get_speech_timestamps
+
+            wav, sr = torchaudio.load(str(audio_path))
+            if wav.shape[0] > 1:
+                wav = wav.mean(dim=0, keepdim=True)
+            if sr != SR:
+                wav = torchaudio.functional.resample(wav, sr, SR)
+            wav = wav.squeeze(0)
+            spans = get_speech_timestamps(
+                wav, model, threshold=VAD_THRESHOLD, sampling_rate=SR, return_seconds=True
+            )
+            return {
+                "speech_spans": spans,
+                "has_speech": bool(spans),
+                "backend": "silero_vad",
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+                "audio_path": str(audio_path),
+            }
+        except Exception as exc:  # noqa: BLE001
+            out = run_vad_stub(audio_path, duration_sec)
+            out["error"] = str(exc)
+            return out
+    return run_vad_stub(audio_path, duration_sec)
 
 
 def run_vad_stub(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
@@ -83,19 +187,40 @@ def run_vad_stub(audio_path: str | Path | None, duration_sec: float = 2.4) -> di
     }
 
 
+def detect_asr_language(audio_path: str | Path) -> dict:
+    """Whisper language ID (Taxila 11_03 detect_language cell)."""
+    model = (_BUNDLE.models or {}).get("asr")
+    if model is None:
+        return {"language": None, "probs": {}, "backend": "unavailable"}
+    import whisper
+
+    audio = whisper.load_audio(str(audio_path))
+    clip = whisper.pad_or_trim(audio)
+    mel = whisper.log_mel_spectrogram(clip, n_mels=model.dims.n_mels).to(model.device)
+    _, probs = model.detect_language(mel)
+    top = sorted(probs.items(), key=lambda x: -x[1])[:3]
+    return {
+        "language": top[0][0] if top else None,
+        "probs": {k: float(v) for k, v in top},
+        "backend": "whisper_detect_language",
+    }
+
+
 def transcribe_asr(
     audio_path: str | Path | None,
     *,
     language: str = "te",
     transcript_override: str | None = None,
     confidence_override: float | None = None,
+    auto_detect_language: bool = False,
 ) -> dict:
+    """Whisper transcribe (Taxila 11_03). language=te|en|None."""
     t0 = time.perf_counter()
-    lang = asr_language_code(language)
+    lang = None if auto_detect_language else asr_language_code(language)
     if transcript_override is not None:
         return {
             "text": transcript_override,
-            "language": lang,
+            "language": lang or asr_language_code(language),
             "confidence": confidence_override if confidence_override is not None else 0.9,
             "backend": "override",
             "latency_ms": (time.perf_counter() - t0) * 1000,
@@ -103,23 +228,32 @@ def transcribe_asr(
 
     model = (_BUNDLE.models or {}).get("asr")
     if model is not None and audio_path is not None:
-        result = model.transcribe(str(audio_path), language=lang)
+        kwargs = {"task": "transcribe"}
+        if lang:
+            kwargs["language"] = lang
+        result = model.transcribe(str(audio_path), **kwargs)
         segs = result.get("segments") or []
         conf = 0.0
         if segs:
-            conf = float(sum(max(0.0, s.get("avg_logprob", -1.0) + 1.0) for s in segs) / len(segs))
+            conf = float(
+                sum(max(0.0, s.get("avg_logprob", -1.0) + 1.0) for s in segs) / len(segs)
+            )
             conf = max(0.05, min(0.99, conf))
         return {
             "text": result.get("text", "").strip(),
-            "language": lang,
+            "language": result.get("language") or lang or "te",
             "confidence": conf or 0.7,
-            "backend": MODEL_PLAN["asr"],
+            "backend": f"whisper-{(_BUNDLE.models or {}).get('asr_size', 'small')}",
             "latency_ms": (time.perf_counter() - t0) * 1000,
+            "segments": [
+                {"start": s.get("start"), "end": s.get("end"), "text": s.get("text")}
+                for s in segs[:20]
+            ],
         }
 
     return {
         "text": "",
-        "language": lang,
+        "language": lang or "te",
         "confidence": 0.0,
         "backend": "unavailable",
         "latency_ms": (time.perf_counter() - t0) * 1000,
@@ -128,6 +262,7 @@ def transcribe_asr(
 
 
 def clip_triage(image_path: str | Path | None, *, labels_override: list[str] | None = None) -> dict:
+    """CLIP zero-shot triage (Taxila 11_04 Meera pattern): softmax over labels + gap."""
     t0 = time.perf_counter()
     if labels_override:
         in_scope = any(
@@ -138,17 +273,46 @@ def clip_triage(image_path: str | Path | None, *, labels_override: list[str] | N
             "in_scope": in_scope,
             "top_label": labels_override[0],
             "scores": {lab: 0.8 for lab in labels_override},
+            "prob": 0.8,
+            "gap": 0.2,
+            "action": "route_to_vlm" if in_scope else "out_of_scope",
             "backend": "override",
             "latency_ms": (time.perf_counter() - t0) * 1000,
         }
 
     models = _BUNDLE.models or {}
+    prompts = list(CLIP_IN_SCOPE_PROMPTS) + list(CLIP_OUT_SCOPE_PROMPTS)
+
+    if models.get("clip_st") is not None and image_path is not None:
+        from PIL import Image
+        from sentence_transformers import util
+
+        img_vec = models["clip_st"].encode(Image.open(image_path))
+        txt_vecs = models["clip_st"].encode(prompts)
+        scores = util.cos_sim(img_vec, txt_vecs)[0]
+        probs = (scores * 100).softmax(dim=0)
+        best_i = int(probs.argmax())
+        ordered = sorted(enumerate(probs.tolist()), key=lambda x: -x[1])
+        gap = float(ordered[0][1] - ordered[1][1]) if len(ordered) > 1 else 1.0
+        best = prompts[best_i]
+        in_scope = best in CLIP_IN_SCOPE_PROMPTS
+        action = "ask_retake" if gap < 0.05 else ("route_to_vlm" if in_scope else "out_of_scope")
+        return {
+            "in_scope": in_scope,
+            "top_label": best,
+            "scores": {p: float(probs[i]) for i, p in enumerate(prompts)},
+            "prob": float(probs[best_i]),
+            "gap": gap,
+            "action": action,
+            "backend": "sentence_transformers/clip-ViT-B-32",
+            "latency_ms": (time.perf_counter() - t0) * 1000,
+        }
+
     if models.get("clip") is not None and image_path is not None:
         from PIL import Image
         import torch
 
         image = Image.open(image_path).convert("RGB")
-        prompts = list(CLIP_IN_SCOPE_PROMPTS) + list(CLIP_OUT_SCOPE_PROMPTS)
         inputs = models["clip_processor"](
             text=prompts, images=image, return_tensors="pt", padding=True
         )
@@ -156,12 +320,17 @@ def clip_triage(image_path: str | Path | None, *, labels_override: list[str] | N
             out = models["clip"](**inputs)
             probs = out.logits_per_image.softmax(dim=1)[0]
         best_i = int(probs.argmax())
+        ordered = sorted(enumerate(probs.tolist()), key=lambda x: -x[1])
+        gap = float(ordered[0][1] - ordered[1][1]) if len(ordered) > 1 else 1.0
         best = prompts[best_i]
         in_scope = best in CLIP_IN_SCOPE_PROMPTS
         return {
             "in_scope": in_scope,
             "top_label": best,
             "scores": {p: float(probs[i]) for i, p in enumerate(prompts)},
+            "prob": float(probs[best_i]),
+            "gap": gap,
+            "action": "route_to_vlm" if in_scope else "out_of_scope",
             "backend": MODEL_PLAN["clip"],
             "latency_ms": (time.perf_counter() - t0) * 1000,
         }
@@ -170,6 +339,9 @@ def clip_triage(image_path: str | Path | None, *, labels_override: list[str] | N
         "in_scope": True,
         "top_label": "software error screenshot",
         "scores": {},
+        "prob": 0.5,
+        "gap": 0.0,
+        "action": "route_to_vlm",
         "backend": "stub_default_in_scope",
         "latency_ms": (time.perf_counter() - t0) * 1000,
     }
@@ -182,7 +354,6 @@ def estimate_blur_score(image_path: str | Path | None, override: float | None = 
         return 200.0
     try:
         import cv2
-        import numpy as np
 
         img = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
         if img is None:
@@ -196,15 +367,56 @@ def describe_image_vlm(
     image_path: str | Path | None,
     *,
     description_override: str | None = None,
+    question: str = "What error is shown and which order id if any?",
 ) -> dict:
+    """ELS3-style describe-then-answer; open-weight VLM when loaded."""
     t0 = time.perf_counter()
     if description_override is not None:
         return {
             "description": description_override,
             "step1_visible": description_override,
+            "evidence": [{"type": "vlm_span", "text": description_override[:120]}],
             "backend": "override",
             "latency_ms": (time.perf_counter() - t0) * 1000,
         }
+
+    models = _BUNDLE.models or {}
+    if models.get("vlm") is not None and image_path is not None:
+        try:
+            from PIL import Image
+
+            processor = models["vlm_processor"]
+            model = models["vlm"]
+            image = Image.open(image_path).convert("RGB")
+            messages = [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image"},
+                        {"type": "text", "text": DESCRIBE_THEN_ANSWER_PROMPT + f"\nQuestion: {question}"},
+                    ],
+                }
+            ]
+            text = processor.apply_chat_template(messages, add_generation_prompt=True)
+            inputs = processor(text=[text], images=[image], return_tensors="pt")
+            inputs = {k: v.to(model.device) for k, v in inputs.items()}
+            out_ids = model.generate(**inputs, max_new_tokens=256)
+            decoded = processor.batch_decode(out_ids, skip_special_tokens=True)[0]
+            return {
+                "description": decoded,
+                "step1_visible": decoded,
+                "evidence": [{"type": "vlm_span", "text": decoded[:160]}],
+                "backend": MODEL_PLAN["vlm"],
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+            }
+        except Exception as exc:  # noqa: BLE001
+            return {
+                "description": f"VLM error: {exc}",
+                "step1_visible": "",
+                "backend": "vlm_error",
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+            }
+
     return {
         "description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
         "step1_visible": "",
@@ -219,10 +431,43 @@ def synthesize_tts(
     language: str = "te",
     out_path: str | Path | None = None,
 ) -> dict:
+    """MMS-TTS (ELS3 pattern). Writes wav when models loaded."""
     t0 = time.perf_counter()
     spoken = normalize_spoken_numbers(text)
     lang = asr_language_code(language)
+    key = "tts_te" if lang == "te" else "tts_en"
     model_id = MODEL_PLAN["tts_te"] if lang == "te" else MODEL_PLAN["tts_en"]
+    models = _BUNDLE.models or {}
+    if models.get(key) is not None:
+        try:
+            import torch
+            import scipy.io.wavfile as wavfile
+
+            tok = models[f"{key}_tok"]
+            model = models[key]
+            inputs = tok(spoken, return_tensors="pt")
+            with torch.no_grad():
+                wave = model(**inputs).waveform[0].cpu().numpy()
+            path = Path(out_path) if out_path else Path("tts_out.wav")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            wavfile.write(str(path), rate=model.config.sampling_rate, data=wave)
+            return {
+                "text": spoken,
+                "language": lang,
+                "model": model_id,
+                "audio_path": str(path),
+                "backend": "mms-tts",
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+            }
+        except Exception as exc:  # noqa: BLE001
+            return {
+                "text": spoken,
+                "language": lang,
+                "model": model_id,
+                "backend": f"tts_error:{exc}",
+                "latency_ms": (time.perf_counter() - t0) * 1000,
+            }
+
     return {
         "text": spoken,
         "language": lang,
@@ -230,5 +475,5 @@ def synthesize_tts(
         "audio_path": str(out_path) if out_path else None,
         "backend": "pending_colab_load",
         "latency_ms": (time.perf_counter() - t0) * 1000,
-        "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab.",
+        "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True).",
     }

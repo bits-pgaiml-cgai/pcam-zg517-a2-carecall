@@ -14,7 +14,7 @@ from src.perception import (
     clip_triage,
     describe_image_vlm,
     estimate_blur_score,
-    run_vad_stub,
+    run_vad,
     synthesize_tts,
     transcribe_asr,
 )
@@ -82,7 +82,7 @@ def run_turn(
 ) -> TurnTrace:
     trace = TurnTrace()
 
-    vad = run_vad_stub(audio_path)
+    vad = run_vad(audio_path)
     trace.vad = vad
     trace.latency_ms["vad"] = vad.get("latency_ms", 0)
 

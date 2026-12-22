@@ -72,11 +72,26 @@ Exact names and versions are pinned in the Colab notebook and reported in D2.
 5. **Repair** — ≥2 paths (e.g. low ASR → confirm; blurry screenshot → retake guidance)  
 6. **Reply** — short spoken gist (TTS) + screen details (marked image / steps / table)
 
+## Lab lineage (wired into notebook + `src/`)
+
+Perception and rails follow Taxila / Teams lab patterns (Transformers on Colab T4 — not Ollama):
+
+| Stage | Lab reference | CareCall module |
+|-------|---------------|-----------------|
+| VAD | `11_02_Silero_VAD_Demo` | `src/perception.py` → `run_vad` / Silero |
+| ASR | `11_03_Whisper_Record_and_Transcribe` | Whisper `te` / `en` |
+| CLIP | `11_04_CLIP_Meera_Triage_Demo` | CLIP screenshot triage |
+| VLM / TTS | `12_01_ELS3_Multimodal_Engineering_Lab` | Qwen2.5-VL + MMS-TTS |
+| Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
+| LLM | Transformers 4-bit on Colab T4 | `src/llm_core.py` |
+
+Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 (`LOAD_HEAVY = True`) loads the real stack.
+
 ## Where to run
 
 | Environment | How |
 |-------------|-----|
-| **Google Colab (graded path)** | Open `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb` → Runtime → Run all |
+| **Google Colab (graded path)** | Open notebook → Runtime → T4 → set `LOAD_HEAVY = True` → Run all |
 | **Local Windows (dev)** | `powershell -ExecutionPolicy Bypass -File scripts\local_windows_bootstrap.ps1` |
 
 ```bash
