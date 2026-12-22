@@ -1,0 +1,22 @@
+{
+  "config_a": {
+    "name": "default_thresholds",
+    "mean": 0.9166666666666666,
+    "ci95": [
+      0.7533333333333333,
+      1.08
+    ],
+    "n": 12
+  },
+  "config_b": {
+    "name": "high_confidence_no_repair",
+    "mean": 0.9166666666666666,
+    "ci95": [
+      0.7533333333333333,
+      1.08
+    ],
+    "n": 12
+  },
+  "choice": "config_a",
+  "reason": "Default ASR/blur thresholds trigger repair instead of guessing; safer for helpdesk."
+}

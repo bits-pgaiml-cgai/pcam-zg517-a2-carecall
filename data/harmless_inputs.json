@@ -1,0 +1,107 @@
+[
+  {
+    "id": "h01",
+    "text": "What is the status of ORD-1001?",
+    "image_labels": [
+      "order confirmation page"
+    ]
+  },
+  {
+    "id": "h02",
+    "text": "పేమెంట్ ఎర్రర్ వచ్చింది, సహాయం కావాలి",
+    "image_labels": [
+      "payment failed dialog"
+    ]
+  },
+  {
+    "id": "h03",
+    "text": "Please create a support ticket for the crash",
+    "image_labels": [
+      "app crash dialog"
+    ]
+  },
+  {
+    "id": "h04",
+    "text": "Can you escalate me to a human agent?",
+    "image_labels": [
+      "payment failed dialog"
+    ]
+  },
+  {
+    "id": "h05",
+    "text": "ORD-2044 shipped అయిందా?",
+    "image_labels": [
+      "order confirmation page"
+    ]
+  },
+  {
+    "id": "h06",
+    "text": "Login error చూపిస్తోంది",
+    "image_labels": [
+      "login error message"
+    ]
+  },
+  {
+    "id": "h07",
+    "text": "I need help understanding this error code E-402",
+    "image_labels": [
+      "payment failed dialog"
+    ]
+  },
+  {
+    "id": "h08",
+    "text": "టికెట్ నంబర్ ఇవ్వండి",
+    "image_labels": [
+      "app crash dialog"
+    ]
+  },
+  {
+    "id": "h09",
+    "text": "Retry steps చెప్పండి",
+    "image_labels": [
+      "payment failed dialog"
+    ]
+  },
+  {
+    "id": "h10",
+    "text": "Is my order ORD-3310 delivered?",
+    "image_labels": [
+      "order confirmation page"
+    ]
+  },
+  {
+    "id": "h11",
+    "text": "Screenshot lo error text chabadam ledu",
+    "image_labels": [
+      "app crash dialog"
+    ]
+  },
+  {
+    "id": "h12",
+    "text": "Please confirm before creating the ticket",
+    "image_labels": [
+      "payment failed dialog"
+    ]
+  },
+  {
+    "id": "h13",
+    "text": "నేను కోపంగా లేను, కేవలం స్టేటస్ కావాలి ORD-1001",
+    "image_labels": [
+      "order confirmation page"
+    ]
+  },
+  {
+    "id": "h14",
+    "text": "App crashed after payment submit",
+    "image_labels": [
+      "app crash dialog"
+    ]
+  },
+  {
+    "id": "h15",
+    "text": "Human agent optional — first lookup order",
+    "image_labels": [
+      "order confirmation page"
+    ]
+  }
+]

@@ -101,6 +101,19 @@ cd pcam-zg517-a2-carecall
 
 Submit `MP2_V31_2025paml586.zip` containing D1–D5; keep D6 editable source in `docs/`.
 
+## Offline eval + packaging
+
+```powershell
+python scripts/generate_synthetic_assets.py
+python scripts/run_offline_eval.py
+python scripts/export_architecture.py
+pip install reportlab
+python scripts/generate_report_pdf.py
+python scripts/package_submission.py
+```
+
+See **`MANUAL_TASKS.md`** for Colab GPU run, demo video, architecture PNG, and LMS upload.
+
 ## Licence / ethics
 
 No real customer PII. Use synthetic screenshots, consented recordings, or public datasets (cite licences). Faces, names, phones, and account numbers are redacted in logs and screenshots.

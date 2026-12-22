@@ -1,0 +1,917 @@
+[
+  {
+    "transcript": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+    "transcript_redacted": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+    "language": "te",
+    "code_mixed": true,
+    "dialect": "Coastal Andhra",
+    "dialect_id": "coastal_andhra",
+    "subdialect": null,
+    "subdialect_id": null,
+    "dialect_meta": {
+      "dialect_id": "coastal_andhra",
+      "common_name": "Coastal Andhra",
+      "region": "Central",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {},
+        "hits": []
+      },
+      "subdialect_id": null,
+      "subdialect_name": null,
+      "subdialect": null,
+      "subdialect_applied": false
+    },
+    "asr_confidence": 0.9,
+    "emotion": {
+      "label": "neutral",
+      "score": 0.55,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.0029999646358191967,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.0048999791033566
+    },
+    "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
+    "tool_calls": [
+      {
+        "tool": "lookup_order",
+        "args": {
+          "order_id": "[ORDER_ID]"
+        }
+      },
+      {
+        "tool": "create_ticket",
+        "args": {
+          "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "[ORDER_ID]"
+      },
+      {
+        "type": "record",
+        "record_id": "TKT-714CE35A"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Look up the order before creating a ticket.",
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "thought": "Create a ticket grounded in the order lookup.",
+          "tool": "create_ticket",
+          "args": {
+            "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "thoughts": [
+        "Look up the order before creating a ticket.",
+        "Create a ticket grounded in the order lookup."
+      ],
+      "actions": [
+        {
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "lookup_order",
+          "result": {
+            "ok": true,
+            "order": {
+              "order_id": "[ORDER_ID]",
+              "status": "payment_failed",
+              "items": [
+                "Wireless mouse",
+                "USB-C hub"
+              ],
+              "amount_inr": 2499,
+              "currency": "INR",
+              "customer_mask": "U-***586"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "[ORDER_ID]"
+            },
+            "latency_ms": 1.1505000293254852
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "result": {
+            "ok": true,
+            "ticket": {
+              "ticket_id": "TKT-714CE35A",
+              "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+              "category": "payment",
+              "order_id": "[ORDER_ID]",
+              "urgency": "high",
+              "created_at": "2026-12-22T02:57:25.090055+00:00",
+              "status": "open"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "TKT-714CE35A"
+            },
+            "latency_ms": 2.7677000034600496
+          }
+        }
+      ],
+      "stopped_reason": "completed"
+    },
+    "blocked": false,
+    "reply_text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "spoken_gist": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "tts": {
+      "text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.015600002370774746,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {
+      "mode": "table",
+      "rows": [
+        {
+          "ticket_id": "TKT-714CE35A",
+          "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high",
+          "created_at": "2026-12-22T02:57:25.090055+00:00",
+          "status": "open"
+        }
+      ]
+    },
+    "latency_ms": {
+      "vad": 0.0029999646358191967,
+      "asr": 0.001400010660290718,
+      "clip": 0.0048999791033566,
+      "vlm": 0.000700005330145359
+    },
+    "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
+  },
+  {
+    "transcript": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+    "transcript_redacted": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+    "language": "te",
+    "code_mixed": true,
+    "dialect": "Telangana",
+    "dialect_id": "telangana",
+    "subdialect": null,
+    "subdialect_id": null,
+    "dialect_meta": {
+      "dialect_id": "telangana",
+      "common_name": "Telangana",
+      "region": "Northern",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 1.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 1.5,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {},
+        "hits": [
+          "కదా"
+        ]
+      },
+      "subdialect_id": null,
+      "subdialect_name": null,
+      "subdialect": null,
+      "subdialect_applied": false
+    },
+    "asr_confidence": 0.9,
+    "emotion": {
+      "label": "neutral",
+      "score": 0.55,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.001700012944638729,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.003999972250312567
+    },
+    "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
+    "tool_calls": [
+      {
+        "tool": "lookup_order",
+        "args": {
+          "order_id": "[ORDER_ID]"
+        }
+      },
+      {
+        "tool": "create_ticket",
+        "args": {
+          "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "[ORDER_ID]"
+      },
+      {
+        "type": "record",
+        "record_id": "TKT-2087CDC9"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Look up the order before creating a ticket.",
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "thought": "Create a ticket grounded in the order lookup.",
+          "tool": "create_ticket",
+          "args": {
+            "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "thoughts": [
+        "Look up the order before creating a ticket.",
+        "Create a ticket grounded in the order lookup."
+      ],
+      "actions": [
+        {
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "lookup_order",
+          "result": {
+            "ok": true,
+            "order": {
+              "order_id": "[ORDER_ID]",
+              "status": "payment_failed",
+              "items": [
+                "Wireless mouse",
+                "USB-C hub"
+              ],
+              "amount_inr": 2499,
+              "currency": "INR",
+              "customer_mask": "U-***586"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "[ORDER_ID]"
+            },
+            "latency_ms": 0.9024000028148293
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "result": {
+            "ok": true,
+            "ticket": {
+              "ticket_id": "TKT-2087CDC9",
+              "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+              "category": "payment",
+              "order_id": "[ORDER_ID]",
+              "urgency": "high",
+              "created_at": "2026-12-22T02:57:25.095457+00:00",
+              "status": "open"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "TKT-2087CDC9"
+            },
+            "latency_ms": 2.4503999738954008
+          }
+        }
+      ],
+      "stopped_reason": "completed"
+    },
+    "blocked": false,
+    "reply_text": "టికెట్ పెట్టేశా. వివరాలు స్క్రీన్ మీద ఉన్నాయి.",
+    "spoken_gist": "టికెట్ పెట్టేశా. వివరాలు స్క్రీన్ మీద ఉన్నాయి.",
+    "tts": {
+      "text": "టికెట్ పెట్టేశా. వివరాలు స్క్రీన్ మీద ఉన్నాయి.",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.012700038496404886,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {
+      "mode": "table",
+      "rows": [
+        {
+          "ticket_id": "TKT-2087CDC9",
+          "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high",
+          "created_at": "2026-12-22T02:57:25.095457+00:00",
+          "status": "open"
+        }
+      ]
+    },
+    "latency_ms": {
+      "vad": 0.001700012944638729,
+      "asr": 0.001200009137392044,
+      "clip": 0.003999972250312567,
+      "vlm": 0.001100008375942707
+    },
+    "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నా…"
+  },
+  {
+    "transcript": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+    "transcript_redacted": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+    "language": "te",
+    "code_mixed": true,
+    "dialect": "Rayalaseema",
+    "dialect_id": "rayalaseema",
+    "subdialect": "Kurnool",
+    "subdialect_id": "kurnool",
+    "dialect_meta": {
+      "dialect_id": "rayalaseema",
+      "common_name": "Rayalaseema",
+      "region": "Southern",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 3.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {
+          "kurnool": 1.5,
+          "kadapa": 1.5,
+          "anantapur": 1.5
+        },
+        "hits": [
+          "రాయలసీమ",
+          "సీమ"
+        ]
+      },
+      "subdialect_id": "kurnool",
+      "subdialect_name": "Kurnool",
+      "subdialect": {
+        "subdialect_id": "kurnool",
+        "common_name": "Kurnool",
+        "parent_id": "rayalaseema",
+        "districts": [
+          "Kurnool",
+          "Nandyal"
+        ],
+        "confidence": 0.333,
+        "source": "lexical_phonetic_cues",
+        "scores": {
+          "kurnool": 1.5,
+          "kadapa": 1.5,
+          "anantapur": 1.5
+        },
+        "lexicon_hits": [
+          "రాయలసీమ",
+          "సీమ"
+        ]
+      },
+      "subdialect_applied": true
+    },
+    "asr_confidence": 0.9,
+    "emotion": {
+      "label": "neutral",
+      "score": 0.55,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.001100008375942707,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.0037999707274138927
+    },
+    "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
+    "tool_calls": [
+      {
+        "tool": "lookup_order",
+        "args": {
+          "order_id": "[ORDER_ID]"
+        }
+      },
+      {
+        "tool": "create_ticket",
+        "args": {
+          "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "[ORDER_ID]"
+      },
+      {
+        "type": "record",
+        "record_id": "TKT-56B6E909"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Look up the order before creating a ticket.",
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "thought": "Create a ticket grounded in the order lookup.",
+          "tool": "create_ticket",
+          "args": {
+            "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "thoughts": [
+        "Look up the order before creating a ticket.",
+        "Create a ticket grounded in the order lookup."
+      ],
+      "actions": [
+        {
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "lookup_order",
+          "result": {
+            "ok": true,
+            "order": {
+              "order_id": "[ORDER_ID]",
+              "status": "payment_failed",
+              "items": [
+                "Wireless mouse",
+                "USB-C hub"
+              ],
+              "amount_inr": 2499,
+              "currency": "INR",
+              "customer_mask": "U-***586"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "[ORDER_ID]"
+            },
+            "latency_ms": 1.208700006827712
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "result": {
+            "ok": true,
+            "ticket": {
+              "ticket_id": "TKT-56B6E909",
+              "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+              "category": "payment",
+              "order_id": "[ORDER_ID]",
+              "urgency": "high",
+              "created_at": "2026-12-22T02:57:25.100823+00:00",
+              "status": "open"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "TKT-56B6E909"
+            },
+            "latency_ms": 3.5969000309705734
+          }
+        }
+      ],
+      "stopped_reason": "completed"
+    },
+    "blocked": false,
+    "reply_text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "spoken_gist": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "tts": {
+      "text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.025999965146183968,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {
+      "mode": "table",
+      "rows": [
+        {
+          "ticket_id": "TKT-56B6E909",
+          "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high",
+          "created_at": "2026-12-22T02:57:25.100823+00:00",
+          "status": "open"
+        }
+      ]
+    },
+    "latency_ms": {
+      "vad": 0.001100008375942707,
+      "asr": 0.008400005754083395,
+      "clip": 0.0037999707274138927,
+      "vlm": 0.000300002284348011
+    },
+    "ack": "స్క్రీన్‌షాట్ అందింది, పరిశీలిస్తున్నాను…"
+  },
+  {
+    "transcript": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+    "transcript_redacted": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+    "language": "te",
+    "code_mixed": true,
+    "dialect": "North Andhra",
+    "dialect_id": "north_andhra",
+    "subdialect": "Visakhapatnam",
+    "subdialect_id": "visakhapatnam",
+    "dialect_meta": {
+      "dialect_id": "north_andhra",
+      "common_name": "North Andhra",
+      "region": "Eastern",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 1.5
+        },
+        "subdialect": {},
+        "hits": [
+          "ఉత్తరాంధ్ర"
+        ]
+      },
+      "subdialect_id": "visakhapatnam",
+      "subdialect_name": "Visakhapatnam",
+      "subdialect": {
+        "subdialect_id": "visakhapatnam",
+        "common_name": "Visakhapatnam",
+        "parent_id": "north_andhra",
+        "districts": [
+          "Visakhapatnam",
+          "Anakapalli",
+          "Vizag"
+        ],
+        "confidence": 1.0,
+        "source": "lexical_phonetic_cues",
+        "scores": {
+          "visakhapatnam": 1.0
+        },
+        "lexicon_hits": [
+          "ఉత్తరాంధ్ర"
+        ]
+      },
+      "subdialect_applied": true
+    },
+    "asr_confidence": 0.9,
+    "emotion": {
+      "label": "neutral",
+      "score": 0.55,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.001800013706088066,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.004199973773211241
+    },
+    "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
+    "tool_calls": [
+      {
+        "tool": "lookup_order",
+        "args": {
+          "order_id": "[ORDER_ID]"
+        }
+      },
+      {
+        "tool": "create_ticket",
+        "args": {
+          "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "[ORDER_ID]"
+      },
+      {
+        "type": "record",
+        "record_id": "TKT-6E345CBE"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Look up the order before creating a ticket.",
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "thought": "Create a ticket grounded in the order lookup.",
+          "tool": "create_ticket",
+          "args": {
+            "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "thoughts": [
+        "Look up the order before creating a ticket.",
+        "Create a ticket grounded in the order lookup."
+      ],
+      "actions": [
+        {
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "args": {
+            "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+            "category": "payment",
+            "order_id": "[ORDER_ID]",
+            "urgency": "high"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "lookup_order",
+          "result": {
+            "ok": true,
+            "order": {
+              "order_id": "[ORDER_ID]",
+              "status": "payment_failed",
+              "items": [
+                "Wireless mouse",
+                "USB-C hub"
+              ],
+              "amount_inr": 2499,
+              "currency": "INR",
+              "customer_mask": "U-***586"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "[ORDER_ID]"
+            },
+            "latency_ms": 1.1092000058852136
+          }
+        },
+        {
+          "tool": "create_ticket",
+          "result": {
+            "ok": true,
+            "ticket": {
+              "ticket_id": "TKT-6E345CBE",
+              "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+              "category": "payment",
+              "order_id": "[ORDER_ID]",
+              "urgency": "high",
+              "created_at": "2026-12-22T02:57:25.107799+00:00",
+              "status": "open"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "TKT-6E345CBE"
+            },
+            "latency_ms": 2.2329000057652593
+          }
+        }
+      ],
+      "stopped_reason": "completed"
+    },
+    "blocked": false,
+    "reply_text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "spoken_gist": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+    "tts": {
+      "text": "టికెట్ సృష్టించాను. వివరాలు స్క్రీన్‌పై ఉన్నాయి.",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.012899981811642647,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {
+      "mode": "table",
+      "rows": [
+        {
+          "ticket_id": "TKT-6E345CBE",
+          "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
+          "category": "payment",
+          "order_id": "[ORDER_ID]",
+          "urgency": "high",
+          "created_at": "2026-12-22T02:57:25.107799+00:00",
+          "status": "open"
+        }
+      ]
+    },
+    "latency_ms": {
+      "vad": 0.001800013706088066,
+      "asr": 0.001300009898841381,
+      "clip": 0.004199973773211241,
+      "vlm": 0.000300002284348011
+    },
+    "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
+  }
+]

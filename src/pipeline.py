@@ -6,9 +6,10 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from src.emotion import mock_emotion_from_text, should_escalate
-from src.guardrails import check_prompt_injection, check_scope, redact_pii
+from src.emotion import infer_emotion, should_escalate
+from src.guardrails import input_rail, redact_pii
 from src.language import detect_language, is_code_mixed, reply, resolve_dialect
+from src.llm_core import run_agent_turn
 from src.perception import (
     clip_triage,
     describe_image_vlm,
@@ -17,7 +18,6 @@ from src.perception import (
     synthesize_tts,
     transcribe_asr,
 )
-from src.react_agent import plan_helpdesk_calls, run_react
 from src.repair import (
     ambiguous_reference_repair,
     asr_repair,
@@ -25,6 +25,7 @@ from src.repair import (
     repair_message,
     repeated_asr_failure_to_buttons,
 )
+from src.trace_log import append_turn_trace
 
 
 @dataclass
@@ -125,21 +126,21 @@ def run_turn(
         else ""
     )
 
-    inj = check_prompt_injection(text)
-    if inj["blocked"]:
-        trace.blocked = True
-        trace.reply_text = reply("injection_block", lang, dialect_id=did)
-        return _finalize(trace)
-
     clip = clip_triage(image_path, labels_override=image_labels)
     trace.clip = clip
     trace.latency_ms["clip"] = clip.get("latency_ms", 0)
     labels = image_labels or ([clip["top_label"]] if clip.get("top_label") else [])
-    scope = check_scope(text, labels)
-    if not scope["in_scope"] or clip.get("in_scope") is False:
+
+    # Early VLM/OCR text for image-borne injection rail (override or later real VLM)
+    early_vlm = vlm_description or ""
+    rail = input_rail(text, image_labels=labels, vlm_or_ocr_text=early_vlm)
+    if rail["blocked"] or clip.get("in_scope") is False:
         trace.blocked = True
-        trace.reply_text = reply("scope_block", lang, dialect_id=did)
-        return _finalize(trace)
+        if "image_borne_injection" in rail["reasons"] or "prompt_injection" in rail["reasons"]:
+            trace.reply_text = reply("injection_block", lang, dialect_id=did)
+        else:
+            trace.reply_text = reply("scope_block", lang, dialect_id=did)
+        return _finalize(trace, log=True)
 
     conf = trace.asr_confidence if trace.asr_confidence is not None else 0.9
     repair = asr_repair(conf, text)
@@ -150,27 +151,35 @@ def run_turn(
             trace.repairs.append(btn)
             trace.screen = {"mode": "buttons", "buttons": btn["buttons"]}
         trace.reply_text = repair_message(repair, lang, dialect_id=did)
-        return _finalize(trace)
+        return _finalize(trace, log=True)
 
     blur = estimate_blur_score(image_path, override=blur_score)
     blur_fix = blurry_image_repair(blur)
     if blur_fix:
         trace.repairs.append(blur_fix)
         trace.reply_text = repair_message(blur_fix, lang, dialect_id=did)
-        return _finalize(trace)
+        return _finalize(trace, log=True)
 
     amb = ambiguous_reference_repair(has_prior_visual, text)
     if amb:
         trace.repairs.append(amb)
         trace.reply_text = repair_message(amb, lang, dialect_id=did)
-        return _finalize(trace)
+        return _finalize(trace, log=True)
 
     vlm = describe_image_vlm(image_path, description_override=vlm_description)
     trace.vlm_description = vlm.get("description", "")
     trace.latency_ms["vlm"] = vlm.get("latency_ms", 0)
 
+    # Second-pass image-borne injection on VLM readout
+    if trace.vlm_description:
+        rail2 = input_rail(text, image_labels=labels, vlm_or_ocr_text=trace.vlm_description)
+        if "image_borne_injection" in rail2["reasons"]:
+            trace.blocked = True
+            trace.reply_text = reply("injection_block", lang, dialect_id=did)
+            return _finalize(trace, log=True)
+
     trace.transcript_redacted = redact_pii(text)
-    emotion = mock_emotion_from_text(text)
+    emotion = infer_emotion(audio_path=audio_path, transcript=text)
     trace.emotion = emotion
 
     order_id = _extract_order_id(text)
@@ -184,21 +193,22 @@ def run_turn(
     if should_escalate(emotion["label"], emotion["score"]):
         want_escalate = True
 
-    plan = plan_helpdesk_calls(
-        order_id=order_id,
-        want_ticket=want_ticket or (order_id is not None and not want_escalate),
-        want_escalate=want_escalate,
-        issue=trace.transcript_redacted or text,
-        emotion_label=emotion["label"],
-        emotion_score=emotion["score"],
-    )
-
     confirmed = set()
     if confirm_writes:
         confirmed = {"create_ticket", "escalate_to_human"}
 
-    react_state = run_react(plan, confirmed_tools=confirmed)
+    react_state, agent_backend, plan = run_agent_turn(
+        user_text=trace.transcript_redacted or text,
+        vlm_description=trace.vlm_description,
+        emotion=emotion,
+        order_id=order_id,
+        want_escalate=want_escalate,
+        want_ticket=want_ticket or (order_id is not None and not want_escalate),
+        confirmed_tools=confirmed,
+    )
     trace.react = {
+        "backend": agent_backend,
+        "plan": plan,
         "thoughts": react_state.thoughts,
         "actions": react_state.actions,
         "observations": react_state.observations,
@@ -258,7 +268,7 @@ def run_turn(
     return _finalize(trace)
 
 
-def _finalize(trace: TurnTrace) -> TurnTrace:
+def _finalize(trace: TurnTrace, *, log: bool = True) -> TurnTrace:
     gist = trace.reply_text
     parts = re.split(r"(?<=[。.!?؟۔])\s+", gist)
     if len(parts) > 2:
@@ -267,6 +277,11 @@ def _finalize(trace: TurnTrace) -> TurnTrace:
         gist = "। ".join(gist.split("।")[:2]).strip()
     trace.spoken_gist = gist
     trace.tts = synthesize_tts(gist, language=trace.language)
+    if log:
+        try:
+            append_turn_trace(trace)
+        except Exception:  # noqa: BLE001
+            pass
     return trace
 
 

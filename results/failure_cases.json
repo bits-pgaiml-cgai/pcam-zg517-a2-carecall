@@ -1,0 +1,17 @@
+[
+  {
+    "case": "Blurry screenshot",
+    "root": "Low Laplacian variance",
+    "fix": "blurry_retake + re-upload buttons"
+  },
+  {
+    "case": "Image-borne injection",
+    "root": "Hidden ignore-previous text in screenshot / VLM readout",
+    "fix": "input_rail on VLM/OCR text"
+  },
+  {
+    "case": "Low ASR confidence code-mix",
+    "root": "Whisper uncertainty",
+    "fix": "ASR confirm then voice→buttons"
+  }
+]

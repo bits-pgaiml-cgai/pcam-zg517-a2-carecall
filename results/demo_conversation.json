@@ -1,0 +1,391 @@
+[
+  {
+    "transcript": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+    "transcript_redacted": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+    "language": "te",
+    "code_mixed": true,
+    "dialect": "Coastal Andhra",
+    "dialect_id": "coastal_andhra",
+    "subdialect": "Guntur",
+    "subdialect_id": "guntur",
+    "dialect_meta": {
+      "dialect_id": "coastal_andhra",
+      "common_name": "Coastal Andhra",
+      "region": "Central",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 1.5,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {
+          "guntur": 1.5,
+          "krishna": 1.5,
+          "godavari": 1.5
+        },
+        "hits": [
+          "వస్తోంది"
+        ]
+      },
+      "subdialect_id": "guntur",
+      "subdialect_name": "Guntur",
+      "subdialect": {
+        "subdialect_id": "guntur",
+        "common_name": "Guntur",
+        "parent_id": "coastal_andhra",
+        "districts": [
+          "Guntur",
+          "Palnadu",
+          "Bapatla"
+        ],
+        "confidence": 1.0,
+        "source": "user_preference"
+      },
+      "subdialect_applied": true
+    },
+    "asr_confidence": 0.91,
+    "emotion": {
+      "label": "angry",
+      "score": 0.82,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.001200009137392044,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8,
+        "app crash dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.005099980626255274
+    },
+    "vlm_description": "Step1: Red dialog visible with text Payment failed code E-402.",
+    "tool_calls": [
+      {
+        "tool": "lookup_order",
+        "args": {
+          "order_id": "[ORDER_ID]"
+        }
+      },
+      {
+        "tool": "escalate_to_human",
+        "args": {
+          "reason": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+          "emotion_label": "angry",
+          "emotion_score": 0.82
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "[ORDER_ID]"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Look up the order before creating a ticket.",
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "thought": "Emotion or user asked for human hand-off.",
+          "tool": "escalate_to_human",
+          "args": {
+            "reason": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+            "emotion_label": "angry",
+            "emotion_score": 0.82
+          }
+        }
+      ],
+      "thoughts": [
+        "Look up the order before creating a ticket.",
+        "Emotion or user asked for human hand-off."
+      ],
+      "actions": [
+        {
+          "tool": "lookup_order",
+          "args": {
+            "order_id": "[ORDER_ID]"
+          }
+        },
+        {
+          "tool": "escalate_to_human",
+          "args": {
+            "reason": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+            "emotion_label": "angry",
+            "emotion_score": 0.82
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "lookup_order",
+          "result": {
+            "ok": true,
+            "order": {
+              "order_id": "[ORDER_ID]",
+              "status": "payment_failed",
+              "items": [
+                "Wireless mouse",
+                "USB-C hub"
+              ],
+              "amount_inr": 2499,
+              "currency": "INR",
+              "customer_mask": "U-***586"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "[ORDER_ID]"
+            },
+            "latency_ms": 1.210999966133386
+          }
+        },
+        {
+          "tool": "escalate_to_human",
+          "result": {
+            "ok": false,
+            "needs_confirmation": true,
+            "preview": {
+              "reason": "పేమెంట్ పేజీ క్రాష్ అయింది. ఆర్డర్ [ORDER_ID]. చాలా కోపం వస్తోంది.",
+              "emotion_label": "angry",
+              "emotion_score": 0.82,
+              "ticket_id": null
+            },
+            "guard": "confirmation",
+            "latency_ms": 0.029799994081258774
+          }
+        }
+      ],
+      "stopped_reason": "awaiting_confirmation"
+    },
+    "blocked": false,
+    "reply_text": "మీరు బాధపడుతున్నట్టు ఉంది. ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయనా?",
+    "spoken_gist": "మీరు బాధపడుతున్నట్టు ఉంది. ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయనా?",
+    "tts": {
+      "text": "మీరు బాధపడుతున్నట్టు ఉంది. ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయనా?",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.012400036212056875,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {},
+    "latency_ms": {
+      "vad": 0.001200009137392044,
+      "asr": 0.000900006853044033,
+      "clip": 0.005099980626255274,
+      "vlm": 0.000200001522898674
+    },
+    "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
+  },
+  {
+    "transcript": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+    "transcript_redacted": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+    "language": "te",
+    "code_mixed": false,
+    "dialect": "Coastal Andhra",
+    "dialect_id": "coastal_andhra",
+    "subdialect": "Guntur",
+    "subdialect_id": "guntur",
+    "dialect_meta": {
+      "dialect_id": "coastal_andhra",
+      "common_name": "Coastal Andhra",
+      "region": "Central",
+      "confidence": 1.0,
+      "source": "user_preference",
+      "phonetics": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {}
+      },
+      "lexicon": {
+        "dialect": {
+          "coastal_andhra": 0.0,
+          "telangana": 0.0,
+          "rayalaseema": 0.0,
+          "north_andhra": 0.0
+        },
+        "subdialect": {},
+        "hits": []
+      },
+      "subdialect_id": "guntur",
+      "subdialect_name": "Guntur",
+      "subdialect": {
+        "subdialect_id": "guntur",
+        "common_name": "Guntur",
+        "parent_id": "coastal_andhra",
+        "districts": [
+          "Guntur",
+          "Palnadu",
+          "Bapatla"
+        ],
+        "confidence": 1.0,
+        "source": "user_preference"
+      },
+      "subdialect_applied": true
+    },
+    "asr_confidence": 0.88,
+    "emotion": {
+      "label": "neutral",
+      "score": 0.55,
+      "backend": "lexicon_stub_andhra"
+    },
+    "vad": {
+      "speech_spans": [
+        {
+          "start": 0.12,
+          "end": 2.25
+        }
+      ],
+      "has_speech": true,
+      "backend": "silero_stub",
+      "latency_ms": 0.0014999532140791416,
+      "audio_path": null
+    },
+    "clip": {
+      "in_scope": true,
+      "top_label": "payment failed dialog",
+      "scores": {
+        "payment failed dialog": 0.8
+      },
+      "backend": "override",
+      "latency_ms": 0.004200031980872154
+    },
+    "vlm_description": "Same payment error dialog E-402.",
+    "tool_calls": [
+      {
+        "tool": "escalate_to_human",
+        "args": {
+          "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+          "emotion_label": "neutral",
+          "emotion_score": 0.55
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "type": "record",
+        "record_id": "ESC-17CA63B3"
+      }
+    ],
+    "repairs": [],
+    "react": {
+      "backend": "planner_fallback",
+      "plan": [
+        {
+          "thought": "Emotion or user asked for human hand-off.",
+          "tool": "escalate_to_human",
+          "args": {
+            "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+            "emotion_label": "neutral",
+            "emotion_score": 0.55
+          }
+        }
+      ],
+      "thoughts": [
+        "Emotion or user asked for human hand-off."
+      ],
+      "actions": [
+        {
+          "tool": "escalate_to_human",
+          "args": {
+            "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+            "emotion_label": "neutral",
+            "emotion_score": 0.55
+          }
+        }
+      ],
+      "observations": [
+        {
+          "tool": "escalate_to_human",
+          "result": {
+            "ok": true,
+            "escalation": {
+              "case_id": "ESC-17CA63B3",
+              "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+              "emotion_label": "neutral",
+              "emotion_score": 0.55,
+              "ticket_id": null,
+              "queue": "human_helpdesk",
+              "created_at": "2026-12-22T02:57:25.077495+00:00"
+            },
+            "evidence": {
+              "type": "record",
+              "record_id": "ESC-17CA63B3"
+            },
+            "latency_ms": 0.5707999807782471
+          }
+        }
+      ],
+      "stopped_reason": "completed"
+    },
+    "blocked": false,
+    "reply_text": "ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేస్తున్నాను. ఎస్కలేషన్ నమోదు చేశాను.",
+    "spoken_gist": "ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేస్తున్నాను. ఎస్కలేషన్ నమోదు చేశాను.",
+    "tts": {
+      "text": "ఇప్పుడు హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేస్తున్నాను. ఎస్కలేషన్ నమోదు చేశాను.",
+      "language": "te",
+      "model": "facebook/mms-tts-tel",
+      "audio_path": null,
+      "backend": "pending_colab_load",
+      "latency_ms": 0.012200034689158201,
+      "note": "Load facebook/mms-tts-tel (Andhra Telugu gist) or mms-tts-eng in Colab."
+    },
+    "screen": {
+      "mode": "table",
+      "rows": [
+        {
+          "case_id": "ESC-17CA63B3",
+          "reason": "హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి దయచేసి.",
+          "emotion_label": "neutral",
+          "emotion_score": 0.55,
+          "ticket_id": null,
+          "queue": "human_helpdesk",
+          "created_at": "2026-12-22T02:57:25.077495+00:00"
+        }
+      ]
+    },
+    "latency_ms": {
+      "vad": 0.0014999532140791416,
+      "asr": 0.000800006091594696,
+      "clip": 0.004200031980872154,
+      "vlm": 0.000300002284348011
+    },
+    "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
+  }
+]
