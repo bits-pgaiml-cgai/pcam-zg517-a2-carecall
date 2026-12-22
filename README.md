@@ -83,9 +83,25 @@ Perception and rails follow Taxila / Teams lab patterns (Transformers on Colab T
 | CLIP | `11_04_CLIP_Meera_Triage_Demo` | CLIP screenshot triage |
 | VLM / TTS | `12_01_ELS3_Multimodal_Engineering_Lab` | Qwen2.5-VL + MMS-TTS |
 | Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
-| LLM | Transformers 4-bit on Colab T4 | `src/llm_core.py` |
+| LLM | **Switchable:** Transformers 4-bit (Colab T4) **or** local Ollama | `src/llm_core.py` (`LLM_BACKEND`) |
 
 Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 (`LOAD_HEAVY = True`) loads the real stack.
+
+### LLM backend switch
+
+```python
+# notebook §4 or anywhere before load_llm
+from src.llm_core import set_llm_backend, load_llm
+
+set_llm_backend("transformers")  # Colab T4 default
+load_llm(backend="transformers", load_in_4bit=True)
+
+# OR local Ollama (daemon must be running)
+set_llm_backend("ollama")
+load_llm(backend="ollama", ollama_model="qwen2.5:7b")
+```
+
+Config defaults: `src/config.py` → `LLM_BACKEND`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`. If the chosen backend fails to load, the deterministic planner fallback still runs tools.
 
 ## Where to run
 

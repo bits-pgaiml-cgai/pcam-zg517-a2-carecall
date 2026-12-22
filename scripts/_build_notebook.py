@@ -50,6 +50,7 @@ Open-weight only. Target: free Colab **T4** → Runtime → Run all.
 | VLM + TTS | `12_01_ELS3_Multimodal_Engineering_Lab` (open-weight VLM, not Groq) |
 | Rails / PII | `13_02_Session12_Responsible_ConvAI_Lab` |
 | Tools / ReAct | Session7 + LoanMitra / LangChain tool-calling labs |
+| LLM runtime | **Switch:** Transformers 4-bit (Colab) **or** local Ollama — §4 |
 
 Pipeline: **VAD → ASR (+ emotion) → CLIP → VLM → LLM ReAct tools → TTS + screen**."""
         )
@@ -152,36 +153,52 @@ print('config choice', summary['config_compare']['choice'], '—', summary['conf
 
     cells.append(
         md(
-            """## 4. Colab T4 — install + load perception (Taxila cells)
+            """## 4. LLM backend switch + heavy load
 
-Set `LOAD_HEAVY = True` on a **T4 GPU** runtime. Install mirrors lab notebooks, then loads:
-Silero VAD · Whisper-small · CLIP ViT-B/32 · (optional) MMS-TTS · (optional) Qwen2.5-VL · LLM 4-bit · emotion2vec."""
+**`LLM_BACKEND`** — choose one:
+| Value | When |
+|-------|------|
+| `transformers` | Colab **T4** 4-bit (graded default) |
+| `ollama` | Local Windows/Mac with [Ollama](https://ollama.com) running (`ollama pull qwen2.5:7b`) |
+
+Perception still needs GPU/weights on Colab. Set `LOAD_HEAVY = True` for Silero / Whisper / CLIP / TTS / emotion (+ transformers LLM if selected)."""
         )
     )
     cells.append(
         code(
-            """LOAD_HEAVY = False  # <<< set True on Colab T4
+            """# --- switch here ---
+LLM_BACKEND = 'transformers'  # 'transformers' | 'ollama'
+OLLAMA_MODEL = 'qwen2.5:7b'   # used only when LLM_BACKEND == 'ollama'
+OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
+LOAD_HEAVY = False  # <<< True on Colab T4 (perception + transformers LLM)
+
+from src.llm_core import load_llm, llm_status, set_llm_backend
+from src import config as care_cfg
+
+set_llm_backend(LLM_BACKEND)
+care_cfg.LLM_BACKEND = LLM_BACKEND
+
+if LLM_BACKEND == 'ollama':
+    print(load_llm(backend='ollama', ollama_base_url=OLLAMA_BASE_URL, ollama_model=OLLAMA_MODEL))
+elif LOAD_HEAVY:
+    print(load_llm(backend='transformers', load_in_4bit=True))
+else:
+    print('LLM not loaded (planner fallback). Set LLM_BACKEND=ollama or LOAD_HEAVY=True.')
+print('llm:', llm_status())
 
 if LOAD_HEAVY:
-    # Install stack (same packages as Taxila Silero / Whisper / CLIP / ELS3 / Session12)
     %pip -q install -U silero-vad openai-whisper sentence-transformers transformers accelerate bitsandbytes torchaudio soundfile scipy opencv-python-headless presidio-analyzer presidio-anonymizer
-
     from src.perception import load_perception_models, perception_status
-    from src.llm_core import load_llm, llm_status
     from src.emotion import load_emotion_model
     from src.guardrails import init_presidio
-
     print(init_presidio())
-    # Staged load like labs: VAD+ASR+CLIP first; TTS/VLM optional (VRAM)
     print(load_perception_models(device='cuda', use_stub=False,
                                  load_vad=True, load_asr=True, load_clip=True,
                                  load_tts=True, load_vlm=False))
     print('perception:', perception_status())
-    print(load_llm(load_in_4bit=True))
-    print('llm:', llm_status())
     print('emotion:', load_emotion_model())
 else:
-    print('Heavy load skipped. Set LOAD_HEAVY=True on Colab T4 (see MANUAL_TASKS.md).')"""
+    print('Perception heavy load skipped (stubs OK for offline cells).')"""
         )
     )
 

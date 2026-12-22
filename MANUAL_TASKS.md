@@ -4,10 +4,12 @@ Automated offline eval, report PDF, synthetic screenshots, and architecture HTML
 
 1. **Google Colab T4 — Run all** on `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb`  
    - Runtime → T4 GPU  
-   - Set `LOAD_HEAVY = True` in §4  
+   - §4: keep `LLM_BACKEND = 'transformers'`, set `LOAD_HEAVY = True`  
    - Run all (installs lab packages, loads VAD/ASR/CLIP/TTS/LLM/emotion)  
    - File → Download `.ipynb` **with outputs** (D1)  
    - Optional: set `load_vlm=True` in `load_perception_models(...)` if VRAM allows after LLM  
+
+   **Optional local path (not a Colab substitute for D1):** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, set `LLM_BACKEND = 'ollama'` in §4. Perception can stay on stubs/`LOAD_HEAVY=False` for LLM-only smoke tests.
 
 2. **Record demo video ≤5 minutes** (D3)  
    - Full flow: hear → see → act → ground → repair → reply  

@@ -31,8 +31,15 @@ CHOSEN_DIALECT_NOTE = (
     "ASR language te; WER reported by dialect, sub-dialect, English, and code-mixed turns."
 )
 
+# LLM runtime switch: "transformers" (Colab T4 4-bit) | "ollama" (local daemon)
+LLM_BACKEND = "transformers"
+OLLAMA_BASE_URL = "http://127.0.0.1:11434"
+OLLAMA_MODEL = "qwen2.5:7b"
+OLLAMA_TIMEOUT_SEC = 120
+
 MODEL_PLAN = {
     "llm": "Qwen/Qwen2.5-7B-Instruct",
+    "llm_ollama": OLLAMA_MODEL,
     "vlm": "Qwen/Qwen2.5-VL-3B-Instruct",
     "clip": "openai/clip-vit-base-patch32",
     "asr": "openai/whisper-small",
