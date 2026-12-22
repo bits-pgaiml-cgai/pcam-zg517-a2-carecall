@@ -155,44 +155,91 @@ print('config choice', summary['config_compare']['choice'], '—', summary['conf
         md(
             """## 4. Colab LLM = Ollama (+ perception heavy load)
 
-**Graded Colab path uses Ollama** on the T4 runtime (install → `ollama serve` → `pull` → CareCall API).
+Same **inline Colab Ollama cells** as Taxila / Teams  
+(`1_Simple_LangChain_Ollama_Demo`, `4_Tool_Calling_with_LangChain_OpenSource_Colab`):  
+install → serve → pull → connect CareCall.
 
 | Switch | Role |
 |--------|------|
-| `LLM_BACKEND = 'ollama'` | **Default** — Colab and local |
+| `LLM_BACKEND = 'ollama'` | **Default** (graded Colab path) |
 | `LLM_BACKEND = 'transformers'` | Optional HF 4-bit fallback |
-| `LOAD_HEAVY = True` | Load Silero / Whisper / CLIP / TTS / emotion on T4 |
+| `LOAD_HEAVY = True` | Silero / Whisper / CLIP / TTS / emotion on T4 |
 
-If VRAM is tight after Ollama 7B, set `OLLAMA_MODEL = 'qwen2.5:3b'` or skip TTS/VLM."""
+If VRAM is tight: `OLLAMA_MODEL = 'qwen2.5:3b'` or skip TTS/VLM.  
+**Laptop:** skip the three Colab-only cells; use a local Ollama app + `ollama pull`."""
         )
     )
     cells.append(
         code(
-            """# --- Colab defaults ---
+            """# --- switches ---
 LLM_BACKEND = 'ollama'          # graded path
-OLLAMA_MODEL = 'qwen2.5:7b'     # use 'qwen2.5:3b' if T4 OOM
+OLLAMA_MODEL = 'qwen2.5:7b'     # Taxila tool-calling lab uses 7b; use 'qwen2.5:3b' if T4 OOM
 OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
-LOAD_HEAVY = False              # <<< set True on Colab T4 for perception stack
-SETUP_OLLAMA = True             # install+serve+pull when backend is ollama
-
-from pathlib import Path
-import sys
-sys.path.insert(0, str(ROOT))
-
-from src.llm_core import load_llm, llm_status, set_llm_backend
+LOAD_HEAVY = False              # <<< True on Colab T4 for perception stack
+IN_COLAB = Path('/content').exists()
+print('IN_COLAB', IN_COLAB, '| LLM_BACKEND', LLM_BACKEND, '| model', OLLAMA_MODEL)"""
+        )
+    )
+    cells.append(
+        md(
+            """**Colab only · 1 — install Ollama** (Taxila/Teams pattern).  
+`zstd` unpacks the download; `pciutils` helps GPU detection. Skip on a laptop."""
+        )
+    )
+    cells.append(
+        code(
+            """# COLAB ONLY: skip on your laptop
+if IN_COLAB and LLM_BACKEND == 'ollama':
+    !apt-get -qq install -y zstd pciutils > /dev/null
+    !curl -fsSL https://ollama.com/install.sh | sh
+else:
+    print('Skipped Ollama install (not Colab or backend != ollama).')"""
+        )
+    )
+    cells.append(
+        md(
+            """**Colab only · 2 — start `ollama serve` in the background** (Taxila/Teams pattern)."""
+        )
+    )
+    cells.append(
+        code(
+            """# COLAB ONLY: skip on your laptop
+import subprocess, time
+if IN_COLAB and LLM_BACKEND == 'ollama':
+    subprocess.Popen(['ollama', 'serve'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(5)
+    print('Ollama server started')
+else:
+    print('Skipped ollama serve (use local Ollama app on laptop).')"""
+        )
+    )
+    cells.append(
+        md(
+            f"""**Colab only · 3 — pull the model** (Taxila tool-calling lab pulls `qwen2.5:7b`).  
+On a laptop you already ran `ollama pull` in a terminal."""
+        )
+    )
+    cells.append(
+        code(
+            """# COLAB ONLY: skip on your laptop (you ran `ollama pull` in the terminal instead)
+if IN_COLAB and LLM_BACKEND == 'ollama':
+    !ollama pull {OLLAMA_MODEL}
+else:
+    print('Skipped pull — ensure model is already available locally:', OLLAMA_MODEL)"""
+        )
+    )
+    cells.append(
+        md("""**Connect CareCall to Ollama** (or Transformers fallback) + optional perception load.""")
+    )
+    cells.append(
+        code(
+            """from src.llm_core import load_llm, llm_status, set_llm_backend
 from src import config as care_cfg
 
 set_llm_backend(LLM_BACKEND)
 care_cfg.LLM_BACKEND = LLM_BACKEND
 care_cfg.OLLAMA_MODEL = OLLAMA_MODEL
 care_cfg.OLLAMA_BASE_URL = OLLAMA_BASE_URL
-
-if LLM_BACKEND == 'ollama' and SETUP_OLLAMA:
-    from scripts.colab_ollama_setup import ensure_ollama
-    setup = ensure_ollama(model=OLLAMA_MODEL, base_url=OLLAMA_BASE_URL, pull=True)
-    print('ollama setup:', {k: setup[k] for k in setup if k != 'steps'})
-    for s in setup.get('steps', []):
-        print(' ', s.get('step'), 'ok=' + str(s.get('ok')), s.get('error') or s.get('skipped') or '')
 
 if LLM_BACKEND == 'ollama':
     print(load_llm(backend='ollama', ollama_base_url=OLLAMA_BASE_URL, ollama_model=OLLAMA_MODEL))

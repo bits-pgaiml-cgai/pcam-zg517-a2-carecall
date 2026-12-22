@@ -4,8 +4,8 @@ Automated offline eval, report PDF, synthetic screenshots, and architecture HTML
 
 1. **Google Colab T4 — Run all** on `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb`  
    - Runtime → T4 GPU  
-   - §4 defaults: `LLM_BACKEND = 'ollama'`, `SETUP_OLLAMA = True`, set `LOAD_HEAVY = True`  
-   - Run all → installs Ollama in the runtime, starts `ollama serve`, pulls `qwen2.5:7b`, then perception stack  
+   - §4: keep `LLM_BACKEND = 'ollama'`, set `LOAD_HEAVY = True`  
+   - Run all → **inline Taxila/Teams cells**: `apt` + `install.sh` → `ollama serve` → `ollama pull qwen2.5:7b` → CareCall connect + perception  
    - If T4 OOM: set `OLLAMA_MODEL = 'qwen2.5:3b'` or `load_tts=False`  
    - File → Download `.ipynb` **with outputs** (D1)  
    - Optional: `load_vlm=True` only if VRAM remains after Ollama  

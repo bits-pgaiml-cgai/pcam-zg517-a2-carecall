@@ -83,28 +83,23 @@ Perception and rails follow Taxila / Teams lab patterns; **Colab LLM default is 
 | CLIP | `11_04_CLIP_Meera_Triage_Demo` | CLIP screenshot triage |
 | VLM / TTS | `12_01_ELS3_Multimodal_Engineering_Lab` | Qwen2.5-VL + MMS-TTS |
 | Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
-| LLM | **Ollama** (`qwen2.5:7b`) on Colab; optional Transformers 4-bit | `src/llm_core.py` + `scripts/colab_ollama_setup.py` |
+| LLM | **Ollama** (`qwen2.5:7b`) on Colab; optional Transformers 4-bit | notebook §4 (Taxila inline) + `src/llm_core.py` |
 
-Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 installs Ollama, serves it, pulls the model; set `LOAD_HEAVY = True` for perception.
+Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 mirrors Taxila/Teams Ollama cells; set `LOAD_HEAVY = True` for perception.
 
-### LLM backend (Colab = Ollama)
+### LLM backend (Colab = Ollama, inline like Taxila)
 
-```python
-# notebook §4 — graded default
-LLM_BACKEND = 'ollama'
-SETUP_OLLAMA = True
-from scripts.colab_ollama_setup import ensure_ollama
-ensure_ollama(model='qwen2.5:7b')
-from src.llm_core import set_llm_backend, load_llm
-set_llm_backend('ollama')
-load_llm(backend='ollama', ollama_model='qwen2.5:7b')
+Notebook §4 (same pattern as `1_Simple_LangChain_Ollama_Demo` / tool-calling lab):
 
-# optional fallback
-set_llm_backend('transformers')
-load_llm(backend='transformers', load_in_4bit=True)
+```bash
+!apt-get -qq install -y zstd pciutils
+!curl -fsSL https://ollama.com/install.sh | sh
+# then: subprocess.Popen(["ollama", "serve"], ...) ; time.sleep(5)
+!ollama pull qwen2.5:7b
 ```
 
-Config defaults: `LLM_BACKEND = "ollama"`, `OLLAMA_MODEL = "qwen2.5:7b"`. Planner fallback if load fails.
+Then `load_llm(backend='ollama', ollama_model='qwen2.5:7b')`. Optional: `LLM_BACKEND = 'transformers'`.  
+Helper script `scripts/colab_ollama_setup.py` remains for non-notebook use.
 
 ## Where to run
 

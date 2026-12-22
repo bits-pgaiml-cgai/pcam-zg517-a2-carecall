@@ -6,7 +6,7 @@ Student-owned design for Mini Project 2. The built system must match this diagra
 
 **Lab lineage:** Silero VAD (`11_02`), Whisper ASR (`11_03`), CLIP triage (`11_04`), ELS3 multimodal VLM/TTS (`12_01`), Session12 rails/Presidio (`13_02`). Implementations live in `src/perception.py`, `src/guardrails.py`, and the Colab notebook.
 
-**LLM backend:** Graded Colab path uses **Ollama** on T4 (`scripts/colab_ollama_setup.py` → install/serve/pull → `/api/generate`). Config `LLM_BACKEND = "ollama"` (default); `transformers` 4-bit remains as optional fallback. Same ReAct/tool JSON prompt; planner fallback if load fails.
+**LLM backend:** Graded Colab path uses **Ollama** on T4 with the same inline install/serve/pull cells as Taxila/Teams labs, then CareCall `/api/generate`. Config `LLM_BACKEND = "ollama"` (default); `transformers` 4-bit remains optional. Planner fallback if load fails.
 
 **Languages:** English + **Telugu** — detect / user select; code-mixed ASR.  
 **Telugu dialects (all four) + district sub-dialects + phonetics/lexicon:** Central Coastal Andhra (default Guntur), Northern Telangana, Southern Rayalaseema (incl. Nellore cluster), Eastern North Andhra / Kalingandhra. Session may set `dialect_id`, `subdialect_id`, or `district`; otherwise cues in `src/dialects.py` + `src/subdialects.py`, boosted by `src/phonetics.py` (sound shifts) and `src/lexicon.py` (slang/proverbs). Reply overlays are parent-dialect; LLM style includes district phonetics + slang; proverbs are screen-only colour, never evidence. TTS: `facebook/mms-tts-tel`.
