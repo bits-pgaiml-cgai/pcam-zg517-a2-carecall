@@ -11,7 +11,12 @@ The Colab notebook is mostly **inline** and **standalone for §§0–6** (no git
    - File → Download `.ipynb` **with outputs** (D1)  
    - Optional: `load_vlm=True` only if VRAM remains after Ollama  
 
-   **Local Windows:** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, keep `LLM_BACKEND = 'ollama'` (same default). Transformers remains available as `LLM_BACKEND = 'transformers'`.
+   **Local Windows (no notebook):** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, then:
+   ```powershell
+   python scripts/run_local_carecall.py
+   python scripts/run_local_carecall.py --interactive
+   ```
+   Use `--skip-llm-load` for planner-only smoke tests.
 
 2. **Record demo video ≤5 minutes** (D3)  
    - Full flow: hear → see → act → ground → repair → reply  

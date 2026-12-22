@@ -130,6 +130,21 @@ cd pcam-zg517-a2-carecall
 
 Submit `MP2_V31_2025paml586.zip` containing D1–D5; keep D6 editable source in `docs/`.
 
+## Local run (no notebook)
+
+Uses package `src/` on your machine:
+
+```powershell
+cd Assignment-2\pcam-zg517-a2-carecall
+# optional: start Ollama app, then: ollama pull qwen2.5:7b
+python scripts/run_local_carecall.py
+python scripts/run_local_carecall.py --backend ollama --model qwen2.5:7b
+python scripts/run_local_carecall.py --interactive
+python scripts/run_local_carecall.py --skip-llm-load --eval
+```
+
+`--backend planner` / `--skip-llm-load` runs tools without contacting Ollama. Demo JSON → `results/local_carecall_demo.json`.
+
 ## Offline eval + packaging
 
 ```powershell
