@@ -21,6 +21,18 @@ def test_set_llm_backend_ok():
     assert out2["backend"] == "transformers"
 
 
+def test_config_default_is_ollama():
+    from src.config import LLM_BACKEND
+
+    assert LLM_BACKEND == "ollama"
+
+
+def test_colab_ollama_setup_api_helper():
+    from scripts.colab_ollama_setup import _api_up
+
+    assert _api_up("http://127.0.0.1:9", timeout=0.2) is False
+
+
 def test_ollama_load_success():
     mock_resp = MagicMock()
     mock_resp.raise_for_status = MagicMock()

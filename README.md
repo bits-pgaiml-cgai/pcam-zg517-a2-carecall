@@ -53,7 +53,7 @@ Detection scores combine district names, phonetic patterns, and slang hits. Styl
 
 | Role | Planned model (pin in notebook) |
 |------|----------------------------------|
-| LLM | Qwen2.5-7B-Instruct (4-bit) or Llama-3.2-3B-Instruct |
+| LLM | Ollama `qwen2.5:7b` on Colab T4 (default); optional HF Qwen2.5-7B 4-bit |
 | VLM | Qwen2.5-VL-3B-Instruct |
 | Image–text | CLIP ViT-B/32 |
 | ASR | Whisper small with `language=te` (Andhra eval set); optional `vasista22/whisper-telugu-small` |
@@ -74,7 +74,7 @@ Exact names and versions are pinned in the Colab notebook and reported in D2.
 
 ## Lab lineage (wired into notebook + `src/`)
 
-Perception and rails follow Taxila / Teams lab patterns (Transformers on Colab T4 — not Ollama):
+Perception and rails follow Taxila / Teams lab patterns; **Colab LLM default is Ollama** on T4:
 
 | Stage | Lab reference | CareCall module |
 |-------|---------------|-----------------|
@@ -83,31 +83,34 @@ Perception and rails follow Taxila / Teams lab patterns (Transformers on Colab T
 | CLIP | `11_04_CLIP_Meera_Triage_Demo` | CLIP screenshot triage |
 | VLM / TTS | `12_01_ELS3_Multimodal_Engineering_Lab` | Qwen2.5-VL + MMS-TTS |
 | Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
-| LLM | **Switchable:** Transformers 4-bit (Colab T4) **or** local Ollama | `src/llm_core.py` (`LLM_BACKEND`) |
+| LLM | **Ollama** (`qwen2.5:7b`) on Colab; optional Transformers 4-bit | `src/llm_core.py` + `scripts/colab_ollama_setup.py` |
 
-Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 (`LOAD_HEAVY = True`) loads the real stack.
+Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 installs Ollama, serves it, pulls the model; set `LOAD_HEAVY = True` for perception.
 
-### LLM backend switch
+### LLM backend (Colab = Ollama)
 
 ```python
-# notebook §4 or anywhere before load_llm
+# notebook §4 — graded default
+LLM_BACKEND = 'ollama'
+SETUP_OLLAMA = True
+from scripts.colab_ollama_setup import ensure_ollama
+ensure_ollama(model='qwen2.5:7b')
 from src.llm_core import set_llm_backend, load_llm
+set_llm_backend('ollama')
+load_llm(backend='ollama', ollama_model='qwen2.5:7b')
 
-set_llm_backend("transformers")  # Colab T4 default
-load_llm(backend="transformers", load_in_4bit=True)
-
-# OR local Ollama (daemon must be running)
-set_llm_backend("ollama")
-load_llm(backend="ollama", ollama_model="qwen2.5:7b")
+# optional fallback
+set_llm_backend('transformers')
+load_llm(backend='transformers', load_in_4bit=True)
 ```
 
-Config defaults: `src/config.py` → `LLM_BACKEND`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`. If the chosen backend fails to load, the deterministic planner fallback still runs tools.
+Config defaults: `LLM_BACKEND = "ollama"`, `OLLAMA_MODEL = "qwen2.5:7b"`. Planner fallback if load fails.
 
 ## Where to run
 
 | Environment | How |
 |-------------|-----|
-| **Google Colab (graded path)** | Open notebook → Runtime → T4 → set `LOAD_HEAVY = True` → Run all |
+| **Google Colab (graded path)** | Open notebook → Runtime → T4 → §4 Ollama default + `LOAD_HEAVY = True` → Run all |
 | **Local Windows (dev)** | `powershell -ExecutionPolicy Bypass -File scripts\local_windows_bootstrap.ps1` |
 
 ```bash

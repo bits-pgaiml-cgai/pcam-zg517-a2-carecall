@@ -4,12 +4,13 @@ Automated offline eval, report PDF, synthetic screenshots, and architecture HTML
 
 1. **Google Colab T4 — Run all** on `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb`  
    - Runtime → T4 GPU  
-   - §4: keep `LLM_BACKEND = 'transformers'`, set `LOAD_HEAVY = True`  
-   - Run all (installs lab packages, loads VAD/ASR/CLIP/TTS/LLM/emotion)  
+   - §4 defaults: `LLM_BACKEND = 'ollama'`, `SETUP_OLLAMA = True`, set `LOAD_HEAVY = True`  
+   - Run all → installs Ollama in the runtime, starts `ollama serve`, pulls `qwen2.5:7b`, then perception stack  
+   - If T4 OOM: set `OLLAMA_MODEL = 'qwen2.5:3b'` or `load_tts=False`  
    - File → Download `.ipynb` **with outputs** (D1)  
-   - Optional: set `load_vlm=True` in `load_perception_models(...)` if VRAM allows after LLM  
+   - Optional: `load_vlm=True` only if VRAM remains after Ollama  
 
-   **Optional local path (not a Colab substitute for D1):** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, set `LLM_BACKEND = 'ollama'` in §4. Perception can stay on stubs/`LOAD_HEAVY=False` for LLM-only smoke tests.
+   **Local Windows:** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, keep `LLM_BACKEND = 'ollama'` (same default). Transformers remains available as `LLM_BACKEND = 'transformers'`.
 
 2. **Record demo video ≤5 minutes** (D3)  
    - Full flow: hear → see → act → ground → repair → reply  

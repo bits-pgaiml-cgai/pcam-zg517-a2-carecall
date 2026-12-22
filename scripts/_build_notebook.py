@@ -50,7 +50,7 @@ Open-weight only. Target: free Colab **T4** → Runtime → Run all.
 | VLM + TTS | `12_01_ELS3_Multimodal_Engineering_Lab` (open-weight VLM, not Groq) |
 | Rails / PII | `13_02_Session12_Responsible_ConvAI_Lab` |
 | Tools / ReAct | Session7 + LoanMitra / LangChain tool-calling labs |
-| LLM runtime | **Switch:** Transformers 4-bit (Colab) **or** local Ollama — §4 |
+| LLM runtime | **Colab default: Ollama** on T4 (`qwen2.5:7b`); optional Transformers 4-bit — §4 |
 
 Pipeline: **VAD → ASR (+ emotion) → CLIP → VLM → LLM ReAct tools → TTS + screen**."""
         )
@@ -153,37 +153,53 @@ print('config choice', summary['config_compare']['choice'], '—', summary['conf
 
     cells.append(
         md(
-            """## 4. LLM backend switch + heavy load
+            """## 4. Colab LLM = Ollama (+ perception heavy load)
 
-**`LLM_BACKEND`** — choose one:
-| Value | When |
-|-------|------|
-| `transformers` | Colab **T4** 4-bit (graded default) |
-| `ollama` | Local Windows/Mac with [Ollama](https://ollama.com) running (`ollama pull qwen2.5:7b`) |
+**Graded Colab path uses Ollama** on the T4 runtime (install → `ollama serve` → `pull` → CareCall API).
 
-Perception still needs GPU/weights on Colab. Set `LOAD_HEAVY = True` for Silero / Whisper / CLIP / TTS / emotion (+ transformers LLM if selected)."""
+| Switch | Role |
+|--------|------|
+| `LLM_BACKEND = 'ollama'` | **Default** — Colab and local |
+| `LLM_BACKEND = 'transformers'` | Optional HF 4-bit fallback |
+| `LOAD_HEAVY = True` | Load Silero / Whisper / CLIP / TTS / emotion on T4 |
+
+If VRAM is tight after Ollama 7B, set `OLLAMA_MODEL = 'qwen2.5:3b'` or skip TTS/VLM."""
         )
     )
     cells.append(
         code(
-            """# --- switch here ---
-LLM_BACKEND = 'transformers'  # 'transformers' | 'ollama'
-OLLAMA_MODEL = 'qwen2.5:7b'   # used only when LLM_BACKEND == 'ollama'
+            """# --- Colab defaults ---
+LLM_BACKEND = 'ollama'          # graded path
+OLLAMA_MODEL = 'qwen2.5:7b'     # use 'qwen2.5:3b' if T4 OOM
 OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
-LOAD_HEAVY = False  # <<< True on Colab T4 (perception + transformers LLM)
+LOAD_HEAVY = False              # <<< set True on Colab T4 for perception stack
+SETUP_OLLAMA = True             # install+serve+pull when backend is ollama
+
+from pathlib import Path
+import sys
+sys.path.insert(0, str(ROOT))
 
 from src.llm_core import load_llm, llm_status, set_llm_backend
 from src import config as care_cfg
 
 set_llm_backend(LLM_BACKEND)
 care_cfg.LLM_BACKEND = LLM_BACKEND
+care_cfg.OLLAMA_MODEL = OLLAMA_MODEL
+care_cfg.OLLAMA_BASE_URL = OLLAMA_BASE_URL
+
+if LLM_BACKEND == 'ollama' and SETUP_OLLAMA:
+    from scripts.colab_ollama_setup import ensure_ollama
+    setup = ensure_ollama(model=OLLAMA_MODEL, base_url=OLLAMA_BASE_URL, pull=True)
+    print('ollama setup:', {k: setup[k] for k in setup if k != 'steps'})
+    for s in setup.get('steps', []):
+        print(' ', s.get('step'), 'ok=' + str(s.get('ok')), s.get('error') or s.get('skipped') or '')
 
 if LLM_BACKEND == 'ollama':
     print(load_llm(backend='ollama', ollama_base_url=OLLAMA_BASE_URL, ollama_model=OLLAMA_MODEL))
 elif LOAD_HEAVY:
     print(load_llm(backend='transformers', load_in_4bit=True))
 else:
-    print('LLM not loaded (planner fallback). Set LLM_BACKEND=ollama or LOAD_HEAVY=True.')
+    print('LLM not loaded (planner fallback).')
 print('llm:', llm_status())
 
 if LOAD_HEAVY:
