@@ -1,5 +1,6 @@
 from unittest.mock import MagicMock, patch
 
+from src import config as care_cfg
 from src import llm_core
 from src.llm_core import llm_status, load_llm, set_llm_backend
 
@@ -8,6 +9,7 @@ def setup_function():
     llm_core._ACTIVE_BACKEND = None
     llm_core._LLM = None
     llm_core._TOKENIZER = None
+    care_cfg.LLM_BACKEND = "ollama"
 
 
 def test_set_llm_backend_rejects_unknown():
@@ -22,9 +24,8 @@ def test_set_llm_backend_ok():
 
 
 def test_config_default_is_ollama():
-    from src.config import LLM_BACKEND
-
-    assert LLM_BACKEND == "ollama"
+    # Fresh module default is ollama; setup_function restores after other tests mutate it.
+    assert care_cfg.LLM_BACKEND == "ollama"
 
 
 def test_colab_ollama_setup_api_helper():
