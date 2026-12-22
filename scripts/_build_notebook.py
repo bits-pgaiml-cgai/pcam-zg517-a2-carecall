@@ -146,6 +146,7 @@ VARIANT_ID = 31
 LLM_BACKEND = 'ollama'          # 'ollama' | 'transformers'
 OLLAMA_MODEL = 'qwen2.5:7b'     # use 'qwen2.5:3b' if T4 OOM
 OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
+HF_MODEL = 'Qwen/Qwen2.5-7B-Instruct'  # used when LLM_BACKEND == 'transformers'
 LOAD_HEAVY = False              # <<< True on Colab T4 for Whisper/CLIP/TTS
 EMOTION_ESCALATE_LABELS = ('angry', 'sad', 'fearful')
 EMOTION_ESCALATE_THRESHOLD = 0.65
@@ -153,16 +154,21 @@ ASR_CONFIDENCE_REPAIR = 0.55
 BLUR_SCORE_REPAIR = 100.0
 CLIP_IN = ['mobile app error screenshot', 'payment failed dialog box', 'order status screen', 'login error message']
 CLIP_OUT = ['nature landscape photo', 'food plate', 'selfie portrait', 'random meme']
-print(VARIANT_ID, STUDENT_ID, LLM_BACKEND, OLLAMA_MODEL, 'LOAD_HEAVY=', LOAD_HEAVY)"""
+TF_LLM = None
+TF_TOK = None
+print(VARIANT_ID, STUDENT_ID, 'LLM_BACKEND=', LLM_BACKEND)
+print('ollama model', OLLAMA_MODEL, '| hf model', HF_MODEL, '| LOAD_HEAVY=', LOAD_HEAVY)"""
         )
     )
 
     # --- 1 Ollama Taxila ---
     cells.append(
         md(
-            """## 1. Colab Ollama (Taxila / Teams inline)
+            """## 1. LLM backend — Ollama **or** Transformers
 
-Same three cells as `1_Simple_LangChain_Ollama_Demo` / tool-calling lab. Skip on a laptop if Ollama is already installed."""
+Default is **Ollama**. Set `LLM_BACKEND = 'transformers'` in §0 for HF 4-bit instead.
+
+**Ollama path** (Taxila/Teams cells): install → serve → pull. Skip install/serve/pull on a laptop if Ollama is already running."""
         )
     )
     cells.append(
@@ -219,12 +225,51 @@ def ollama_generate(prompt, model=OLLAMA_MODEL, base=OLLAMA_BASE_URL, num_predic
 
 ok, tags = ollama_ready()
 print('ollama ready:', ok)
-if ok:
-    names = [m.get('name') for m in tags.get('models', [])]
-    print('models:', names[:8])
-    print('smoke:', ollama_generate('Reply with exactly: CARECALL_OK', num_predict=16)[:80])
+if LLM_BACKEND == 'ollama':
+    if ok:
+        names = [m.get('name') for m in tags.get('models', [])]
+        print('models:', names[:8])
+        print('smoke:', ollama_generate('Reply with exactly: CARECALL_OK', num_predict=16)[:80])
+    else:
+        print('Ollama not reachable — planner fallback until it is up. Detail:', tags)
 else:
-    print('Ollama not reachable — later cells use planner fallback. Detail:', tags)"""
+    print('LLM_BACKEND is', LLM_BACKEND, '— skipping Ollama smoke')"""
+        )
+    )
+    cells.append(
+        md(
+            """**Transformers path** — only when `LLM_BACKEND = 'transformers'` (Colab T4 recommended)."""
+        )
+    )
+    cells.append(
+        code(
+            """# Load HF LLM when selected (optional alternative to Ollama)
+if LLM_BACKEND == 'transformers':
+    %pip -q install -U transformers accelerate bitsandbytes torch
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    TF_TOK = AutoTokenizer.from_pretrained(HF_MODEL, trust_remote_code=True)
+    kwargs = {'trust_remote_code': True, 'device_map': 'auto'}
+    if torch.cuda.is_available():
+        kwargs['quantization_config'] = BitsAndBytesConfig(load_in_4bit=True)
+    else:
+        kwargs['torch_dtype'] = torch.float32
+        print('Warning: no CUDA — transformers LLM will be slow on CPU')
+    TF_LLM = AutoModelForCausalLM.from_pretrained(HF_MODEL, **kwargs)
+    print('transformers LLM loaded:', HF_MODEL)
+else:
+    print('Skipped transformers load (LLM_BACKEND != transformers)')
+
+def transformers_generate(prompt, max_new_tokens=256):
+    import torch
+    if TF_LLM is None or TF_TOK is None:
+        raise RuntimeError('transformers LLM not loaded')
+    inputs = TF_TOK(prompt, return_tensors='pt')
+    if torch.cuda.is_available():
+        inputs = {k: v.to(TF_LLM.device) for k, v in inputs.items()}
+    with torch.no_grad():
+        out = TF_LLM.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+    return TF_TOK.decode(out[0], skip_special_tokens=True)"""
         )
     )
 
@@ -397,24 +442,36 @@ def parse_tool_calls(text):
             break
     return calls
 
-def plan_with_ollama_or_fallback(*, user_text, vlm_description, emotion, order_id,
-                                 want_escalate, want_ticket):
-    ready, _ = ollama_ready()
-    if ready and LLM_BACKEND == 'ollama':
-        prompt = (
-            'You are CareCall helpdesk. Emit JSON tool calls only.\\n'
-            'Tools: lookup_order(order_id), create_ticket(issue,category,order_id,urgency), '
-            'escalate_to_human(reason,emotion_label,emotion_score).\\n'
-            f'VLM: {vlm_description}\\nEmotion: {emotion}\\nUser: {user_text}\\n'
-            'Reply with one or more {\"thought\":\"...\",\"tool\":\"...\",\"args\":{...}} then STOP.'
-        )
+def _tool_prompt(user_text, vlm_description, emotion):
+    return (
+        'You are CareCall helpdesk. Emit JSON tool calls only.\\n'
+        'Tools: lookup_order(order_id), create_ticket(issue,category,order_id,urgency), '
+        'escalate_to_human(reason,emotion_label,emotion_score).\\n'
+        f'VLM: {vlm_description}\\nEmotion: {emotion}\\nUser: {user_text}\\n'
+        'Reply with one or more {\"thought\":\"...\",\"tool\":\"...\",\"args\":{...}} then STOP.'
+    )
+
+def plan_with_llm_or_fallback(*, user_text, vlm_description, emotion, order_id,
+                              want_escalate, want_ticket):
+    prompt = _tool_prompt(user_text, vlm_description, emotion)
+    if LLM_BACKEND == 'ollama':
+        ready, _ = ollama_ready()
+        if ready:
+            try:
+                text = ollama_generate(prompt)
+                calls = parse_tool_calls(text)
+                if calls:
+                    return calls, 'llm_json:ollama'
+            except Exception as e:
+                print('ollama plan failed:', e)
+    elif LLM_BACKEND == 'transformers' and TF_LLM is not None and TF_TOK is not None:
         try:
-            text = ollama_generate(prompt)
+            text = transformers_generate(prompt)
             calls = parse_tool_calls(text)
             if calls:
-                return calls, 'llm_json:ollama'
+                return calls, 'llm_json:transformers'
         except Exception as e:
-            print('ollama plan failed:', e)
+            print('transformers plan failed:', e)
     plan = plan_helpdesk_calls(order_id=order_id, want_ticket=want_ticket,
                                want_escalate=want_escalate, issue=user_text,
                                emotion_label=(emotion or {}).get('label'),
@@ -614,7 +671,7 @@ def carecall_turn(*, transcript, language='te', image_path=None, image_labels=No
         return out
 
     order_id = extract_order_id(text) or extract_order_id(vlm)
-    plan, backend = plan_with_ollama_or_fallback(
+    plan, backend = plan_with_llm_or_fallback(
         user_text=text, vlm_description=vlm, emotion=emotion, order_id=order_id,
         want_escalate=want_escalate, want_ticket=True,
     )
