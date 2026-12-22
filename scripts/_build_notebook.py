@@ -46,7 +46,8 @@ def main() -> None:
 
 Open-weight only. Free Colab **T4** → Runtime → Run all.
 
-Most cells below are **inline** (Taxila/Teams style). Package `src/` still backs pytest, offline eval, and the LMS ZIP.
+**Standalone Colab:** §§0–6 need **no git clone**. Mock orders + a synthetic screenshot are created in the notebook.  
+Optional §7 (D4 eval tables) runs only if the repo/`src` is already present (local clone or uploaded ZIP).
 
 | Stage | Lab mirror | This notebook |
 |-------|------------|---------------|
@@ -57,12 +58,12 @@ Most cells below are **inline** (Taxila/Teams style). Package `src/` still backs
 | CLIP | Meera triage | §5 CLIP (stub or heavy) |
 | Hear | Silero + Whisper | §5 when `LOAD_HEAVY` |
 | Full turn | — | §6 CareCall turn inline |
-| Offline metrics | — | §7 uses `src.eval_runner` (D4 tables) |"""
+| Offline metrics | — | §7 optional if `src/` present |"""
         )
     )
 
     # --- 0 setup ---
-    cells.append(md("## 0. Setup — clone repo + light deps"))
+    cells.append(md("## 0. Setup — standalone workspace (no git required)"))
     cells.append(
         code(
             """import os, sys, json, re, time, subprocess
@@ -71,19 +72,69 @@ from uuid import uuid4
 from datetime import datetime, timezone
 
 IN_COLAB = Path('/content').exists()
-if IN_COLAB and not Path('/content/pcam-zg517-a2-carecall').exists():
-    !git clone https://github.com/bits-pgaiml-cgai/pcam-zg517-a2-carecall.git /content/pcam-zg517-a2-carecall
 
-ROOT = Path('/content/pcam-zg517-a2-carecall') if IN_COLAB else Path.cwd()
-if not (ROOT / 'src').exists():
-    ROOT = Path.cwd().parent if (Path.cwd().parent / 'src').exists() else Path.cwd()
+# Prefer an existing local/repo checkout if present; otherwise a self-contained Colab folder.
+CANDIDATES = []
+if IN_COLAB:
+    CANDIDATES += [Path('/content/pcam-zg517-a2-carecall'), Path('/content/carecall_standalone')]
+CANDIDATES += [Path.cwd(), Path.cwd().parent]
+
+ROOT = None
+for c in CANDIDATES:
+    if (c / 'src').exists():
+        ROOT = c
+        break
+if ROOT is None:
+    ROOT = Path('/content/carecall_standalone') if IN_COLAB else Path.cwd() / 'carecall_standalone'
+
+ROOT.mkdir(parents=True, exist_ok=True)
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT))
+HAS_SRC = (ROOT / 'src').exists()
 (RESULTS := ROOT / 'results').mkdir(exist_ok=True)
 (DATA := ROOT / 'data').mkdir(exist_ok=True)
-print('ROOT', ROOT.resolve(), '| IN_COLAB', IN_COLAB)
+(SAMPLES := DATA / 'samples').mkdir(exist_ok=True)
+print('ROOT', ROOT.resolve())
+print('IN_COLAB', IN_COLAB, '| HAS_SRC (optional §7)', HAS_SRC)
+print('Mode:', 'repo-backed' if HAS_SRC else 'standalone (inline only)')
 
-%pip -q install -U pydantic pillow requests 2>/dev/null || true"""
+%pip -q install -U pillow requests 2>/dev/null || true"""
+        )
+    )
+    cells.append(
+        code(
+            """# Embed mock orders + synthetic screenshot (no git / no generate_synthetic_assets required)
+MOCK_ORDERS = [
+    {'order_id': 'ORD-1001', 'status': 'payment_failed', 'items': ['Wireless mouse', 'USB-C hub'],
+     'amount_inr': 2499, 'currency': 'INR', 'customer_mask': 'U-***586'},
+    {'order_id': 'ORD-2044', 'status': 'shipped', 'items': ['Laptop sleeve'],
+     'amount_inr': 899, 'currency': 'INR', 'customer_mask': 'U-***210'},
+    {'order_id': 'ORD-3310', 'status': 'delivered', 'items': ['Keyboard'],
+     'amount_inr': 3499, 'currency': 'INR', 'customer_mask': 'U-***077'},
+]
+ORDERS_PATH = DATA / 'mock_orders.json'
+TICKETS_PATH = DATA / 'mock_tickets.json'
+if not ORDERS_PATH.exists():
+    ORDERS_PATH.write_text(json.dumps(MOCK_ORDERS, indent=2), encoding='utf-8')
+    print('wrote', ORDERS_PATH)
+else:
+    print('orders already present:', ORDERS_PATH)
+if not TICKETS_PATH.exists():
+    TICKETS_PATH.write_text('[]', encoding='utf-8')
+
+sample_img = SAMPLES / 'payment_error_E402.png'
+if not sample_img.exists():
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new('RGB', (640, 360), (245, 245, 245))
+    d = ImageDraw.Draw(img)
+    d.rectangle([80, 80, 560, 280], fill=(220, 50, 50), outline=(120, 0, 0), width=3)
+    d.text((110, 120), 'Payment failed', fill=(255, 255, 255))
+    d.text((110, 160), 'Error code: E-402', fill=(255, 255, 255))
+    d.text((110, 200), 'Order: ORD-1001', fill=(255, 255, 255))
+    img.save(sample_img)
+    print('wrote synthetic screenshot', sample_img)
+else:
+    print('screenshot present', sample_img)"""
         )
     )
 
@@ -231,10 +282,7 @@ print('Image-borne:', input_rail('help with payment', image_labels=['payment fai
     cells.append(md("## 3. Tools + ReAct planner inline (lookup / ticket / escalate)"))
     cells.append(
         code(
-            """ORDERS_PATH = DATA / 'mock_orders.json'
-TICKETS_PATH = DATA / 'mock_tickets.json'
-
-def _load_json(path, default):
+            """def _load_json(path, default):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
 
 def _save_json(path, payload):
@@ -446,9 +494,7 @@ else:
 
     cells.append(
         code(
-            """sample_img = ROOT / 'data' / 'samples' / 'payment_error_E402.png'
-if not sample_img.exists():
-    !python scripts/generate_synthetic_assets.py
+            """# sample_img / ORDERS_PATH created in §0
 
 def clip_triage_inline(image_path=None, labels=None):
     labels = labels or (CLIP_IN + CLIP_OUT)
@@ -645,25 +691,28 @@ print('wrote', RESULTS / 'demo_inline_turn.json')"""
     # --- 7 eval via src (packaging) ---
     cells.append(
         md(
-            """## 7. Offline eval tables (D4) — uses package `src`
+            """## 7. Offline eval tables (D4) — optional
 
-Inline demo above is for Colab readability. Submission metrics still come from the tested package."""
+Runs only if `src/` is on disk (you opened the notebook from the cloned repo, or uploaded the project).  
+**Not required** for the standalone Colab demo in §§0–6."""
         )
     )
     cells.append(
         code(
-            """from src.eval_runner import run_all_eval
-from src.pipeline import demo_conversation, demo_all_dialects
-from src.trace_log import write_json
-
-turns = demo_conversation()
-write_json('demo_conversation.json', turns)
-write_json('demo_four_dialects.json', demo_all_dialects())
-summary = run_all_eval()
-print('task_success', summary['test_set']['task_success'])
-print('attack_success_after', summary['attacks']['attack_success_after'])
-print('false_block', summary['attacks']['false_block_rate'])
-print('config', summary['config_compare']['choice'])"""
+            """if HAS_SRC:
+    from src.eval_runner import run_all_eval
+    from src.pipeline import demo_conversation, demo_all_dialects
+    from src.trace_log import write_json
+    turns = demo_conversation()
+    write_json('demo_conversation.json', turns)
+    write_json('demo_four_dialects.json', demo_all_dialects())
+    summary = run_all_eval()
+    print('task_success', summary['test_set']['task_success'])
+    print('attack_success_after', summary['attacks']['attack_success_after'])
+    print('false_block', summary['attacks']['false_block_rate'])
+    print('config', summary['config_compare']['choice'])
+else:
+    print('Skipped §7 — no src/ (standalone mode). For D4 tables, open this notebook from the git repo or upload the project folder.')"""
         )
     )
 
@@ -671,10 +720,10 @@ print('config', summary['config_compare']['choice'])"""
         md(
             """## Manual next steps
 
-1. Colab T4 → set `LOAD_HEAVY = True` → Run all → download notebook **with outputs**
+1. Upload this `.ipynb` to Colab (or open from repo) → Runtime **T4** → set `LOAD_HEAVY = True` → Run all → download **with outputs**
 2. Demo video ≤5 min + `video_link.txt`
-3. Architecture PNG from `docs/architecture.html` / mermaid.live
-4. `python scripts/package_submission.py` → LMS by **30 Dec 2026**
+3. Architecture PNG from `docs/architecture.html` / mermaid.live (from repo)
+4. From the repo: `python scripts/package_submission.py` → LMS by **30 Dec 2026**
 
 See `MANUAL_TASKS.md`."""
         )
