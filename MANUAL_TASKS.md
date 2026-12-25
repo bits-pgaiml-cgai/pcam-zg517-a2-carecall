@@ -22,6 +22,7 @@ The Colab notebook is mostly **inline** and **standalone for §§0–6** (no git
 2. **Record demo video ≤5 minutes** (D3)  
    - Full flow: hear → see → act → ground → repair → reply  
    - Plus one blocked adversarial input (text or image-borne injection)  
+   - Script + cue cards: `docs/CareCall_D3_Demo_Video_Script.docx`  
    - Upload to Drive/YouTube (unlisted OK) and paste lasting URL into `video_link.txt`
 
 3. **Export architecture PNG/PDF** (D6)  
