@@ -117,7 +117,7 @@ cd pcam-zg517-a2-carecall
 
 | Path | Purpose |
 |------|---------|
-| `notebooks/` | End-to-end Colab notebook (D1) |
+| `notebooks/` | D1: `CareCall_V31_EmotionAware_Helpdesk.ipynb` (Ollama Colab run). Optional: `…_3.ipynb` (Transformers Colab run). |
 | `docs/ARCHITECTURE.md` | Architecture design + Mermaid source (D6) |
 | `src/` | Pipeline modules, tools, guardrails, emotion |
 | `data/` | Mock orders/tickets + sample inputs (no real PII) |
