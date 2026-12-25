@@ -144,8 +144,9 @@ else:
 STUDENT_ID = '2025paml586'
 VARIANT_ID = 31
 LLM_BACKEND = 'ollama'          # 'ollama' | 'transformers'
-OLLAMA_MODEL = 'qwen2.5:7b'     # use 'qwen2.5:3b' if T4 OOM
+OLLAMA_MODEL = 'qwen2.5:7b'     # use 'qwen2.5:3b' if first generate times out / OOM
 OLLAMA_BASE_URL = 'http://127.0.0.1:11434'
+OLLAMA_TIMEOUT_SEC = 600        # first Colab generate can exceed 3 min while model loads to GPU
 HF_MODEL = 'Qwen/Qwen2.5-7B-Instruct'  # used when LLM_BACKEND == 'transformers'
 LOAD_HEAVY = False              # <<< True on Colab T4 for Whisper/CLIP/TTS
 EMOTION_ESCALATE_LABELS = ('angry', 'sad', 'fearful')
@@ -213,12 +214,20 @@ def ollama_ready(base=OLLAMA_BASE_URL):
     except Exception as e:
         return False, {'error': str(e)}
 
-def ollama_generate(prompt, model=OLLAMA_MODEL, base=OLLAMA_BASE_URL, num_predict=256):
+def ollama_generate(prompt, model=OLLAMA_MODEL, base=OLLAMA_BASE_URL, num_predict=256,
+                    timeout=None):
+    # First call after pull often loads weights into VRAM — allow a long read timeout.
+    to = timeout if timeout is not None else OLLAMA_TIMEOUT_SEC
     r = requests.post(
         f'{base}/api/generate',
-        json={'model': model, 'prompt': prompt, 'stream': False,
-              'options': {'num_predict': num_predict, 'temperature': 0}},
-        timeout=180,
+        json={
+            'model': model,
+            'prompt': prompt,
+            'stream': False,
+            'keep_alive': '30m',
+            'options': {'num_predict': num_predict, 'temperature': 0, 'num_ctx': 2048},
+        },
+        timeout=to,
     )
     r.raise_for_status()
     return r.json().get('response', '')
@@ -229,7 +238,14 @@ if LLM_BACKEND == 'ollama':
     if ok:
         names = [m.get('name') for m in tags.get('models', [])]
         print('models:', names[:8])
-        print('smoke:', ollama_generate('Reply with exactly: CARECALL_OK', num_predict=16)[:80])
+        print('Warming model (first load can take several minutes on T4)...')
+        try:
+            smoke = ollama_generate('Reply with exactly: CARECALL_OK', num_predict=8, timeout=OLLAMA_TIMEOUT_SEC)
+            print('smoke:', smoke[:80])
+        except Exception as e:
+            print('Smoke timed out / failed:', type(e).__name__, e)
+            print('Continue anyway — later cells retry, or set OLLAMA_MODEL=\"qwen2.5:3b\" and re-pull.')
+            print('Optional: !ollama run', OLLAMA_MODEL, '<<< type /bye after one reply to force-load')
     else:
         print('Ollama not reachable — planner fallback until it is up. Detail:', tags)
 else:

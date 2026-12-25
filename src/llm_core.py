@@ -189,6 +189,9 @@ def _generate_ollama(prompt: str, *, max_new_tokens: int = 256) -> str:
         "stream": False,
         "options": {"num_predict": max_new_tokens, "temperature": 0},
     }
+    payload["keep_alive"] = "30m"
+    payload.setdefault("options", {})
+    payload["options"].setdefault("num_ctx", 2048)
     r = requests.post(
         f"{_OLLAMA_URL}/api/generate",
         json=payload,
