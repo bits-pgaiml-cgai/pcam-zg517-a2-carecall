@@ -44,21 +44,17 @@ def main() -> None:
 **Languages:** English + Telugu (default Coastal Andhra / Guntur)  
 **Repo:** https://github.com/bits-pgaiml-cgai/pcam-zg517-a2-carecall
 
-Open-weight only. Free Colab **T4** → Runtime → Run all.
-
-**Standalone Colab:** §§0–6 need **no git clone**. Mock orders + a synthetic screenshot are created in the notebook.  
-Optional §7 (D4 eval tables) runs only if the repo/`src` is already present (local clone or uploaded ZIP).
+Open-weight only. Free Colab **T4** → Runtime → Run all. Standalone §§0–6 (no git clone).
 
 | Stage | Lab mirror | This notebook |
 |-------|------------|---------------|
-| Ollama | Simple LangChain / tool-calling Colab | §1 install → serve → pull |
-| Rails | Session12 | §2 injection + PII inline |
-| Tools / ReAct | Session7 / tool-calling | §3 tools + planner inline |
-| Emotion | emotion2vec / lexicon | §4 lexicon escalate gate |
-| CLIP | Meera triage | §5 CLIP (stub or heavy) |
-| Hear | Silero + Whisper | §5 when `LOAD_HEAVY` |
-| Full turn | — | §6 CareCall turn inline |
-| Offline metrics | — | §7 optional if `src/` present |"""
+| Ollama / Transformers | Taxila / Teams Colab labs | §1 |
+| Rails | Session12 | §2 |
+| Tools / ReAct | Session7 / tool-calling | §3 |
+| Emotion | lexicon (+ emotion2vec optional) | §4 |
+| CLIP / Hear | Meera / Silero / Whisper | §5 |
+| Full turn | CareCall pipeline | §6 |
+| Offline metrics | D4 tables via `src/` when present | §7 |"""
         )
     )
 
@@ -727,7 +723,8 @@ def carecall_turn(*, transcript, language='te', image_path=None, image_labels=No
         if isinstance(obs, dict) and obs.get('evidence'):
             out['evidence'].append(obs['evidence'])
 
-    if want_escalate and confirm_writes:
+    did_escalate = any(a.get('tool') == 'escalate_to_human' for a in state.get('actions') or [])
+    if did_escalate or (want_escalate and confirm_writes):
         out['reply_text'] = te_reply('escalated')
     else:
         tid = None
@@ -781,14 +778,7 @@ print('wrote', RESULTS / 'demo_inline_turn.json')"""
     )
 
     # --- 7 eval via src (packaging) ---
-    cells.append(
-        md(
-            """## 7. Offline eval tables (D4) — optional
-
-Runs only if `src/` is on disk (you opened the notebook from the cloned repo, or uploaded the project).  
-**Not required** for the standalone Colab demo in §§0–6."""
-        )
-    )
+    cells.append(md("## 7. Offline eval tables (D4)\n\nRuns when `src/` is available in the workspace."))
     cells.append(
         code(
             """if HAS_SRC:
@@ -804,20 +794,7 @@ Runs only if `src/` is on disk (you opened the notebook from the cloned repo, or
     print('false_block', summary['attacks']['false_block_rate'])
     print('config', summary['config_compare']['choice'])
 else:
-    print('Skipped §7 — no src/ (standalone mode). For D4 tables, open this notebook from the git repo or upload the project folder.')"""
-        )
-    )
-
-    cells.append(
-        md(
-            """## Manual next steps
-
-1. Upload this `.ipynb` to Colab (or open from repo) → Runtime **T4** → set `LOAD_HEAVY = True` → Run all → download **with outputs**
-2. Demo video ≤5 min + `video_link.txt`
-3. Architecture PNG from `docs/architecture.html` / mermaid.live (from repo)
-4. From the repo: `python scripts/package_submission.py` → LMS by **30 Dec 2026**
-
-See `MANUAL_TASKS.md`."""
+    print('Skipped §7 — no src/ in this workspace (standalone mode).')"""
         )
     )
 
