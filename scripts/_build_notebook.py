@@ -680,6 +680,8 @@ def carecall_turn(*, transcript, language='te', image_path=None, image_labels=No
     emotion = mock_emotion_from_text(text)
     out['emotion'] = emotion
     want_escalate = should_escalate(emotion['label'], emotion['score'])
+    if any(x in text.lower() for x in ('human', 'agent', 'హ్యూమన్', 'ఏజెంట్')):
+        want_escalate = True
 
     # repair
     if (asr_confidence is not None and asr_confidence < ASR_CONFIDENCE_REPAIR) or asr_fail_count >= 1:
