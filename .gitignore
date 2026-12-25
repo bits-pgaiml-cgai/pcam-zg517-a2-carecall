@@ -48,3 +48,7 @@ models/
 checkpoints/
 huggingface/
 .hf_cache/
+
+# local archive of pre-fix Transformers Colab run
+notebooks/CareCall_V31_EmotionAware_Helpdesk_Transformers_old.ipynb
+
