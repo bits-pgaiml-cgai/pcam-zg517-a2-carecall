@@ -48,11 +48,26 @@ def _validate_args(tool_name: str, args: dict) -> tuple[dict | None, str | None]
         return None, json.dumps(exc.errors())
 
 
+_TOOL_ARG_KEYS = {
+    "lookup_order": {"order_id"},
+    "create_ticket": {"issue", "category", "order_id", "urgency"},
+    "escalate_to_human": {"reason", "emotion_label", "emotion_score", "ticket_id"},
+}
+
+
+def _filter_tool_args(tool_name: str, args: dict) -> dict:
+    allowed = _TOOL_ARG_KEYS.get(tool_name)
+    if allowed is None:
+        return dict(args or {})
+    return {k: v for k, v in dict(args or {}).items() if k in allowed}
+
+
 def _run_tool(tool_name: str, args: dict, *, confirmed: bool) -> dict:
     fn: Callable = TOOL_REGISTRY[tool_name]
+    cleaned = _filter_tool_args(tool_name, args)
     if tool_name in {"create_ticket", "escalate_to_human"}:
-        return fn(**args, confirmed=confirmed)
-    return fn(**args)
+        return fn(**cleaned, confirmed=confirmed)
+    return fn(**cleaned)
 
 
 def execute_tool_call(

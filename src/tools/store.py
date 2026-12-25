@@ -95,6 +95,7 @@ def escalate_to_human(
     ticket_id: str | None = None,
     *,
     confirmed: bool = False,
+    **_extra,
 ) -> dict:
     if not confirmed:
         return {

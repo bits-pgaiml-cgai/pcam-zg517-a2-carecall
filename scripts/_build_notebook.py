@@ -370,12 +370,15 @@ def create_ticket(issue, category, order_id=None, urgency='medium', confirmed=Fa
     _save_json(TICKETS_PATH, tickets)
     return {'ok': True, 'ticket': row, 'evidence': {'type': 'record', 'record_id': tid}}
 
-def escalate_to_human(reason, emotion_label=None, emotion_score=None, confirmed=False):
+def escalate_to_human(reason, emotion_label=None, emotion_score=None, ticket_id=None, confirmed=False, **_extra):
+    # **_extra ignores LLM extras like order_id
     if not confirmed:
         return {'ok': False, 'needs_confirmation': True,
-                'preview': {'reason': reason, 'emotion_label': emotion_label, 'emotion_score': emotion_score}}
+                'preview': {'reason': reason, 'emotion_label': emotion_label,
+                            'emotion_score': emotion_score, 'ticket_id': ticket_id}}
     return {'ok': True, 'escalated': True, 'queue': 'carecall_human',
             'reason': reason, 'emotion': {'label': emotion_label, 'score': emotion_score},
+            'ticket_id': ticket_id,
             'evidence': {'type': 'escalation', 'record_id': f'ESC-{uuid4().hex[:6].upper()}'}}
 
 TOOL_REGISTRY = {
@@ -383,7 +386,16 @@ TOOL_REGISTRY = {
     'create_ticket': create_ticket,
     'escalate_to_human': escalate_to_human,
 }
+TOOL_ARG_KEYS = {
+    'lookup_order': {'order_id'},
+    'create_ticket': {'issue', 'category', 'order_id', 'urgency'},
+    'escalate_to_human': {'reason', 'emotion_label', 'emotion_score', 'ticket_id'},
+}
 NEEDS_CONFIRM = {'create_ticket', 'escalate_to_human'}
+
+def filter_tool_args(tool, args):
+    allowed = TOOL_ARG_KEYS.get(tool, set())
+    return {k: v for k, v in dict(args or {}).items() if k in allowed}
 
 print(lookup_order('ORD-1001'))
 print(create_ticket('payment failed', 'payment', 'ORD-1001', confirmed=False))"""
@@ -412,9 +424,13 @@ def run_react(planned_calls, confirmed_tools=None):
     confirmed_tools = confirmed_tools or set()
     thoughts, actions, observations = [], [], []
     for step in planned_calls:
-        tool, args = step['tool'], dict(step.get('args') or {})
+        tool = step['tool']
+        args = filter_tool_args(tool, step.get('args') or {})
         thoughts.append(step.get('thought', ''))
         actions.append({'tool': tool, 'args': args})
+        if tool not in TOOL_REGISTRY:
+            observations.append({'ok': False, 'error': f'unknown tool {tool}'})
+            continue
         if tool in NEEDS_CONFIRM and tool not in confirmed_tools:
             obs = {'ok': False, 'needs_confirmation': True, 'preview': args, 'guard': 'confirmation'}
             observations.append(obs)
@@ -461,8 +477,11 @@ def parse_tool_calls(text):
 def _tool_prompt(user_text, vlm_description, emotion):
     return (
         'You are CareCall helpdesk. Emit JSON tool calls only.\\n'
-        'Tools: lookup_order(order_id), create_ticket(issue,category,order_id,urgency), '
-        'escalate_to_human(reason,emotion_label,emotion_score).\\n'
+        'Tools:\\n'
+        '- lookup_order args: order_id\\n'
+        '- create_ticket args: issue, category, order_id, urgency\\n'
+        '- escalate_to_human args: reason, emotion_label, emotion_score '
+        '(do NOT put order_id here)\\n'
         f'VLM: {vlm_description}\\nEmotion: {emotion}\\nUser: {user_text}\\n'
         'Reply with one or more {\"thought\":\"...\",\"tool\":\"...\",\"args\":{...}} then STOP.'
     )
