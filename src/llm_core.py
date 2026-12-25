@@ -74,6 +74,8 @@ def _load_transformers(*, model_id: str | None, load_in_4bit: bool) -> dict:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         _TOKENIZER = AutoTokenizer.from_pretrained(mid, trust_remote_code=True)
+        if _TOKENIZER.pad_token is None:
+            _TOKENIZER.pad_token = _TOKENIZER.eos_token
         kwargs: dict[str, Any] = {"trust_remote_code": True, "device_map": "auto"}
         if load_in_4bit and torch.cuda.is_available():
             from transformers import BitsAndBytesConfig
@@ -174,12 +176,26 @@ def _parse_tool_calls(text: str) -> list[dict]:
 def _generate_transformers(prompt: str, *, max_new_tokens: int = 256) -> str:
     import torch
 
-    inputs = _TOKENIZER(prompt, return_tensors="pt")
+    messages = [
+        {
+            "role": "system",
+            "content": "You are CareCall helpdesk. Reply with ONLY JSON tool-call objects. No markdown fences.",
+        },
+        {"role": "user", "content": prompt},
+    ]
+    text = _TOKENIZER.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = _TOKENIZER(text, return_tensors="pt")
     if torch.cuda.is_available():
         inputs = {k: v.to(_LLM.device) for k, v in inputs.items()}
+    in_len = inputs["input_ids"].shape[-1]
     with torch.no_grad():
-        out = _LLM.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
-    return _TOKENIZER.decode(out[0], skip_special_tokens=True)
+        out = _LLM.generate(
+            **inputs,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            pad_token_id=_TOKENIZER.pad_token_id,
+        )
+    return _TOKENIZER.decode(out[0, in_len:], skip_special_tokens=True).strip()
 
 
 def _generate_ollama(prompt: str, *, max_new_tokens: int = 256) -> str:

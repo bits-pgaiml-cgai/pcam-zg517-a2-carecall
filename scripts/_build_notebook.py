@@ -276,12 +276,19 @@ def transformers_generate(prompt, max_new_tokens=256):
     import torch
     if TF_LLM is None or TF_TOK is None:
         raise RuntimeError('transformers LLM not loaded')
-    inputs = TF_TOK(prompt, return_tensors='pt')
+    messages = [
+        {'role': 'system', 'content': 'You are CareCall helpdesk. Reply with ONLY JSON tool-call objects. No markdown fences.'},
+        {'role': 'user', 'content': prompt},
+    ]
+    text = TF_TOK.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = TF_TOK(text, return_tensors='pt')
     if torch.cuda.is_available():
         inputs = {k: v.to(TF_LLM.device) for k, v in inputs.items()}
+    in_len = inputs['input_ids'].shape[-1]
     with torch.no_grad():
-        out = TF_LLM.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
-    return TF_TOK.decode(out[0], skip_special_tokens=True)"""
+        out = TF_LLM.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                             pad_token_id=TF_TOK.pad_token_id)
+    return TF_TOK.decode(out[0, in_len:], skip_special_tokens=True).strip()"""
         )
     )
 
