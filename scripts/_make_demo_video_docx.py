@@ -46,7 +46,7 @@ for item in [
     bullet(item)
 
 h("2. Before you press Record (checklist)", 1)
-numbered("Open Google Colab with notebook CareCall_V31_EmotionAware_Helpdesk.ipynb (Ollama D1) already executed, OR re-run key cells so outputs are visible.")
+numbered("Open Google Colab with notebook CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb (Ollama D1) already executed, OR re-run key cells so outputs are visible.")
 numbered("Have the synthetic payment screenshot visible (payment_error_E402 / red E-402 dialog with ORD-1001).")
 numbered("Optional: open architecture.html or architecture diagram in a second tab for a 10-second show at the start/end.")
 numbered("Close personal tabs (email, chat). Hide API keys and phone numbers.")

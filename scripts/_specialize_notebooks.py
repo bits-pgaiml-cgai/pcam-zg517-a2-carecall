@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 NB_DIR = Path(__file__).resolve().parents[1] / "notebooks"
-OLLAMA_NB = NB_DIR / "CareCall_V31_EmotionAware_Helpdesk.ipynb"
+OLLAMA_NB = NB_DIR / "CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb"
 TF_NB = NB_DIR / "CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb"
 
 
@@ -146,7 +146,7 @@ def specialize_transformers(nb: dict) -> list[str]:
 
 **PCAMZG517 Mini Project 2** · `2025paml586` · Venkata Srinivasa Rao Tunuguntla  
 **LLM backend (this notebook):** Hugging Face Transformers 4-bit · `Qwen/Qwen2.5-7B-Instruct`  
-**Companion:** `CareCall_V31_EmotionAware_Helpdesk.ipynb` (Ollama)
+**Companion:** `CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` (Ollama)
 
 Open-weight only. Free Colab **T4** → Run all (Ollama install cells are skipped here).
 
@@ -174,7 +174,7 @@ Loads `Qwen/Qwen2.5-7B-Instruct` in 4-bit on Colab T4 with chat-template JSON to
 Ollama install/serve/pull are **not** used in this notebook.
 
 For Ollama (`qwen2.5:7b`), use the companion notebook  
-`CareCall_V31_EmotionAware_Helpdesk.ipynb`.""",
+`CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb`.""",
             )
             notes.append("s1_md")
             break
@@ -221,7 +221,7 @@ def ollama_ready(base=OLLAMA_BASE_URL):
 
 def ollama_generate(prompt, model=OLLAMA_MODEL, base=OLLAMA_BASE_URL, num_predict=256, timeout=None):
     raise RuntimeError(
-        'This is the Transformers notebook. Use CareCall_V31_EmotionAware_Helpdesk.ipynb for Ollama.'
+        'This is the Transformers notebook. Use CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb for Ollama.'
     )
 
 print('Transformers-dedicated notebook — Ollama generate skipped.')

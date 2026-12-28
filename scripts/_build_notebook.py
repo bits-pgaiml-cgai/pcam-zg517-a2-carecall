@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "notebooks" / "CareCall_V31_EmotionAware_Helpdesk.ipynb"
+OUT = ROOT / "notebooks" / "CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb"
 
 
 def md(text: str) -> dict:

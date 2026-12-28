@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / "MP2_V31_2025paml586.zip"
 
 INCLUDE = [
-    "notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb",
+    "notebooks/CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb",
     "report.pdf",
     "README.md",
     "TEAM.md",
