@@ -22,10 +22,10 @@ def main() -> None:
 
     assert OLLAMA_NB.name.endswith("_Ollama.ipynb")
     assert TF_NB.name.endswith("_Transformers.ipynb")
-    assert "LLM_BACKEND = 'ollama'" in ob
-    assert "LLM_BACKEND = 'transformers'" in tb
     assert "## 1. LLM backend — **Ollama** (dedicated)" in ob
     assert "## 1. LLM backend — **Transformers** (dedicated)" in tb
+    assert "OLLAMA_MODEL" in ob and "HF_MODEL" not in ob
+    assert "HF_MODEL" in tb and "OLLAMA_MODEL" not in tb
     for bad in (
         "Skipped Ollama install",
         "Skipped Ollama serve",
@@ -34,13 +34,13 @@ def main() -> None:
         "Ollama generate skipped",
         "Transformers:** not used",
         "Ollama helpers — stubs only",
+        "LLM_BACKEND",
     ):
         assert bad not in ob, bad
         assert bad not in tb, bad
     assert "def ollama_generate" in ob
     assert "def transformers_generate" in tb
     assert "def ollama_generate" not in tb
-    assert "This is the Ollama notebook" not in ob
     print("verify OK — dedicated notebooks have no cross-backend skip cells")
 
 
