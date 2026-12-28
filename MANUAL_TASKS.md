@@ -2,12 +2,12 @@
 
 The Colab notebook is mostly **inline** and **standalone for §§0–6** (no git clone). Package `src/` still powers pytest, optional §7 eval, and the LMS ZIP. **You** still need:
 
-1. **Google Colab T4 — Run all** on `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb` (Ollama D1)  
-   - Optional companion: `CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` (`LLM_BACKEND='transformers'`)  
-   - Upload the `.ipynb` alone, or open it from the repo  
-   - Runtime → T4 GPU  
-   - Ollama notebook: keep `LLM_BACKEND = 'ollama'`, set `LOAD_HEAVY = True`  
-   - Run all → Ollama install/serve/pull + inline CareCall demo (mock orders + screenshot created in-notebook)  
+1. **Google Colab T4 — Run all**  
+   - **Ollama D1 (graded):** `notebooks/CareCall_V31_EmotionAware_Helpdesk.ipynb` — Ollama-only (install/serve/pull)  
+   - **Transformers companion:** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` — HF 4-bit only  
+   - Upload the `.ipynb`, Runtime → T4 GPU, set `LOAD_HEAVY = True` if you want Whisper/CLIP  
+   - Do **not** switch `LLM_BACKEND` across notebooks — each file is dedicated  
+   - Run all → download **with outputs** (D1 uses the Ollama notebook)  
    - If T4 OOM: set `OLLAMA_MODEL = 'qwen2.5:3b'` or `load_tts=False`  
    - File → Download `.ipynb` **with outputs** (D1)  
    - Optional: `load_vlm=True` only if VRAM remains after Ollama  

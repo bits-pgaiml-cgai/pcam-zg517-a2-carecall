@@ -98,7 +98,8 @@ Notebook §4 (same pattern as `1_Simple_LangChain_Ollama_Demo` / tool-calling la
 !ollama pull qwen2.5:7b
 ```
 
-Then `load_llm(backend='ollama', ollama_model='qwen2.5:7b')`. Optional: `LLM_BACKEND = 'transformers'`.  
+Then `load_llm(backend='ollama', ollama_model='qwen2.5:7b')`.  
+For HF 4-bit, open the dedicated Transformers notebook (do not flip `LLM_BACKEND` in the Ollama notebook).  
 Helper script `scripts/colab_ollama_setup.py` remains for non-notebook use.
 
 ## Where to run
@@ -117,7 +118,7 @@ cd pcam-zg517-a2-carecall
 
 | Path | Purpose |
 |------|---------|
-| `notebooks/` | D1: `CareCall_V31_EmotionAware_Helpdesk.ipynb` (Ollama). Optional: `CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` (HF 4-bit). |
+| `notebooks/` | **Dedicated backends:** `CareCall_V31_EmotionAware_Helpdesk.ipynb` (Ollama D1) and `CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` (HF 4-bit). |
 | `docs/ARCHITECTURE.md` | Architecture design + Mermaid source (D6) |
 | `src/` | Pipeline modules, tools, guardrails, emotion |
 | `data/` | Mock orders/tickets + sample inputs (no real PII) |
