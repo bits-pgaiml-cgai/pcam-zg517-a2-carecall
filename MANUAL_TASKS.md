@@ -23,6 +23,7 @@ The Colab notebooks are **inline** and **standalone for §§0–6** (no git clon
    - Full flow: hear → see → act → ground → repair → reply  
    - Plus one blocked adversarial input (text or image-borne injection)  
    - Script + cue cards: `docs/CareCall_D3_Demo_Video_Script.docx`  
+   - Upload file: `MP2_V31_2025paml586_CareCall_D3_Demo.mp4` (minimized; keep `_source` locally if needed)  
    - Upload to Drive/YouTube (unlisted OK) and paste lasting URL into `video_link.txt`
 
 3. **Export architecture PNG/PDF** (D6)  
