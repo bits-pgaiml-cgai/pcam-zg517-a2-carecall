@@ -20,6 +20,7 @@ INCLUDE = [
     "docs/architecture.mmd",
     "docs/architecture_export.md",
     "docs/architecture.html",
+    "docs/architecture.png",
     "data/test_set.json",
     "data/attack_suite.json",
     "data/harmless_inputs.json",

@@ -26,9 +26,9 @@ The Colab notebooks are **inline** and **standalone for §§0–6** (no git clon
    - Upload file: `MP2_V31_2025paml586_CareCall_D3_Demo.mp4` (minimized; keep `_source` locally if needed)  
    - Upload to Drive/YouTube (unlisted OK) and paste lasting URL into `video_link.txt`
 
-3. **Export architecture PNG/PDF** (D6)  
-   - Open `docs/architecture.html` or paste `docs/architecture.mmd` into https://mermaid.live  
-   - Export PNG/PDF into `docs/architecture.png` (or `.pdf`) and include in the ZIP
+3. **Architecture PNG** (D6) — **done** as `docs/architecture.png`  
+   - Source: `docs/architecture.mmd` (also `architecture.html` / Mermaid Live if you re-export)  
+   - Regenerate: `python scripts/export_architecture.py`
 
 4. **Optional but recommended**  
    - Drop a consented Telugu (Andhra) + English wav as `data/samples/voice_note.wav` for live VAD/ASR cells  
