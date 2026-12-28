@@ -148,6 +148,8 @@ python scripts/run_local_carecall.py --skip-llm-load --eval
 
 ## Offline eval + packaging
 
+D4 offline metrics are **not** in the Colab notebooks — run them locally from `src/`:
+
 ```powershell
 python scripts/generate_synthetic_assets.py
 python scripts/run_offline_eval.py

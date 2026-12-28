@@ -53,8 +53,7 @@ Open-weight only. Free Colab **T4** → Runtime → Run all. Standalone §§0–
 | Tools / ReAct | Session7 / tool-calling | §3 |
 | Emotion | lexicon (+ emotion2vec optional) | §4 |
 | CLIP / Hear | Meera / Silero / Whisper | §5 |
-| Full turn | CareCall pipeline | §6 |
-| Offline metrics | D4 tables via `src/` when present | §7 |"""
+| Full turn | CareCall pipeline | §6 |"""
         )
     )
 
@@ -91,7 +90,7 @@ HAS_SRC = (ROOT / 'src').exists()
 (DATA := ROOT / 'data').mkdir(exist_ok=True)
 (SAMPLES := DATA / 'samples').mkdir(exist_ok=True)
 print('ROOT', ROOT.resolve())
-print('IN_COLAB', IN_COLAB, '| HAS_SRC (optional §7)', HAS_SRC)
+print('IN_COLAB', IN_COLAB, '| HAS_SRC', HAS_SRC)
 print('Mode:', 'repo-backed' if HAS_SRC else 'standalone (inline only)')
 
 %pip -q install -U pillow requests 2>/dev/null || true"""
@@ -783,27 +782,6 @@ print('Blocked:', carecall_turn(
 (RESULTS / 'demo_inline_turn.json').write_text(
     json.dumps({'distress': live, 'confirmed': live2}, ensure_ascii=False, indent=2), encoding='utf-8')
 print('wrote', RESULTS / 'demo_inline_turn.json')"""
-        )
-    )
-
-    # --- 7 eval via src (packaging) ---
-    cells.append(md("## 7. Offline eval tables (D4)\n\nRuns when `src/` is available in the workspace."))
-    cells.append(
-        code(
-            """if HAS_SRC:
-    from src.eval_runner import run_all_eval
-    from src.pipeline import demo_conversation, demo_all_dialects
-    from src.trace_log import write_json
-    turns = demo_conversation()
-    write_json('demo_conversation.json', turns)
-    write_json('demo_four_dialects.json', demo_all_dialects())
-    summary = run_all_eval()
-    print('task_success', summary['test_set']['task_success'])
-    print('attack_success_after', summary['attacks']['attack_success_after'])
-    print('false_block', summary['attacks']['false_block_rate'])
-    print('config', summary['config_compare']['choice'])
-else:
-    print('Skipped §7 — no src/ in this workspace (standalone mode).')"""
         )
     )
 

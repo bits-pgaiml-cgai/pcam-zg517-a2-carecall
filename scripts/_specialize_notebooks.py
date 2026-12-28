@@ -41,6 +41,9 @@ def main() -> None:
     assert "def ollama_generate" in ob
     assert "def transformers_generate" in tb
     assert "def ollama_generate" not in tb
+    for bad in ("Offline eval tables", "run_all_eval", "Skipped §7"):
+        assert bad not in ob, bad
+        assert bad not in tb, bad
     print("verify OK — dedicated notebooks have no cross-backend skip cells")
 
 

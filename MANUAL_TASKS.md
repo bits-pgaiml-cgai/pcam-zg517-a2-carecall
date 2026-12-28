@@ -1,6 +1,6 @@
 # Manual tasks before LMS submission
 
-The Colab notebook is mostly **inline** and **standalone for §§0–6** (no git clone). Package `src/` still powers pytest, optional §7 eval, and the LMS ZIP. **You** still need:
+The Colab notebooks are **inline** and **standalone for §§0–6** (no git clone). Offline D4 eval runs via `scripts/run_offline_eval.py` (not the notebook). Package `src/` still powers pytest and the LMS ZIP. **You** still need:
 
 1. **Google Colab T4 — Run all**  
    - **Ollama D1 (graded):** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` — Ollama-only (install/serve/pull)  
