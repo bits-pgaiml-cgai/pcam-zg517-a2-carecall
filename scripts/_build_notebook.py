@@ -560,7 +560,7 @@ Set `LOAD_HEAVY = True` on T4 (re-run §0 switches cell or set here), then insta
 
 HEAVY = {}
 if LOAD_HEAVY:
-    %pip -q install -U silero-vad openai-whisper sentence-transformers transformers accelerate bitsandbytes torchaudio soundfile scipy opencv-python-headless
+    %pip -q install -U silero-vad openai-whisper sentence-transformers transformers accelerate bitsandbytes torchaudio soundfile "scipy>=1.14" torchvision opencv-python-headless
     import torch
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     try:
@@ -575,6 +575,7 @@ if LOAD_HEAVY:
         print('Whisper small loaded')
     except Exception as e:
         print('ASR skip', e)
+    %pip -q install -U "scipy>=1.14" torchvision
     try:
         from sentence_transformers import SentenceTransformer
         HEAVY['clip'] = SentenceTransformer('clip-ViT-B-32', device=device)
