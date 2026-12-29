@@ -1,4 +1,4 @@
-"""Create docs/report_figures PNGs used by report.pdf (§8 screenshots + pipeline panels)."""
+"""Create docs/report_figures PNGs used by report.pdf (§7 screenshots + pipeline panels)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def fig_gradio_ui():
     ax.set_ylim(0, 9)
     ax.axis("off")
     ax.add_patch(Rectangle((0, 0), 16, 9, facecolor="#eef2f7", edgecolor="#1f4e79", linewidth=1.2))
-    ax.text(0.4, 8.4, "CareCall §8 — Interactive multimodal chat (Gradio)", fontsize=12, fontweight="bold", color="#1f4e79")
+    ax.text(0.4, 8.4, "CareCall §7 — Interactive multimodal chat (Gradio)", fontsize=12, fontweight="bold", color="#1f4e79")
     ax.text(0.4, 7.7, "Mic / wav · screenshot · dialect / sub-dialect · confirm · TTS gist", fontsize=8, color="#555555")
 
     boxes = [
@@ -81,7 +81,7 @@ def fig_perception_stack():
         ],
         accent="#9a3412",
     )
-    fig.suptitle("§8 perception stack (optional heavy when VRAM allows)", fontsize=11, fontweight="bold", y=1.02)
+    fig.suptitle("§7 perception stack (optional heavy when VRAM allows)", fontsize=11, fontweight="bold", y=1.02)
     fig.tight_layout()
     path = OUT / "fig_s8_perception_stack.png"
     fig.savefig(path, bbox_inches="tight")
@@ -95,7 +95,7 @@ def fig_live_turn_trace():
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
     ax.add_patch(FancyBboxPatch((0.2, 0.2), 9.6, 9.6, boxstyle="round,pad=0.06", facecolor="#f8fafc", edgecolor="#334155", linewidth=1.2))
-    ax.text(0.5, 9.3, "Example §8 live turn payload (mic + screenshot)", fontsize=11, fontweight="bold", color="#0f172a")
+    ax.text(0.5, 9.3, "Example §7 live turn payload (mic + screenshot)", fontsize=11, fontweight="bold", color="#0f172a")
     lines = [
         "transcript: payment fail ayindi ORD-88421 — chala kopam (TE+EN code-mix)",
         "dialect: coastal_andhra / guntur (lexicon + phonetic cues)",

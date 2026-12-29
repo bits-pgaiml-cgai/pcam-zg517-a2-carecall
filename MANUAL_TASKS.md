@@ -5,10 +5,10 @@ The Colab notebooks are **inline** and **standalone for §§0–6** (no git clon
 1. **Google Colab T4 — Run all**  
    - **Ollama D1 (graded):** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` — Ollama-only (install/serve/pull)  
    - **Transformers companion:** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` — HF 4-bit only  
-   - Upload the `.ipynb`, Runtime → T4 GPU, set `LOAD_HEAVY = True` (needed for live Whisper/CLIP in §8)  
+   - Upload the `.ipynb`, Runtime → T4 GPU, set `LOAD_HEAVY = True` (needed for live Whisper/CLIP in §7)  
    - Do **not** switch backends across notebooks — each file is dedicated  
-   - Run §§0–6 for the scripted demo, **§5b optional polish** (VLM/TTS/emotion2vec when VRAM allows), then **§8 Interactive multimodal chat** (Gradio): mic + screenshot upload + dialect dropdowns  
-   - §8 is the R2 live perception loop (VAD→ASR + CLIP/VLM on uploads); use Confirm for ticket/escalate  
+   - Run §§0–6 for the scripted demo, **§5b optional polish** (VLM/TTS/emotion2vec when VRAM allows), then **§7 Interactive multimodal chat** (Gradio): mic + screenshot upload + dialect dropdowns  
+   - §7 is the R2 live perception loop (VAD→ASR + CLIP/VLM on uploads); use Confirm for ticket/escalate  
    - File → Download `.ipynb` **with outputs** (D1 uses the Ollama notebook)  
    - If T4 OOM: `OLLAMA_MODEL = 'qwen2.5:3b'` or set `LOAD_OPTIONAL_VLM = False` in §5b  
 

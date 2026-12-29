@@ -105,7 +105,7 @@ def build():
             "ReAct core with JSON tools; TTS for spoken gist. Extra mandatory: emotion2vec "
             "(lexicon fallback offline) drives escalate_to_human. Editable diagram: "
             "docs/architecture.mmd / docs/architecture.png and docs/ARCHITECTURE.md. "
-            "Notebook §8 adds a Gradio Copilot-style loop so VAD/ASR/CLIP run on live mic and "
+            "Notebook §7 adds a Gradio Copilot-style loop so VAD/ASR/CLIP run on live mic and "
             "screenshot uploads in one conversation (R2), with dialect/sub-dialect controls "
             "tied to phonetics and lexicon cues.",
             S["body"],
@@ -214,13 +214,13 @@ def build():
     story.append(
         Paragraph(
             "Offline stub eval records task/repair/tool metrics with 95% CIs. "
-            "Live Colab §8 exercises Whisper ASR confidence, CLIP triage latency, and TTS gist "
+            "Live Colab §7 exercises Whisper ASR confidence, CLIP triage latency, and TTS gist "
             "on mic/screenshot turns; dialect smoke covers Coastal Andhra, Telangana, Rayalaseema, "
-            "and North Andhra. WER-by-group and VLM accuracy can be logged from §8 traces during viva.",
+            "and North Andhra. WER-by-group and VLM accuracy can be logged from §7 traces during viva.",
             S["small"],
         )
     )
-    story.append(Paragraph("Interactive multimodal chat (§8)", S["h2"]))
+    story.append(Paragraph("Interactive multimodal chat (§7)", S["h2"]))
     story.append(
         Paragraph(
             "Both dedicated notebooks ship a Gradio UI: microphone or wav upload → Silero+Whisper; "
@@ -234,19 +234,19 @@ def build():
     add_figure(
         story,
         FIGURES / "fig_s8_gradio_ui.png",
-        "Figure 2. §8 Gradio Copilot-style layout — mic, screenshot, dialect controls, chat, TTS gist.",
+        "Figure 2. §7 Gradio Copilot-style layout — mic, screenshot, dialect controls, chat, TTS gist.",
         S,
     )
     add_figure(
         story,
         FIGURES / "fig_s8_perception_stack.png",
-        "Figure 3. §8 perception stack with VRAM-aware optional VLM / TTS / emotion2vec gates.",
+        "Figure 3. §7 perception stack with VRAM-aware optional VLM / TTS / emotion2vec gates.",
         S,
     )
     add_figure(
         story,
         FIGURES / "fig_s8_live_turn_trace.png",
-        "Figure 4. Annotated example §8 live-turn payload (voice + screenshot + dialect + tools).",
+        "Figure 4. Annotated example §7 live-turn payload (voice + screenshot + dialect + tools).",
         S,
     )
 
@@ -297,14 +297,14 @@ def build():
         Paragraph(
             "LLM Qwen2.5-7B-Instruct 4-bit · VLM Qwen2.5-VL-3B · CLIP ViT-B/32 · Whisper small · "
             "Silero VAD · MMS-TTS eng/tel · emotion2vec_plus_base. Optional loads gated by free VRAM "
-            "in notebook §5b; §8 registers HEAVY into src.perception / src.emotion before each live turn.",
+            "in notebook §5b; §7 registers HEAVY into src.perception / src.emotion before each live turn.",
             S["body"],
         )
     )
     add_figure(
         story,
         FIGURES / "fig_s8_gradio_ui.png",
-        "Appendix figure. Reuse of §8 UI panel for viva printout.",
+        "Appendix figure. Reuse of §7 UI panel for viva printout.",
         S,
         width_cm=12.0,
     )
