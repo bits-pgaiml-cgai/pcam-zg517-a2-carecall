@@ -272,6 +272,7 @@ def run_vad(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
 
 
 def _load_mono_16k(audio_path: str | Path):
+    import numpy as np
     import torch
 
     try:
@@ -284,7 +285,8 @@ def _load_mono_16k(audio_path: str | Path):
             wav = torchaudio.functional.resample(wav, sr, SR)
         return wav.squeeze(0)
     except Exception:
-        import numpy as np
+        pass
+    try:
         import soundfile as sf
 
         data, sr = sf.read(str(audio_path), always_2d=True)
@@ -294,6 +296,18 @@ def _load_mono_16k(audio_path: str | Path):
 
             mono = librosa.resample(mono, orig_sr=sr, target_sr=SR)
         return torch.from_numpy(mono)
+    except Exception:
+        pass
+    try:
+        import librosa
+
+        mono, _ = librosa.load(str(audio_path), sr=SR, mono=True)
+        return torch.from_numpy(np.asarray(mono, dtype=np.float32))
+    except Exception:
+        import whisper
+
+        mono = whisper.load_audio(str(audio_path))
+        return torch.from_numpy(np.asarray(mono, dtype=np.float32))
 
 
 def run_vad_stub(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
