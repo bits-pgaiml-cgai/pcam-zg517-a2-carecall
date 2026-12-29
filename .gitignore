@@ -44,6 +44,12 @@ submission_*.zip
 *.mp4
 !data/samples/.gitkeep
 
+# regenerable / local-only (not for LMS git tree)
+docs/architecture.html
+docs/architecture_export.md
+docs/*Demo*
+docs/*demo*
+
 models/
 checkpoints/
 huggingface/

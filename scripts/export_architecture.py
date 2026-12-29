@@ -56,7 +56,7 @@ def main() -> None:
         print("wrote", png)
     except Exception as e:
         print("PNG export skipped:", e)
-        print("Manual: open architecture.html or mermaid.live → Export PNG/PDF for LMS ZIP.")
+        print("PNG export skipped. Open docs/architecture.mmd on mermaid.live → Export PNG for LMS.")
 
 
 if __name__ == "__main__":
