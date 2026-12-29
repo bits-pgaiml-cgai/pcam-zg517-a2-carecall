@@ -75,6 +75,35 @@ def enrich_dialect_meta(turn: TurnTrace) -> dict[str, Any]:
     return meta
 
 
+def normalize_chat_messages(history: list | None) -> list[dict[str, str]]:
+    """Normalize Gradio/Streamlit chat history to [{role, content}, ...]."""
+    history = history or []
+    out: list[dict[str, str]] = []
+    for item in history:
+        if isinstance(item, dict) and item.get("role") is not None:
+            content = item.get("content")
+            if isinstance(content, list):
+                parts: list[str] = []
+                for part in content:
+                    if isinstance(part, dict):
+                        parts.append(str(part.get("text") or part.get("content") or ""))
+                    else:
+                        parts.append(str(part))
+                content = " ".join(p for p in parts if p).strip()
+            elif content is None:
+                content = ""
+            else:
+                content = str(content)
+            out.append({"role": str(item.get("role")), "content": content})
+        elif isinstance(item, (list, tuple)) and len(item) >= 2:
+            user_text, assistant_text = item[0], item[1]
+            if user_text is not None and str(user_text).strip() != "":
+                out.append({"role": "user", "content": str(user_text)})
+            if assistant_text is not None and str(assistant_text).strip() != "":
+                out.append({"role": "assistant", "content": str(assistant_text)})
+    return out
+
+
 def run_live_turn(
     *,
     text: str | None = None,

@@ -108,11 +108,34 @@ def _sidebar() -> dict:
     }
 
 
+def _normalize_messages(messages: list) -> list[dict]:
+    """Keep Streamlit chat history as [{role, content}, ...] only."""
+    out: list[dict] = []
+    for msg in messages or []:
+        if not isinstance(msg, dict):
+            continue
+        role = str(msg.get("role") or "assistant")
+        if role not in {"user", "assistant", "system"}:
+            role = "assistant"
+        content = msg.get("content")
+        if content is None:
+            content = ""
+        elif not isinstance(content, str):
+            content = str(content)
+        cleaned = {"role": role, "content": content}
+        for key in ("audio_path", "image_path", "trace"):
+            if key in msg:
+                cleaned[key] = msg[key]
+        out.append(cleaned)
+    return out
+
+
 def _render_history() -> None:
+    st.session_state["messages"] = _normalize_messages(st.session_state.get("messages") or [])
     for msg in st.session_state["messages"]:
         role = msg.get("role", "assistant")
         with st.chat_message(role):
-            st.markdown(msg.get("content", ""))
+            st.markdown(msg.get("content") or "")
             if msg.get("audio_path") and Path(msg["audio_path"]).exists():
                 st.audio(msg["audio_path"])
             if msg.get("image_path") and Path(msg["image_path"]).exists():
@@ -190,10 +213,11 @@ def _handle_turn(text: str | None, cfg: dict, audio_path: str | None, image_path
         user_bits.append(f"[audio: {Path(audio_path).name}]")
     if image_path:
         user_bits.append(f"[image: {Path(image_path).name}]")
+    st.session_state["messages"] = _normalize_messages(st.session_state.get("messages") or [])
     st.session_state["messages"].append(
         {
             "role": "user",
-            "content": " ".join(user_bits),
+            "content": " ".join(user_bits) or "[multimodal turn]",
             "audio_path": audio_path,
             "image_path": image_path,
         }
