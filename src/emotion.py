@@ -45,9 +45,31 @@ def load_emotion2vec_note() -> str:
     )
 
 
-def load_emotion_model() -> dict:
+def register_emotion_model(model) -> dict:
+    """Attach a preloaded FunASR/emotion2vec model from a notebook HEAVY dict."""
+    global _EMOTION_MODEL
+    _EMOTION_MODEL = model
+    return {"ok": model is not None, "backend": "registered"}
+
+
+def load_emotion_model(*, min_free_vram_gb: float | None = 0.8) -> dict:
     """Best-effort emotion2vec load; returns status dict."""
     global _EMOTION_MODEL
+    if min_free_vram_gb is not None:
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                free, _ = torch.cuda.mem_get_info()
+                free_gb = free / float(1024**3)
+                if free_gb < min_free_vram_gb:
+                    return {
+                        "ok": False,
+                        "error": f"VRAM gate: need>={min_free_vram_gb}GB free, have {free_gb:.2f}",
+                        "fallback": "lexicon_stub",
+                    }
+        except Exception:  # noqa: BLE001
+            pass
     try:
         from funasr import AutoModel
 

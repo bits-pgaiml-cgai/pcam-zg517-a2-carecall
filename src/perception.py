@@ -44,6 +44,97 @@ def perception_status() -> dict:
     return {"backend": _BUNDLE.backend, "loaded": list((_BUNDLE.models or {}).keys())}
 
 
+def register_perception_models(models: dict[str, Any] | None, *, backend: str = "notebook") -> PerceptionBundle:
+    """Merge notebook HEAVY weights into the module bundle (VAD/ASR/CLIP/VLM/TTS)."""
+    global _BUNDLE
+    merged: dict[str, Any] = dict(_BUNDLE.models or {})
+    for key, value in (models or {}).items():
+        if value is None or value is True or value is False:
+            continue
+        merged[key] = value
+        if key == "clip" and hasattr(value, "encode"):
+            merged["clip_st"] = value
+            merged.setdefault("clip_backend", "sentence_transformers")
+    _BUNDLE = PerceptionBundle(backend=backend, models=merged)
+    return _BUNDLE
+
+
+def free_vram_gb() -> float:
+    try:
+        import torch
+
+        if not torch.cuda.is_available():
+            return 0.0
+        free, _total = torch.cuda.mem_get_info()
+        return float(free) / float(1024**3)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def load_optional_heavy(
+    *,
+    load_vlm: bool = True,
+    load_tts: bool = True,
+    vlm_min_gb: float = 3.5,
+    tts_min_gb: float = 1.0,
+    device: str = "cuda",
+) -> dict[str, Any]:
+    """Load VLM/TTS only when free VRAM clears the gates (Colab T4 polish)."""
+    status: dict[str, Any] = {"free_vram_gb": free_vram_gb(), "loaded": []}
+    models = dict(_BUNDLE.models or {})
+    torch_device = "cuda" if device == "cuda" else "cpu"
+    try:
+        import torch
+
+        if not torch.cuda.is_available():
+            torch_device = "cpu"
+    except Exception:  # noqa: BLE001
+        torch_device = "cpu"
+    models["torch_device"] = torch_device
+
+    if load_tts and status["free_vram_gb"] >= tts_min_gb:
+        try:
+            from transformers import AutoTokenizer, VitsModel
+
+            for key, mid in (("tts_te", MODEL_PLAN["tts_te"]), ("tts_en", MODEL_PLAN["tts_en"])):
+                if models.get(key) is None:
+                    models[key] = VitsModel.from_pretrained(mid)
+                    models[f"{key}_tok"] = AutoTokenizer.from_pretrained(mid)
+            status["loaded"].append("tts")
+        except Exception as exc:  # noqa: BLE001
+            status["tts_error"] = str(exc)
+    elif load_tts:
+        status["tts_skip"] = f"need>={tts_min_gb}GB free, have {status['free_vram_gb']:.2f}"
+
+    status["free_vram_gb"] = free_vram_gb()
+    if load_vlm and status["free_vram_gb"] >= vlm_min_gb:
+        try:
+            from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+            import torch
+
+            mid = MODEL_PLAN["vlm"]
+            models["vlm_processor"] = AutoProcessor.from_pretrained(mid, trust_remote_code=True)
+            kwargs: dict[str, Any] = {"trust_remote_code": True, "device_map": "auto"}
+            if torch.cuda.is_available():
+                try:
+                    from transformers import BitsAndBytesConfig
+
+                    kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True)
+                except Exception:
+                    kwargs["torch_dtype"] = torch.float16
+            models["vlm"] = Qwen2_5_VLForConditionalGeneration.from_pretrained(mid, **kwargs)
+            status["loaded"].append("vlm")
+        except Exception as exc:  # noqa: BLE001
+            status["vlm_error"] = str(exc)
+    elif load_vlm:
+        status["vlm_skip"] = f"need>={vlm_min_gb}GB free, have {status['free_vram_gb']:.2f}"
+
+    register_perception_models(models, backend="optional_heavy")
+    status["free_vram_gb_after"] = free_vram_gb()
+    status["bundle"] = perception_status()
+    return status
+
+
 def load_perception_models(
     *,
     device: str = "cpu",

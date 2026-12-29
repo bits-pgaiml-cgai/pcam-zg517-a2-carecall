@@ -166,7 +166,8 @@ def run_turn(
         trace.reply_text = repair_message(amb, lang, dialect_id=did)
         return _finalize(trace, log=True)
 
-    vlm = describe_image_vlm(image_path, description_override=vlm_description)
+    vlm_override = None if vlm_description in (None, "") else vlm_description
+    vlm = describe_image_vlm(image_path, description_override=vlm_override)
     trace.vlm_description = vlm.get("description", "")
     trace.latency_ms["vlm"] = vlm.get("latency_ms", 0)
 

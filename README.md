@@ -85,7 +85,7 @@ Perception and rails follow Taxila / Teams lab patterns; **Colab LLM default is 
 | Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
 | LLM | **Ollama** (`qwen2.5:7b`) on Colab; optional Transformers 4-bit | notebook §4 (Taxila inline) + `src/llm_core.py` |
 
-Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 mirrors Taxila/Teams Ollama cells; set `LOAD_HEAVY = True` for perception.
+Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 mirrors Taxila/Teams Ollama cells; set `LOAD_HEAVY = True` for perception. §5b loads MMS-TTS / emotion2vec / Qwen2.5-VL only when free VRAM clears gates; §8 Gradio registers those weights for live mic+screenshot turns. Regenerate report figures with `python scripts/generate_report_figures.py` then `python scripts/generate_report_pdf.py`.
 
 ### LLM backend (Colab = Ollama, inline like Taxila)
 

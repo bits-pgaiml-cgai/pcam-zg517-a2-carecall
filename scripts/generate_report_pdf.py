@@ -10,7 +10,16 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import (
+    Image as RLImage,
+    KeepTogether,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
 
 import sys
 
@@ -19,6 +28,27 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "report.pdf"
 RESULTS = ROOT / "results"
 DOCS = ROOT / "docs"
+FIGURES = DOCS / "report_figures"
+
+
+def add_figure(story, path: Path, caption: str, styles, width_cm: float = 15.5):
+    if not path.exists():
+        return
+    try:
+        from PIL import Image as PILImage
+
+        iw, ih = PILImage.open(path).size
+        aspect = (ih / iw) if iw else 0.55
+    except Exception:
+        aspect = 0.55
+    img = RLImage(str(path), width=width_cm * cm, height=width_cm * cm * aspect)
+    img.hAlign = "CENTER"
+    block = [
+        img,
+        Paragraph(caption, styles["small"]),
+        Spacer(1, 6),
+    ]
+    story.append(KeepTogether(block))
 
 
 def jload(name: str, default=None):
@@ -93,6 +123,13 @@ def build():
     ]
     for d in decisions:
         story.append(Paragraph(d, S["small"]))
+    add_figure(
+        story,
+        DOCS / "architecture.png",
+        "Figure 1. CareCall cascaded hear→see→act→ground→repair→reply architecture (docs/architecture.png).",
+        S,
+        width_cm=14.5,
+    )
 
     story.append(Paragraph("2. Tools, grounding, repair (R3–R4)", S["h1"]))
     story.append(
@@ -187,11 +224,30 @@ def build():
     story.append(
         Paragraph(
             "Both dedicated notebooks ship a Gradio UI: microphone or wav upload → Silero+Whisper; "
-            "image upload → CLIP (+ VLM when loaded); typed code-mix; dialect/sub-dialect dropdowns; "
-            "confirm gate for costly tools; TTS spoken gist. This closes the R2 gap where the scripted "
-            "§6 demo used transcript override only.",
+            "image upload → CLIP (+ VLM when VRAM allows); typed code-mix; dialect/sub-dialect dropdowns; "
+            "confirm gate for costly tools; TTS spoken gist. Optional polish cell loads MMS-TTS, "
+            "emotion2vec, and Qwen2.5-VL-3B 4-bit only when free VRAM clears gates (~1 / 0.8 / 3.5 GB). "
+            "This closes the R2 gap where the scripted §6 demo used transcript override only.",
             S["body"],
         )
+    )
+    add_figure(
+        story,
+        FIGURES / "fig_s8_gradio_ui.png",
+        "Figure 2. §8 Gradio Copilot-style layout — mic, screenshot, dialect controls, chat, TTS gist.",
+        S,
+    )
+    add_figure(
+        story,
+        FIGURES / "fig_s8_perception_stack.png",
+        "Figure 3. §8 perception stack with VRAM-aware optional VLM / TTS / emotion2vec gates.",
+        S,
+    )
+    add_figure(
+        story,
+        FIGURES / "fig_s8_live_turn_trace.png",
+        "Figure 4. Annotated example §8 live-turn payload (voice + screenshot + dialect + tools).",
+        S,
     )
 
     story.append(Paragraph("5. Failure cases", S["h1"]))
@@ -226,7 +282,8 @@ def build():
     story.append(Paragraph("6. Limitations", S["h1"]))
     story.append(
         Paragraph(
-            "Free Colab VRAM limits simultaneous 7B LLM + VLM; planner fallback used when LLM "
+            "Free Colab VRAM limits simultaneous 7B LLM + VLM; optional polish skips VLM when free "
+            "VRAM &lt; ~3.5 GB (common after Transformers 4-bit planner). Planner fallback used when LLM "
             "weights unavailable. MMS-TTS has no district-specific Andhra voice. emotion2vec may "
             "need FunASR install; lexicon fallback used offline. District slang seeds are illustrative, "
             "not exhaustive. No real customer PII; RAVDESS optional for emotion bias probe.",
@@ -239,9 +296,17 @@ def build():
     story.append(
         Paragraph(
             "LLM Qwen2.5-7B-Instruct 4-bit · VLM Qwen2.5-VL-3B · CLIP ViT-B/32 · Whisper small · "
-            "Silero VAD · MMS-TTS eng/tel · emotion2vec_plus_base",
+            "Silero VAD · MMS-TTS eng/tel · emotion2vec_plus_base. Optional loads gated by free VRAM "
+            "in notebook §5b; §8 registers HEAVY into src.perception / src.emotion before each live turn.",
             S["body"],
         )
+    )
+    add_figure(
+        story,
+        FIGURES / "fig_s8_gradio_ui.png",
+        "Appendix figure. Reuse of §8 UI panel for viva printout.",
+        S,
+        width_cm=12.0,
     )
 
     doc = SimpleDocTemplate(
