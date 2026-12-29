@@ -86,21 +86,33 @@ def run_turn(
     trace.vad = vad
     trace.latency_ms["vad"] = vad.get("latency_ms", 0)
 
+    # Live multimodal: mic ASR + optional typed EN/TE in the same turn.
+    # language=None → Whisper auto-detect (better for EN+Telugu code-mix speech).
+    typed = (transcript or "").strip() or None
+    use_audio = audio_path is not None
     asr = transcribe_asr(
         audio_path,
         language=language or "te",
-        transcript_override=transcript,
+        transcript_override=None if use_audio else typed,
         confidence_override=asr_confidence,
+        auto_detect_language=language is None,
     )
     trace.latency_ms["asr"] = asr.get("latency_ms", 0)
-    text = (asr.get("text") or transcript or "").strip()
+    text = (asr.get("text") or "").strip()
+    if use_audio and typed:
+        text = f"{text} {typed}".strip() if text else typed
+    elif not text and typed:
+        text = typed
     trace.transcript = text
     trace.asr_confidence = asr.get("confidence")
     lang = language or detect_language(text)
+    if language is None and asr.get("language") in {"te", "en"} and not text:
+        lang = str(asr.get("language"))
     trace.language = lang
     trace.code_mixed = is_code_mixed(text)
 
-    if lang.startswith("te"):
+    # Dialects apply whenever Telugu script/cues appear (incl. EN+TE code-mix).
+    if lang.startswith("te") or is_code_mixed(text) or dialect_id:
         dmeta = resolve_dialect(
             text,
             preferred=dialect_id,

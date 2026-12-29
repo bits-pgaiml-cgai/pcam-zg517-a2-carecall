@@ -10,9 +10,9 @@
 
 Evaluator orientation (identity, folder map, where to find architecture / report / results / notebooks): [`README.docx`](README.docx). Regenerate with `python scripts/generate_readme_docx.py`.
 
-CareCall is a multimodal helpdesk chatbot. The customer speaks (voice call) and shares an error screenshot. The bot hears (VAD → ASR), sees (CLIP triage → VLM), reasons with an open-weight LLM in a ReAct tool loop, grounds every claim in evidence, repairs low-confidence inputs, applies responsible-AI rails, and replies by voice (TTS) plus on-screen detail. A speech-emotion model (e.g. emotion2vec) drives escalation when distress is high.
+CareCall is a multimodal helpdesk chatbot. The customer can **speak (mic)**, **type English and/or Telugu**, and **share an error screenshot in the same turn**. The bot hears (VAD → ASR with EN/TE auto-detect), sees (CLIP triage → VLM), reasons with an open-weight LLM in a ReAct tool loop, grounds every claim in evidence, repairs low-confidence inputs, applies responsible-AI rails, and replies by voice (TTS) plus on-screen detail. A speech-emotion model (e.g. emotion2vec) drives escalation when distress is high.
 
-**Chosen language:** Telugu + English (code-mixed supported).
+**Chosen language:** Telugu + English together (code-mixed supported in text and speech).
 
 **Telugu dialects supported** (Wikipedia / Krishnamurti four-way split), plus **district-level sub-dialects**:
 
@@ -87,7 +87,7 @@ Perception and rails follow Taxila / Teams lab patterns; **Colab LLM default is 
 | Rails | `13_02_Session12_Responsible_ConvAI_Lab` | `src/guardrails.py` (regex + optional Presidio) |
 | LLM | **Ollama** (`qwen2.5:7b`) on Colab; optional Transformers 4-bit | notebook §4 (Taxila inline) + `src/llm_core.py` |
 
-Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 mirrors Taxila/Teams Ollama cells; set `LOAD_HEAVY = True` for perception. §5b loads MMS-TTS / emotion2vec / Qwen2.5-VL only when free VRAM clears gates; §7 Gradio registers those weights for live mic+screenshot turns. Regenerate report figures with `python scripts/generate_report_figures.py` then `python scripts/generate_report_pdf.py`.
+Offline path uses stubs so CPU eval and pytest run without GPU weights. Colab §4 mirrors Taxila/Teams Ollama cells; set `LOAD_HEAVY = True` for perception. §5b loads MMS-TTS / emotion2vec / Qwen2.5-VL only when free VRAM clears gates; §7 Gradio registers those weights for live **text + mic + screenshot** turns (English + Telugu together). Regenerate report figures with `python scripts/generate_report_figures.py` then `python scripts/generate_report_pdf.py`.
 
 ## Colab notebooks (dedicated backends)
 
@@ -110,7 +110,7 @@ Two standalone notebooks live under `notebooks/`. **Do not flip backends inside 
 | **§5** | Perception — Silero VAD, Whisper ASR, CLIP triage |
 | **§5b** | Optional polish — MMS-TTS / emotion2vec / Qwen2.5-VL when free VRAM allows |
 | **§6** | Full scripted CareCall turn (hear → see → rails → act → reply) |
-| **§7** | **Interactive Gradio chat** — mic + wav, screenshot upload, dialect/sub-dialect, confirm, TTS gist (R2 / R5) |
+| **§7** | **Ask-anything Gradio** — text + mic + image in one turn; EN+Telugu code-mix; dialect/confirm (R2 / R5) |
 | **§8** | Rubric reinforcement checklist (R1–R8) |
 
 Offline D4 eval is **not** inside the notebooks — use `python scripts/run_offline_eval.py` locally.
@@ -129,7 +129,7 @@ Offline D4 eval is **not** inside the notebooks — use `python scripts/run_offl
 
 1. Runtime → **T4 GPU**  
 2. Set `LOAD_HEAVY = True` in §0  
-3. Run all through §6, then **§5b** (optional loads), then **§7** Gradio (mic + screenshot)  
+3. Run all through §6, then **§5b** (optional loads), then **§7** Gradio (Ask anything + mic + screenshot; EN+TE)  
 4. File → Download `.ipynb` **with outputs** (Ollama file = LMS D1)
 
 Ollama §1 (Taxila-style):

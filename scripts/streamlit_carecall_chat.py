@@ -73,7 +73,12 @@ def _sidebar() -> dict:
             st.session_state["perception_status"] = load_optional_perception()
             st.json(st.session_state["perception_status"])
 
-        language = st.selectbox("Language", ["te", "en", "auto"], index=0)
+        language = st.selectbox(
+            "Language",
+            ["en+te", "auto", "te", "en"],
+            index=0,
+            help="en+te = English + Telugu together (code-mix)",
+        )
         dialect_id = st.selectbox(
             "Dialect",
             list(DIALECT_CHOICES.keys()),
@@ -192,38 +197,49 @@ def main() -> None:
     cfg = _sidebar()
 
     st.markdown("### CareCall")
+    st.caption("Ask in English, Telugu, or both — mic + screenshot + text can go in the same turn.")
     _render_history()
 
-    # ChatGPT-style composer: + attach · Ask anything · mic
-    with st.container():
-        c_plus, c_ask, c_mic = st.columns([1, 6, 1])
-        with c_plus:
-            uploaded = st.file_uploader(
-                "+",
-                type=["png", "jpg", "jpeg", "webp", "wav", "mp3"],
-                label_visibility="collapsed",
-                key="composer_plus",
-            )
-            if uploaded is not None:
-                suffix = Path(uploaded.name).suffix.lower() or ".png"
-                path = save_bytes(uploaded.getvalue(), suffix)
-                if suffix in {".wav", ".mp3", ".m4a", ".ogg"}:
-                    st.session_state["pending_audio"] = path
-                else:
-                    st.session_state["pending_image"] = path
-        with c_mic:
-            audio_file = None
-            if hasattr(st, "audio_input"):
-                audio_file = st.audio_input("mic", label_visibility="collapsed", key="composer_mic")
+    # ChatGPT-style composer: + attach · Ask anything · mic (all combinable)
+    c_plus, c_mic = st.columns(2)
+    with c_plus:
+        uploaded = st.file_uploader(
+            "+ Attach screenshot or audio",
+            type=["png", "jpg", "jpeg", "webp", "wav", "mp3", "m4a", "ogg"],
+            key="composer_plus",
+        )
+        if uploaded is not None:
+            suffix = Path(uploaded.name).suffix.lower() or ".png"
+            path = save_bytes(uploaded.getvalue(), suffix)
+            if suffix in {".wav", ".mp3", ".m4a", ".ogg"}:
+                st.session_state["pending_audio"] = path
+            else:
+                st.session_state["pending_image"] = path
+    with c_mic:
+        if hasattr(st, "audio_input"):
+            audio_file = st.audio_input("Mic", key="composer_mic")
             if audio_file is not None:
                 st.session_state["pending_audio"] = save_bytes(audio_file.getvalue(), ".wav")
 
-    prompt = st.chat_input("Ask anything")
+    pending_bits = []
+    if st.session_state.get("pending_image"):
+        pending_bits.append("screenshot ready")
+    if st.session_state.get("pending_audio"):
+        pending_bits.append("voice ready")
+    if pending_bits:
+        st.info(" · ".join(pending_bits) + " — type below and send to combine")
+
+    prompt = st.chat_input("Ask anything (English + తెలుగు)…")
     audio_path = st.session_state.get("pending_audio")
     image_path = st.session_state.get("pending_image")
     if prompt is not None:
         _handle_turn(prompt.strip() or None, cfg, audio_path, image_path)
         st.session_state["pending_image"] = None
+        st.session_state["pending_audio"] = None
+    elif st.button("Send mic / image only", use_container_width=True):
+        _handle_turn(None, cfg, audio_path, image_path)
+        st.session_state["pending_image"] = None
+        st.session_state["pending_audio"] = None
 
 
 if __name__ == "__main__":

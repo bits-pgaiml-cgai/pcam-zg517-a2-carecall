@@ -143,11 +143,12 @@ def main() -> None:
             "Reply — spoken gist (MMS-TTS / gTTS) + on-screen JSON/table",
         ]
     )
-    p("Live multimodal chat (R2):")
+    p("Live multimodal chat (R2) — English + Telugu together:")
     bullets(
         [
-            "Colab: notebook §7 Gradio (mic + screenshot + dialects)",
-            "Local / Prayogashala: scripts/streamlit_carecall_chat.py or run_local_carecall.py --ui",
+            "Colab §7 Gradio: Ask anything text + mic + screenshot in one turn (code-mix OK)",
+            "Local / Prayogashala: streamlit_carecall_chat.py or run_local_carecall.py --ui",
+            "Language default en+te; Whisper auto-detects speech when language is auto/en+te",
         ]
     )
 

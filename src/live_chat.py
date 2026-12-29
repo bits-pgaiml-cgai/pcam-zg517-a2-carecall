@@ -115,15 +115,14 @@ def run_live_turn(
     confirm_writes: bool = False,
     has_prior_visual: bool = False,
 ) -> dict[str, Any]:
-    transcript_override = (text or "").strip() or None
-    if audio_path:
-        transcript_override = None
+    typed = (text or "").strip() or None
+    lang_pref = None if language in (None, "", "auto", "en+te", "te+en", "code_mix") else language
 
     turn = run_turn(
-        transcript=transcript_override,
+        transcript=typed,
         audio_path=audio_path,
         image_path=image_path,
-        language=None if language in (None, "", "auto") else language,
+        language=lang_pref,
         dialect_id=None if dialect_id in (None, "", "auto") else dialect_id,
         subdialect_id=None if subdialect_id in (None, "", "auto") else subdialect_id,
         vlm_description=None,
