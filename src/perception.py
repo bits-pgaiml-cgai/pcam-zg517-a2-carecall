@@ -251,16 +251,9 @@ def run_vad(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
     model = (_BUNDLE.models or {}).get("vad")
     if model is not None and audio_path is not None:
         try:
-            import torch
-            import torchaudio
             from silero_vad import get_speech_timestamps
 
-            wav, sr = torchaudio.load(str(audio_path))
-            if wav.shape[0] > 1:
-                wav = wav.mean(dim=0, keepdim=True)
-            if sr != SR:
-                wav = torchaudio.functional.resample(wav, sr, SR)
-            wav = wav.squeeze(0)
+            wav = _load_mono_16k(audio_path)
             spans = get_speech_timestamps(
                 wav, model, threshold=VAD_THRESHOLD, sampling_rate=SR, return_seconds=True
             )
@@ -276,6 +269,31 @@ def run_vad(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
             out["error"] = str(exc)
             return out
     return run_vad_stub(audio_path, duration_sec)
+
+
+def _load_mono_16k(audio_path: str | Path):
+    import torch
+
+    try:
+        import torchaudio
+
+        wav, sr = torchaudio.load(str(audio_path))
+        if wav.shape[0] > 1:
+            wav = wav.mean(dim=0, keepdim=True)
+        if sr != SR:
+            wav = torchaudio.functional.resample(wav, sr, SR)
+        return wav.squeeze(0)
+    except Exception:
+        import numpy as np
+        import soundfile as sf
+
+        data, sr = sf.read(str(audio_path), always_2d=True)
+        mono = data.mean(axis=1).astype(np.float32)
+        if sr != SR:
+            import librosa
+
+            mono = librosa.resample(mono, orig_sr=sr, target_sr=SR)
+        return torch.from_numpy(mono)
 
 
 def run_vad_stub(audio_path: str | Path | None, duration_sec: float = 2.4) -> dict:
