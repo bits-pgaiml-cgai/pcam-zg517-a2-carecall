@@ -401,20 +401,6 @@ Interactive REPL commands: `CONFIRM: …`, `/dialect <id>`, `/subdialect <id>`, 
 | `--audio` / `--image` | Optional media paths for interactive |
 | `--load-perception` | Load VAD/ASR/CLIP + optional heavy extras |
 
-### 7. Packaging + report (after eval)
-
-```powershell
-python scripts/export_architecture.py
-pip install reportlab
-python scripts/generate_report_figures.py
-python scripts/generate_report_pdf.py
-python scripts/generate_readme_docx.py
-python scripts/package_submission.py
-python -m pytest tests -q
-```
-
-LMS ZIP lands next to the repo as `MP2_V31_2025paml586.zip` (includes `README.docx`).
-
 ## Licence / ethics
 
 No real customer PII. Use synthetic screenshots, consented recordings, or public datasets (cite licences). Faces, names, phones, and account numbers are redacted in logs and screenshots.
