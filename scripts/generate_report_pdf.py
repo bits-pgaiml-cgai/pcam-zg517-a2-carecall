@@ -74,7 +74,10 @@ def build():
             "(CLIP triage → Qwen2.5-VL describe-then-answer) bridged into an open-weight LLM "
             "ReAct core with JSON tools; TTS for spoken gist. Extra mandatory: emotion2vec "
             "(lexicon fallback offline) drives escalate_to_human. Editable diagram: "
-            "docs/architecture.mmd and docs/ARCHITECTURE.md.",
+            "docs/architecture.mmd / docs/architecture.png and docs/ARCHITECTURE.md. "
+            "Notebook §8 adds a Gradio Copilot-style loop so VAD/ASR/CLIP run on live mic and "
+            "screenshot uploads in one conversation (R2), with dialect/sub-dialect controls "
+            "tied to phonetics and lexicon cues.",
             S["body"],
         )
     )
@@ -173,9 +176,21 @@ def build():
         )
     story.append(
         Paragraph(
-            "WER by language group (Andhra Telugu / English / code-mixed) and median time-to-first-audio "
-            "are measured on Colab after loading Whisper/TTS; offline stub run records task/repair/tool metrics.",
+            "Offline stub eval records task/repair/tool metrics with 95% CIs. "
+            "Live Colab §8 exercises Whisper ASR confidence, CLIP triage latency, and TTS gist "
+            "on mic/screenshot turns; dialect smoke covers Coastal Andhra, Telangana, Rayalaseema, "
+            "and North Andhra. WER-by-group and VLM accuracy can be logged from §8 traces during viva.",
             S["small"],
+        )
+    )
+    story.append(Paragraph("Interactive multimodal chat (§8)", S["h2"]))
+    story.append(
+        Paragraph(
+            "Both dedicated notebooks ship a Gradio UI: microphone or wav upload → Silero+Whisper; "
+            "image upload → CLIP (+ VLM when loaded); typed code-mix; dialect/sub-dialect dropdowns; "
+            "confirm gate for costly tools; TTS spoken gist. This closes the R2 gap where the scripted "
+            "§6 demo used transcript override only.",
+            S["body"],
         )
     )
 

@@ -118,7 +118,7 @@ cd pcam-zg517-a2-carecall
 
 | Path | Purpose |
 |------|---------|
-| `notebooks/` | **Dedicated backends:** `CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` (Ollama D1) and `CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` (HF 4-bit). |
+| `notebooks/` | **Dedicated backends:** `CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` (Ollama D1) and `CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` (HF 4-bit). Both include **§8 Gradio live chat** (mic + screenshot + Telugu dialects). |
 | `docs/ARCHITECTURE.md` | Architecture design + Mermaid source (D6) |
 | `src/` | Pipeline modules, tools, guardrails, emotion |
 | `data/` | Mock orders/tickets + sample inputs (no real PII) |

@@ -5,12 +5,12 @@ The Colab notebooks are **inline** and **standalone for §§0–6** (no git clon
 1. **Google Colab T4 — Run all**  
    - **Ollama D1 (graded):** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Ollama.ipynb` — Ollama-only (install/serve/pull)  
    - **Transformers companion:** `notebooks/CareCall_V31_EmotionAware_Helpdesk_Transformers.ipynb` — HF 4-bit only  
-   - Upload the `.ipynb`, Runtime → T4 GPU, set `LOAD_HEAVY = True` if you want Whisper/CLIP  
-   - Do **not** switch `LLM_BACKEND` across notebooks — each file is dedicated  
-   - Run all → download **with outputs** (D1 uses the Ollama notebook)  
-   - If T4 OOM: set `OLLAMA_MODEL = 'qwen2.5:3b'` or `load_tts=False`  
-   - File → Download `.ipynb` **with outputs** (D1)  
-   - Optional: `load_vlm=True` only if VRAM remains after Ollama  
+   - Upload the `.ipynb`, Runtime → T4 GPU, set `LOAD_HEAVY = True` (needed for live Whisper/CLIP in §8)  
+   - Do **not** switch backends across notebooks — each file is dedicated  
+   - Run §§0–6 for the scripted demo, then **§8 Interactive multimodal chat** (Gradio): mic + screenshot upload + dialect dropdowns  
+   - §8 is the R2 live perception loop (VAD→ASR + CLIP on uploads); use Confirm for ticket/escalate  
+   - File → Download `.ipynb` **with outputs** (D1 uses the Ollama notebook)  
+   - If T4 OOM: `OLLAMA_MODEL = 'qwen2.5:3b'` or skip TTS load  
 
    **Local Windows (no notebook):** install [Ollama](https://ollama.com), `ollama pull qwen2.5:7b`, then:
    ```powershell
