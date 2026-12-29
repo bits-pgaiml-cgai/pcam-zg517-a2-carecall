@@ -16,7 +16,11 @@ The Colab notebooks are **inline** and **standalone for §§0–6** (no git clon
    ```powershell
    python scripts/run_local_carecall.py
    python scripts/run_local_carecall.py --interactive
+   python scripts/run_local_carecall.py --ui
+   # or: streamlit run scripts/streamlit_carecall_chat.py
    ```
+   `--ui` opens the Streamlit Copilot chat (mic + screenshot + dialects/lexicon/phonetics) for **R2** locally.  
+   Sidebar: Load LLM, Load perception (optional VLM/TTS/emotion2vec), dialect/sub-dialect, Confirm gate.  
    Use `--skip-llm-load` for planner-only smoke tests.
 
 2. **Record demo video ≤5 minutes** (D3)  

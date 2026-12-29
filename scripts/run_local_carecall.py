@@ -4,13 +4,16 @@ Examples (from repo root):
   python scripts/run_local_carecall.py
   python scripts/run_local_carecall.py --backend ollama --model qwen2.5:7b
   python scripts/run_local_carecall.py --interactive
+  python scripts/run_local_carecall.py --ui
   python scripts/run_local_carecall.py --eval
+  streamlit run scripts/streamlit_carecall_chat.py
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -34,22 +37,9 @@ def _print_turn(label: str, turn) -> None:
 
 
 def _maybe_load_llm(backend: str, model: str, base_url: str) -> dict:
-    from src import config as cfg
-    from src.llm_core import load_llm, llm_status, set_llm_backend
+    from src.live_chat import ensure_llm
 
-    set_llm_backend(backend)
-    cfg.LLM_BACKEND = backend
-    if backend == "ollama":
-        cfg.OLLAMA_MODEL = model
-        cfg.OLLAMA_BASE_URL = base_url
-        status = load_llm(backend="ollama", ollama_base_url=base_url, ollama_model=model)
-    elif backend == "transformers":
-        status = load_llm(backend="transformers", model_id=model or None, load_in_4bit=True)
-    else:
-        status = {"ok": False, "error": f"unknown backend {backend}", "fallback": "planner"}
-    print("llm load:", status)
-    print("llm status:", llm_status())
-    return status
+    return ensure_llm(backend, model, base_url)
 
 
 def run_demo(*, confirm_second: bool = True) -> list:
@@ -119,14 +109,25 @@ def run_demo(*, confirm_second: bool = True) -> list:
     return turns
 
 
-def run_interactive() -> None:
-    from src.pipeline import run_turn
+def run_interactive(
+    *,
+    dialect_id: str = "auto",
+    subdialect_id: str = "auto",
+    language: str = "te",
+    audio_path: str | None = None,
+    image_path: str | None = None,
+) -> None:
+    from src.live_chat import DIALECT_CHOICES, SUBDIALECT_CHOICES, run_live_turn
 
-    print("CareCall local interactive. Empty line or 'quit' to exit.")
+    print("CareCall local interactive (text REPL). Empty line or 'quit' to exit.")
     print("Prefix with CONFIRM: to approve create_ticket / escalate_to_human.")
+    print("Commands: /dialect <id>  /subdialect <id>  /lang te|en|auto  /ui")
+    print("Dialects:", ", ".join(DIALECT_CHOICES))
+    print("Subdialects:", ", ".join(SUBDIALECT_CHOICES))
     sample = ROOT / "data" / "samples" / "payment_error_E402.png"
-    image_path = str(sample) if sample.exists() else None
-    vlm = "Step1: Error screenshot; order ORD-1001 may be visible."
+    if image_path is None and sample.exists():
+        image_path = str(sample)
+    has_prior = False
     while True:
         try:
             line = input("\nyou> ").strip()
@@ -135,21 +136,58 @@ def run_interactive() -> None:
             break
         if not line or line.lower() in {"q", "quit", "exit"}:
             break
+        if line.lower() == "/ui":
+            launch_streamlit()
+            return
+        if line.lower().startswith("/dialect "):
+            dialect_id = line.split(None, 1)[1].strip()
+            print("dialect_id=", dialect_id)
+            continue
+        if line.lower().startswith("/subdialect "):
+            subdialect_id = line.split(None, 1)[1].strip()
+            print("subdialect_id=", subdialect_id)
+            continue
+        if line.lower().startswith("/lang "):
+            language = line.split(None, 1)[1].strip()
+            print("language=", language)
+            continue
         confirm = False
         if line.upper().startswith("CONFIRM:"):
             confirm = True
             line = line.split(":", 1)[1].strip()
-        turn = run_turn(
-            transcript=line,
-            language=None,
+        payload = run_live_turn(
+            text=line,
+            audio_path=audio_path,
             image_path=image_path,
-            image_labels=["payment failed dialog", "app crash dialog"],
-            vlm_description=vlm,
-            asr_confidence=0.9,
-            blur_score=220.0,
+            language=language,
+            dialect_id=dialect_id,
+            subdialect_id=subdialect_id,
             confirm_writes=confirm,
+            has_prior_visual=has_prior,
         )
-        _print_turn("reply", turn)
+        if image_path:
+            has_prior = True
+        print("\n=== reply ===")
+        print("transcript:", payload.get("transcript"))
+        print("dialect:", payload.get("dialect"))
+        print("emotion:", payload.get("emotion"))
+        print("blocked:", payload.get("blocked"))
+        print("tools:", [c.get("tool") for c in (payload.get("tool_calls") or [])])
+        print("repairs:", payload.get("repairs"))
+        print("reply:", payload.get("reply_text"))
+        print("spoken:", payload.get("spoken_gist"))
+        if payload.get("tts_path"):
+            print("tts:", payload.get("tts_path"))
+
+
+def launch_streamlit() -> int:
+    app = ROOT / "scripts" / "streamlit_carecall_chat.py"
+    print("Launching Streamlit Copilot UI (R2):", app)
+    print("Mic + image upload + dialects/lexicon/phonetics + tools/rails.")
+    return subprocess.call(
+        [sys.executable, "-m", "streamlit", "run", str(app), "--server.headless", "true"],
+        cwd=str(ROOT),
+    )
 
 
 def main() -> int:
@@ -162,19 +200,50 @@ def main() -> int:
     )
     parser.add_argument("--model", default="qwen2.5:7b", help="Ollama tag or HF model id")
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
-    parser.add_argument("--interactive", action="store_true", help="REPL instead of fixed demo")
+    parser.add_argument("--interactive", action="store_true", help="Text REPL instead of fixed demo")
+    parser.add_argument(
+        "--ui",
+        action="store_true",
+        help="Launch Streamlit Copilot-style UI (mic + image + dialects) for R2",
+    )
     parser.add_argument("--eval", action="store_true", help="Also run offline eval suite")
     parser.add_argument("--skip-llm-load", action="store_true", help="Do not contact Ollama/HF")
+    parser.add_argument("--dialect", default="auto", help="Dialect id or auto")
+    parser.add_argument("--subdialect", default="auto", help="Sub-dialect id or auto")
+    parser.add_argument("--language", default="te", help="te | en | auto")
+    parser.add_argument("--audio", default=None, help="Optional wav path for interactive turn")
+    parser.add_argument("--image", default=None, help="Optional screenshot path")
+    parser.add_argument(
+        "--load-perception",
+        action="store_true",
+        help="Best-effort load VAD/ASR/CLIP + optional VLM/TTS/emotion2vec",
+    )
     args = parser.parse_args()
 
     print("ROOT", ROOT)
+
+    if args.ui:
+        return launch_streamlit()
+
     if args.backend != "planner" and not args.skip_llm_load:
-        _maybe_load_llm(args.backend, args.model, args.ollama_url)
+        info = _maybe_load_llm(args.backend, args.model, args.ollama_url)
+        print("llm load:", info)
     else:
         print("Using planner fallback (no LLM load).")
 
+    if args.load_perception:
+        from src.live_chat import load_optional_perception
+
+        print("perception:", load_optional_perception())
+
     if args.interactive:
-        run_interactive()
+        run_interactive(
+            dialect_id=args.dialect,
+            subdialect_id=args.subdialect,
+            language=args.language,
+            audio_path=args.audio,
+            image_path=args.image,
+        )
     else:
         run_demo()
 

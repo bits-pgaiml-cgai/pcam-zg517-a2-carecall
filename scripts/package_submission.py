@@ -38,6 +38,12 @@ INCLUDE = [
     "results/config_compare.json",
     "results/failure_cases.json",
     "MANUAL_TASKS.md",
+    "scripts/run_local_carecall.py",
+    "scripts/streamlit_carecall_chat.py",
+    "scripts/run_offline_eval.py",
+    "docs/report_figures/fig_s8_gradio_ui.png",
+    "docs/report_figures/fig_s8_perception_stack.png",
+    "docs/report_figures/fig_s8_live_turn_trace.png",
 ]
 
 

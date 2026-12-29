@@ -223,11 +223,13 @@ def build():
     story.append(Paragraph("Interactive multimodal chat (§7)", S["h2"]))
     story.append(
         Paragraph(
-            "Both dedicated notebooks ship a Gradio UI: microphone or wav upload → Silero+Whisper; "
+            "Both dedicated notebooks ship a Gradio UI (§7): microphone or wav upload → Silero+Whisper; "
             "image upload → CLIP (+ VLM when VRAM allows); typed code-mix; dialect/sub-dialect dropdowns; "
             "confirm gate for costly tools; TTS spoken gist. Optional polish cell loads MMS-TTS, "
             "emotion2vec, and Qwen2.5-VL-3B 4-bit only when free VRAM clears gates (~1 / 0.8 / 3.5 GB). "
-            "This closes the R2 gap where the scripted §6 demo used transcript override only.",
+            "Locally, `scripts/streamlit_carecall_chat.py` (or `run_local_carecall.py --ui`) provides the "
+            "same Copilot-style R2 loop with mic/camera/upload, lexicon/phonetics dialect controls, and "
+            "turn traces — closing the gap where the scripted §6 demo used transcript override only.",
             S["body"],
         )
     )

@@ -125,7 +125,8 @@ cd pcam-zg517-a2-carecall
 | `tests/` | Unit tests for schemas, rails, tools |
 | `results/` | Eval tables, attack suite, latency |
 | `logs/` | PII-redacted JSON turn traces (D4) |
-| `scripts/` | Bootstrap / packaging helpers |
+| `scripts/` | Bootstrap / packaging / **Streamlit live chat** (`streamlit_carecall_chat.py`) |
+| `src/live_chat.py` | Shared live-turn helpers (dialects, lexicon, phonetics, optional perception) |
 
 ## Deliverables (LMS ZIP)
 
@@ -141,9 +142,12 @@ cd Assignment-2\pcam-zg517-a2-carecall
 python scripts/run_local_carecall.py
 python scripts/run_local_carecall.py --backend ollama --model qwen2.5:7b
 python scripts/run_local_carecall.py --interactive
+python scripts/run_local_carecall.py --ui
+streamlit run scripts/streamlit_carecall_chat.py
 python scripts/run_local_carecall.py --skip-llm-load --eval
 ```
 
+`--ui` / Streamlit = Copilot-style **R2** loop: microphone or wav, screenshot/camera, chat history, Telugu dialect + sub-dialect controls (lexicon/phonetics cues), confirm gate, TTS gist, turn traces.  
 `--backend planner` / `--skip-llm-load` runs tools without contacting Ollama. Demo JSON → `results/local_carecall_demo.json`.
 
 ## Offline eval + packaging
