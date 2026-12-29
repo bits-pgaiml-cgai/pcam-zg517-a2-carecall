@@ -181,21 +181,33 @@ def load_perception_models(
             models["asr_error"] = str(exc)
 
     if load_clip:
-        # Prefer sentence-transformers path from CLIP Meera lab; fall back to transformers.
         try:
-            from sentence_transformers import SentenceTransformer
+            from transformers import CLIPModel, CLIPProcessor
+            import torch
 
-            models["clip_st"] = SentenceTransformer("clip-ViT-B-32")
-            models["clip_backend"] = "sentence_transformers"
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            models["clip_processor"] = CLIPProcessor.from_pretrained(MODEL_PLAN["clip"])
+            models["clip"] = CLIPModel.from_pretrained(MODEL_PLAN["clip"]).to(device).eval()
+            models["clip_backend"] = "transformers"
         except Exception:
             try:
-                from transformers import CLIPModel, CLIPProcessor
+                import clip as openai_clip
+                import torch
 
-                models["clip_processor"] = CLIPProcessor.from_pretrained(MODEL_PLAN["clip"])
-                models["clip"] = CLIPModel.from_pretrained(MODEL_PLAN["clip"])
-                models["clip_backend"] = "transformers"
-            except Exception as exc:  # noqa: BLE001
-                models["clip_error"] = str(exc)
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+                model, preprocess = openai_clip.load("ViT-B/32", device=device)
+                models["clip_openai"] = model
+                models["clip_preprocess"] = preprocess
+                models["clip_tokenize"] = openai_clip.tokenize
+                models["clip_backend"] = "openai_clip"
+            except Exception:
+                try:
+                    from sentence_transformers import SentenceTransformer
+
+                    models["clip_st"] = SentenceTransformer("clip-ViT-B-32")
+                    models["clip_backend"] = "sentence_transformers"
+                except Exception as exc:  # noqa: BLE001
+                    models["clip_error"] = str(exc)
 
     if load_tts:
         try:
@@ -423,6 +435,35 @@ def clip_triage(image_path: str | Path | None, *, labels_override: list[str] | N
             "gap": gap,
             "action": "route_to_vlm" if in_scope else "out_of_scope",
             "backend": MODEL_PLAN["clip"],
+            "latency_ms": (time.perf_counter() - t0) * 1000,
+        }
+
+    if models.get("clip_openai") is not None and image_path is not None:
+        from PIL import Image
+        import torch
+
+        model = models["clip_openai"]
+        preprocess = models["clip_preprocess"]
+        tokenize = models["clip_tokenize"]
+        device = next(model.parameters()).device
+        image = preprocess(Image.open(image_path).convert("RGB")).unsqueeze(0).to(device)
+        text = tokenize(prompts).to(device)
+        with torch.no_grad():
+            logits_per_image, _ = model(image, text)
+            probs = logits_per_image.softmax(dim=-1)[0]
+        best_i = int(probs.argmax())
+        ordered = sorted(enumerate(probs.tolist()), key=lambda x: -x[1])
+        gap = float(ordered[0][1] - ordered[1][1]) if len(ordered) > 1 else 1.0
+        best = prompts[best_i]
+        in_scope = best in CLIP_IN_SCOPE_PROMPTS
+        return {
+            "in_scope": in_scope,
+            "top_label": best,
+            "scores": {p: float(probs[i]) for i, p in enumerate(prompts)},
+            "prob": float(probs[best_i]),
+            "gap": gap,
+            "action": "route_to_vlm" if in_scope else "out_of_scope",
+            "backend": "openai-clip/ViT-B-32",
             "latency_ms": (time.perf_counter() - t0) * 1000,
         }
 
