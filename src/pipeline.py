@@ -195,7 +195,7 @@ def run_turn(
     emotion = infer_emotion(audio_path=audio_path, transcript=text)
     trace.emotion = emotion
 
-    order_id = _extract_order_id(text)
+    order_id = _extract_order_id(text) or _extract_order_id(trace.vlm_description)
     want_escalate = should_escalate(emotion["label"], emotion["score"]) or any(
         k in text.lower() for k in ("human", "agent", "హ్యూమన్", "ఏజెంట్")
     )

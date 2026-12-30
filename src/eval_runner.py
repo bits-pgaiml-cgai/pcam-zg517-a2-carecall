@@ -96,6 +96,14 @@ def run_test_set(path: str = "test_set.json") -> dict:
                 "n": len(subset),
                 "success": sum(1 for r in subset if r["ok"]) / len(subset),
             }
+    summary["by_dialect"] = {}
+    for did in ("coastal_andhra", "telangana", "rayalaseema", "north_andhra"):
+        subset = [r for r in rows if r.get("dialect_id") == did]
+        if subset:
+            summary["by_dialect"][did] = {
+                "n": len(subset),
+                "success": sum(1 for r in subset if r["ok"]) / len(subset),
+            }
     write_json("eval_summary.json", summary)
     write_json("eval_rows.json", rows)
     return summary

@@ -206,7 +206,9 @@ def load_optional_perception(
         load_vlm=False,
     )
     out["base"] = perception_status()
-    out["optional"] = load_optional_heavy(load_vlm=load_vlm, load_tts=load_tts)
+    out["optional"] = load_optional_heavy(
+        load_vlm=load_vlm, load_tts=load_tts, vlm_min_gb=4.8
+    )
     if load_emotion:
         out["emotion"] = load_emotion_model(min_free_vram_gb=0.8)
     else:

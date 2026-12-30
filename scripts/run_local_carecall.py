@@ -125,8 +125,6 @@ def run_interactive(
     print("Dialects:", ", ".join(DIALECT_CHOICES))
     print("Subdialects:", ", ".join(SUBDIALECT_CHOICES))
     sample = ROOT / "data" / "samples" / "payment_error_E402.png"
-    if image_path is None and sample.exists():
-        image_path = str(sample)
     has_prior = False
     while True:
         try:
@@ -155,17 +153,20 @@ def run_interactive(
         if line.upper().startswith("CONFIRM:"):
             confirm = True
             line = line.split(":", 1)[1].strip()
+        turn_image = image_path
+        if turn_image is None and sample.exists() and "ORD-1001" in line.upper():
+            turn_image = str(sample)
         payload = run_live_turn(
             text=line,
             audio_path=audio_path,
-            image_path=image_path,
+            image_path=turn_image,
             language=language,
             dialect_id=dialect_id,
             subdialect_id=subdialect_id,
             confirm_writes=confirm,
             has_prior_visual=has_prior,
         )
-        if image_path:
+        if turn_image:
             has_prior = True
         print("\n=== reply ===")
         print("transcript:", payload.get("transcript"))

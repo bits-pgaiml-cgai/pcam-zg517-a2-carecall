@@ -35,6 +35,7 @@ def _init_state() -> None:
     ss.setdefault("has_prior_visual", False)
     ss.setdefault("pending_image", None)
     ss.setdefault("pending_audio", None)
+    ss.setdefault("last_upload_id", None)
 
 
 def _normalize_messages(messages: list) -> list[dict]:
@@ -100,6 +101,7 @@ def _sidebar() -> dict:
             st.session_state["has_prior_visual"] = False
             st.session_state["pending_image"] = None
             st.session_state["pending_audio"] = None
+            st.session_state["last_upload_id"] = None
             st.rerun()
 
     return {
@@ -209,12 +211,15 @@ def main() -> None:
             key="composer_plus",
         )
         if uploaded is not None:
-            suffix = Path(uploaded.name).suffix.lower() or ".png"
-            path = save_bytes(uploaded.getvalue(), suffix)
-            if suffix in {".wav", ".mp3", ".m4a", ".ogg"}:
-                st.session_state["pending_audio"] = path
-            else:
-                st.session_state["pending_image"] = path
+            uid = f"{uploaded.name}:{uploaded.size}"
+            if st.session_state.get("last_upload_id") != uid:
+                st.session_state["last_upload_id"] = uid
+                suffix = Path(uploaded.name).suffix.lower() or ".png"
+                path = save_bytes(uploaded.getvalue(), suffix)
+                if suffix in {".wav", ".mp3", ".m4a", ".ogg"}:
+                    st.session_state["pending_audio"] = path
+                else:
+                    st.session_state["pending_image"] = path
     with c_mic:
         if hasattr(st, "audio_input"):
             audio_file = st.audio_input("Mic", key="composer_mic")

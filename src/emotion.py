@@ -100,16 +100,24 @@ def load_emotion_model(*, min_free_vram_gb: float | None = 0.8) -> dict:
 def infer_emotion(audio_path: str | None = None, transcript: str | None = None) -> dict:
     if _EMOTION_MODEL is not None and audio_path:
         try:
-            res = _EMOTION_MODEL.generate(audio_path, granularity="utterance")
-            # FunASR emotion2vec returns scores; map coarsely
+            res = _EMOTION_MODEL.generate(
+                audio_path, granularity="utterance", extract_embedding=False
+            )
             label = "neutral"
             score = 0.55
-            if isinstance(res, list) and res:
+            if isinstance(res, list) and res and isinstance(res[0], dict):
                 item = res[0]
-                if isinstance(item, dict):
-                    label = str(item.get("text") or item.get("label") or "neutral").split("/")[0].strip().lower()
+                labels = item.get("labels") or []
+                scores = item.get("scores") or []
+                if labels and scores:
+                    best_i = int(max(range(len(scores)), key=lambda i: scores[i]))
+                    label = str(labels[best_i]).split("/")[0].strip().lower()
+                    score = round(float(scores[best_i]), 3)
+                else:
+                    label = str(
+                        item.get("text") or item.get("label") or "neutral"
+                    ).split("/")[0].strip().lower()
                     score = float(item.get("score") or 0.6)
-            # normalize common names
             if "ang" in label:
                 label = "angry"
             elif "sad" in label:
