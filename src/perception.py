@@ -212,9 +212,11 @@ def load_perception_models(
     if load_tts:
         try:
             from transformers import AutoTokenizer, VitsModel
+            import torch
 
+            device = "cuda" if torch.cuda.is_available() else "cpu"
             for key, mid in (("tts_te", MODEL_PLAN["tts_te"]), ("tts_en", MODEL_PLAN["tts_en"])):
-                models[key] = VitsModel.from_pretrained(mid)
+                models[key] = VitsModel.from_pretrained(mid).to(device).eval()
                 models[f"{key}_tok"] = AutoTokenizer.from_pretrained(mid)
         except Exception as exc:  # noqa: BLE001
             models["tts_error"] = str(exc)
@@ -610,8 +612,10 @@ def synthesize_tts(
             tok = models[f"{key}_tok"]
             model = models[key]
             inputs = tok(spoken, return_tensors="pt")
+            device = next(model.parameters()).device
+            inputs = {k: v.to(device) for k, v in inputs.items()}
             with torch.no_grad():
-                wave = model(**inputs).waveform[0].cpu().numpy()
+                wave = model(**inputs).waveform[0].detach().cpu().numpy()
             path = Path(out_path) if out_path else Path("tts_out.wav")
             path.parent.mkdir(parents=True, exist_ok=True)
             wavfile.write(str(path), rate=model.config.sampling_rate, data=wave)
