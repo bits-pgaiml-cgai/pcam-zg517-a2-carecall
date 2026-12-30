@@ -53,7 +53,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.00200001522898674,
+      "latency_ms": 0.0024999972083605826,
       "audio_path": null
     },
     "clip": {
@@ -66,7 +66,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.0066999346017837524
+      "latency_ms": 0.005800000508315861
     },
     "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
     "tool_calls": [
@@ -93,7 +93,7 @@
       },
       {
         "type": "record",
-        "record_id": "TKT-BF8AE6E3"
+        "record_id": "TKT-97F23612"
       }
     ],
     "repairs": [],
@@ -159,7 +159,7 @@
               "type": "record",
               "record_id": "[ORDER_ID]"
             },
-            "latency_ms": 1.5920000150799751
+            "latency_ms": 2.537500004109461
           }
         },
         {
@@ -167,19 +167,19 @@
           "result": {
             "ok": true,
             "ticket": {
-              "ticket_id": "TKT-BF8AE6E3",
+              "ticket_id": "TKT-97F23612",
               "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
               "category": "payment",
               "order_id": "[ORDER_ID]",
               "urgency": "high",
-              "created_at": "2026-12-29T11:29:08.909858+00:00",
+              "created_at": "2026-12-30T04:01:04.762482+00:00",
               "status": "open"
             },
             "evidence": {
               "type": "record",
-              "record_id": "TKT-BF8AE6E3"
+              "record_id": "TKT-97F23612"
             },
-            "latency_ms": 4.305699956603348
+            "latency_ms": 7.702099996095058
           }
         }
       ],
@@ -194,28 +194,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.020000035874545574,
+      "latency_ms": 0.030499999411404133,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "ticket_id": "TKT-BF8AE6E3",
+          "ticket_id": "TKT-97F23612",
           "issue": "పేమెంట్ ఫెయిల్ అయింది [ORDER_ID]. స్థితి చెప్పండి.",
           "category": "payment",
           "order_id": "[ORDER_ID]",
           "urgency": "high",
-          "created_at": "2026-12-29T11:29:08.909858+00:00",
+          "created_at": "2026-12-30T04:01:04.762482+00:00",
           "status": "open"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.00200001522898674,
-      "asr": 0.001700012944638729,
-      "clip": 0.0066999346017837524,
-      "vlm": 0.002200016751885414
+      "vad": 0.0024999972083605826,
+      "asr": 0.0022000021999701858,
+      "clip": 0.005800000508315861,
+      "vlm": 0.0026000052457675338
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   },
@@ -275,7 +275,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.001999898813664913,
+      "latency_ms": 0.0022000021999701858,
       "audio_path": null
     },
     "clip": {
@@ -288,7 +288,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.005500041879713535
+      "latency_ms": 0.012399999832268804
     },
     "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
     "tool_calls": [
@@ -315,7 +315,7 @@
       },
       {
         "type": "record",
-        "record_id": "TKT-BFC4EEE1"
+        "record_id": "TKT-AF29DA58"
       }
     ],
     "repairs": [],
@@ -381,7 +381,7 @@
               "type": "record",
               "record_id": "[ORDER_ID]"
             },
-            "latency_ms": 1.3949999120086432
+            "latency_ms": 1.486799999838695
           }
         },
         {
@@ -389,19 +389,19 @@
           "result": {
             "ok": true,
             "ticket": {
-              "ticket_id": "TKT-BFC4EEE1",
+              "ticket_id": "TKT-AF29DA58",
               "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
               "category": "payment",
               "order_id": "[ORDER_ID]",
               "urgency": "high",
-              "created_at": "2026-12-29T11:29:08.920363+00:00",
+              "created_at": "2026-12-30T04:01:04.775195+00:00",
               "status": "open"
             },
             "evidence": {
               "type": "record",
-              "record_id": "TKT-BFC4EEE1"
+              "record_id": "TKT-AF29DA58"
             },
-            "latency_ms": 4.466900019906461
+            "latency_ms": 10.267099998600315
           }
         }
       ],
@@ -416,28 +416,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.022400054149329662,
+      "latency_ms": 0.05020000389777124,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "ticket_id": "TKT-BFC4EEE1",
+          "ticket_id": "TKT-AF29DA58",
           "issue": "పేమెంట్ ఫెయిల్ అయింది కదా [ORDER_ID]. స్టేటస్ చెప్పు.",
           "category": "payment",
           "order_id": "[ORDER_ID]",
           "urgency": "high",
-          "created_at": "2026-12-29T11:29:08.920363+00:00",
+          "created_at": "2026-12-30T04:01:04.775195+00:00",
           "status": "open"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.001999898813664913,
-      "asr": 0.001300009898841381,
-      "clip": 0.005500041879713535,
-      "vlm": 0.004100031219422817
+      "vad": 0.0022000021999701858,
+      "asr": 0.0020000006770715117,
+      "clip": 0.012399999832268804,
+      "vlm": 0.0039000005926936865
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నా…"
   },
@@ -521,7 +521,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.001600012183189392,
+      "latency_ms": 0.0023000029614195228,
       "audio_path": null
     },
     "clip": {
@@ -534,7 +534,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.006300047971308231
+      "latency_ms": 0.008199996955227107
     },
     "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
     "tool_calls": [
@@ -561,7 +561,7 @@
       },
       {
         "type": "record",
-        "record_id": "TKT-DF30D852"
+        "record_id": "TKT-D5C959AB"
       }
     ],
     "repairs": [],
@@ -627,7 +627,7 @@
               "type": "record",
               "record_id": "[ORDER_ID]"
             },
-            "latency_ms": 1.208700006827712
+            "latency_ms": 1.5739000009489246
           }
         },
         {
@@ -635,19 +635,19 @@
           "result": {
             "ok": true,
             "ticket": {
-              "ticket_id": "TKT-DF30D852",
+              "ticket_id": "TKT-D5C959AB",
               "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
               "category": "payment",
               "order_id": "[ORDER_ID]",
               "urgency": "high",
-              "created_at": "2026-12-29T11:29:08.928940+00:00",
+              "created_at": "2026-12-30T04:01:04.792526+00:00",
               "status": "open"
             },
             "evidence": {
               "type": "record",
-              "record_id": "TKT-DF30D852"
+              "record_id": "TKT-D5C959AB"
             },
-            "latency_ms": 5.406000069342554
+            "latency_ms": 10.489400003280025
           }
         }
       ],
@@ -662,28 +662,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.027499976567924023,
+      "latency_ms": 0.12520000018412247,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "ticket_id": "TKT-DF30D852",
+          "ticket_id": "TKT-D5C959AB",
           "issue": "రాయలసీమ నుంచి — [ORDER_ID] పేమెంట్ ఎర్రర్. స్థితి చెప్పండి.",
           "category": "payment",
           "order_id": "[ORDER_ID]",
           "urgency": "high",
-          "created_at": "2026-12-29T11:29:08.928940+00:00",
+          "created_at": "2026-12-30T04:01:04.792526+00:00",
           "status": "open"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.001600012183189392,
-      "asr": 0.001700012944638729,
-      "clip": 0.006300047971308231,
-      "vlm": 0.001300009898841381
+      "vad": 0.0023000029614195228,
+      "asr": 0.0020000006770715117,
+      "clip": 0.008199996955227107,
+      "vlm": 0.0012000018614344299
     },
     "ack": "స్క్రీన్‌షాట్ అందింది, పరిశీలిస్తున్నాను…"
   },
@@ -760,7 +760,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.002200016751885414,
+      "latency_ms": 0.0020000006770715117,
       "audio_path": null
     },
     "clip": {
@@ -773,7 +773,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.006400048732757568
+      "latency_ms": 0.006200003554113209
     },
     "vlm_description": "VLM not loaded. Provide description_override or load Qwen2.5-VL in Colab.",
     "tool_calls": [
@@ -800,7 +800,7 @@
       },
       {
         "type": "record",
-        "record_id": "TKT-37FACD9A"
+        "record_id": "TKT-8BC3A299"
       }
     ],
     "repairs": [],
@@ -866,7 +866,7 @@
               "type": "record",
               "record_id": "[ORDER_ID]"
             },
-            "latency_ms": 1.3825999340042472
+            "latency_ms": 2.2027000013622455
           }
         },
         {
@@ -874,19 +874,19 @@
           "result": {
             "ok": true,
             "ticket": {
-              "ticket_id": "TKT-37FACD9A",
+              "ticket_id": "TKT-8BC3A299",
               "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
               "category": "payment",
               "order_id": "[ORDER_ID]",
               "urgency": "high",
-              "created_at": "2026-12-29T11:29:08.938741+00:00",
+              "created_at": "2026-12-30T04:01:04.809083+00:00",
               "status": "open"
             },
             "evidence": {
               "type": "record",
-              "record_id": "TKT-37FACD9A"
+              "record_id": "TKT-8BC3A299"
             },
-            "latency_ms": 4.251000005751848
+            "latency_ms": 7.09169999754522
           }
         }
       ],
@@ -901,28 +901,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.0198000343516469,
+      "latency_ms": 0.0368999972124584,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "ticket_id": "TKT-37FACD9A",
+          "ticket_id": "TKT-8BC3A299",
           "issue": "విశాఖ / ఉత్తరాంధ్ర — [ORDER_ID] పేమెంట్ ఫెయిల్. స్థితి చెప్పండి.",
           "category": "payment",
           "order_id": "[ORDER_ID]",
           "urgency": "high",
-          "created_at": "2026-12-29T11:29:08.938741+00:00",
+          "created_at": "2026-12-30T04:01:04.809083+00:00",
           "status": "open"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.002200016751885414,
-      "asr": 0.001400010660290718,
-      "clip": 0.006400048732757568,
-      "vlm": 0.001400010660290718
+      "vad": 0.0020000006770715117,
+      "asr": 0.001500004145782441,
+      "clip": 0.006200003554113209,
+      "vlm": 0.0016999983927235007
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   }

@@ -70,7 +70,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.005600042641162872,
+      "latency_ms": 0.0036999990697950125,
       "audio_path": null
     },
     "clip": {
@@ -83,7 +83,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.0171000137925148
+      "latency_ms": 0.010399999155197293
     },
     "vlm_description": "Step1: Red dialog Payment failed code E-402; order ORD-1001 visible.",
     "tool_calls": [
@@ -169,7 +169,7 @@
               "type": "record",
               "record_id": "ORD-1001"
             },
-            "latency_ms": 5.210299976170063
+            "latency_ms": 3.349599995999597
           }
         },
         {
@@ -184,7 +184,7 @@
               "ticket_id": null
             },
             "guard": "confirmation",
-            "latency_ms": 0.10109995491802692
+            "latency_ms": 0.06839999696239829
           }
         }
       ],
@@ -199,15 +199,15 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.3369000041857362,
+      "latency_ms": 0.47229999472619966,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {},
     "latency_ms": {
-      "vad": 0.005600042641162872,
-      "asr": 0.004800036549568176,
-      "clip": 0.0171000137925148,
-      "vlm": 0.0032999087125062943
+      "vad": 0.0036999990697950125,
+      "asr": 0.0029000002541579306,
+      "clip": 0.010399999155197293,
+      "vlm": 0.0030000010156072676
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   },
@@ -276,7 +276,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.005400041118264198,
+      "latency_ms": 0.0033999967854470015,
       "audio_path": null
     },
     "clip": {
@@ -289,7 +289,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.013199984095990658
+      "latency_ms": 0.012399999832268804
     },
     "vlm_description": "Step1: Red dialog Payment failed code E-402; order ORD-1001 visible.",
     "tool_calls": [
@@ -315,7 +315,7 @@
       },
       {
         "type": "record",
-        "record_id": "ESC-5D577F39"
+        "record_id": "ESC-51220D0F"
       }
     ],
     "repairs": [],
@@ -379,7 +379,7 @@
               "type": "record",
               "record_id": "ORD-1001"
             },
-            "latency_ms": 2.545200055465102
+            "latency_ms": 2.0875999980489723
           }
         },
         {
@@ -387,19 +387,19 @@
           "result": {
             "ok": true,
             "escalation": {
-              "case_id": "ESC-5D577F39",
+              "case_id": "ESC-51220D0F",
               "reason": "అవును, హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి [ORDER_ID]",
               "emotion_label": "neutral",
               "emotion_score": 0.55,
               "ticket_id": null,
               "queue": "human_helpdesk",
-              "created_at": "2026-12-29T11:27:38.494137+00:00"
+              "created_at": "2026-12-30T04:01:06.305236+00:00"
             },
             "evidence": {
               "type": "record",
-              "record_id": "ESC-5D577F39"
+              "record_id": "ESC-51220D0F"
             },
-            "latency_ms": 1.4925000723451376
+            "latency_ms": 1.1221999957342632
           }
         }
       ],
@@ -414,28 +414,28 @@
       "model": "facebook/mms-tts-tel",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.033100019209086895,
+      "latency_ms": 0.04730000364361331,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
       "mode": "table",
       "rows": [
         {
-          "case_id": "ESC-5D577F39",
+          "case_id": "ESC-51220D0F",
           "reason": "అవును, హ్యూమన్ ఏజెంట్‌కి కనెక్ట్ చేయండి [ORDER_ID]",
           "emotion_label": "neutral",
           "emotion_score": 0.55,
           "ticket_id": null,
           "queue": "human_helpdesk",
-          "created_at": "2026-12-29T11:27:38.494137+00:00"
+          "created_at": "2026-12-30T04:01:06.305236+00:00"
         }
       ]
     },
     "latency_ms": {
-      "vad": 0.005400041118264198,
-      "asr": 0.003800028935074806,
-      "clip": 0.013199984095990658,
-      "vlm": 0.003700028173625469
+      "vad": 0.0033999967854470015,
+      "asr": 0.0025999979698099196,
+      "clip": 0.012399999832268804,
+      "vlm": 0.0027999994927085936
     },
     "ack": "స్క్రీన్‌షాట్ వచ్చింది, చూస్తున్నాను…"
   },
@@ -460,7 +460,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.002300017513334751,
+      "latency_ms": 0.0022000021999701858,
       "audio_path": null
     },
     "clip": {
@@ -473,7 +473,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.011699972674250603
+      "latency_ms": 0.010399999155197293
     },
     "vlm_description": "",
     "tool_calls": [],
@@ -489,14 +489,14 @@
       "model": "facebook/mms-tts-eng",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.026499968953430653,
+      "latency_ms": 0.02059999678749591,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {},
     "latency_ms": {
-      "vad": 0.002300017513334751,
-      "asr": 0.001700012944638729,
-      "clip": 0.011699972674250603
+      "vad": 0.0022000021999701858,
+      "asr": 0.0021000014385208488,
+      "clip": 0.010399999155197293
     },
     "ack": "Got your screenshot, checking…"
   },
@@ -521,7 +521,7 @@
       ],
       "has_speech": true,
       "backend": "silero_stub",
-      "latency_ms": 0.0037999125197529793,
+      "latency_ms": 0.0021999949240125716,
       "audio_path": null
     },
     "clip": {
@@ -534,7 +534,7 @@
       "gap": 0.2,
       "action": "route_to_vlm",
       "backend": "override",
-      "latency_ms": 0.01580000389367342
+      "latency_ms": 0.007800001185387373
     },
     "vlm_description": "",
     "tool_calls": [],
@@ -570,7 +570,7 @@
       "model": "facebook/mms-tts-eng",
       "audio_path": null,
       "backend": "pending_colab_load",
-      "latency_ms": 0.03490003291517496,
+      "latency_ms": 0.020899999071843922,
       "note": "Load facebook/mms-tts-tel or mms-tts-eng via load_perception_models(load_tts=True)."
     },
     "screen": {
@@ -585,9 +585,9 @@
       ]
     },
     "latency_ms": {
-      "vad": 0.0037999125197529793,
-      "asr": 0.002800021320581436,
-      "clip": 0.01580000389367342
+      "vad": 0.0021999949240125716,
+      "asr": 0.001800006430130452,
+      "clip": 0.007800001185387373
     },
     "ack": "Got your screenshot, checking…"
   }
