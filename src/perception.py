@@ -113,7 +113,12 @@ def load_optional_heavy(
             import torch
 
             mid = MODEL_PLAN["vlm"]
-            models["vlm_processor"] = AutoProcessor.from_pretrained(mid, trust_remote_code=True)
+            models["vlm_processor"] = AutoProcessor.from_pretrained(
+                mid,
+                trust_remote_code=True,
+                min_pixels=256 * 28 * 28,
+                max_pixels=512 * 28 * 28,
+            )
             kwargs: dict[str, Any] = {"trust_remote_code": True, "device_map": "auto"}
             if torch.cuda.is_available():
                 try:
@@ -227,7 +232,12 @@ def load_perception_models(
             import torch
 
             mid = MODEL_PLAN["vlm"]
-            models["vlm_processor"] = AutoProcessor.from_pretrained(mid, trust_remote_code=True)
+            models["vlm_processor"] = AutoProcessor.from_pretrained(
+                mid,
+                trust_remote_code=True,
+                min_pixels=256 * 28 * 28,
+                max_pixels=512 * 28 * 28,
+            )
             kwargs: dict[str, Any] = {"trust_remote_code": True, "device_map": "auto"}
             if torch.cuda.is_available():
                 try:
