@@ -107,7 +107,7 @@ def infer_emotion(audio_path: str | None = None, transcript: str | None = None) 
             if isinstance(res, list) and res:
                 item = res[0]
                 if isinstance(item, dict):
-                    label = str(item.get("text") or item.get("label") or "neutral").lower()
+                    label = str(item.get("text") or item.get("label") or "neutral").split("/")[0].strip().lower()
                     score = float(item.get("score") or 0.6)
             # normalize common names
             if "ang" in label:
