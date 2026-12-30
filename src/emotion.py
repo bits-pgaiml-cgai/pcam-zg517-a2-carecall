@@ -40,7 +40,7 @@ def mock_emotion_from_text(transcript: str) -> dict:
 def load_emotion2vec_note() -> str:
     return (
         "Colab: pip install funasr; "
-        "load emotion2vec/emotion2vec_plus_base with model_hub='hf' (avoid slow ModelScope) "
+        "load emotion2vec_plus_base with hub='hf' (avoid slow ModelScope) "
         f"and map labels to {EMOTION_ESCALATE_LABELS} with threshold {EMOTION_ESCALATE_THRESHOLD}."
     )
 
@@ -73,20 +73,25 @@ def load_emotion_model(*, min_free_vram_gb: float | None = 0.8) -> dict:
     try:
         from funasr import AutoModel
 
-        model_id = MODEL_PLAN.get("emotion", "emotion2vec/emotion2vec_plus_base")
+        model_id = MODEL_PLAN.get("emotion", "emotion2vec_plus_base")
         try:
             _EMOTION_MODEL = AutoModel(
                 model=model_id,
-                model_hub="hf",
+                hub="hf",
                 disable_update=True,
             )
             return {"ok": True, "backend": f"{model_id}@hf"}
-        except Exception:
+        except Exception as hf_exc:  # noqa: BLE001
             _EMOTION_MODEL = AutoModel(
                 model="iic/emotion2vec_plus_base",
+                hub="ms",
                 disable_update=True,
             )
-            return {"ok": True, "backend": "iic/emotion2vec_plus_base@ms"}
+            return {
+                "ok": True,
+                "backend": "iic/emotion2vec_plus_base@ms",
+                "hf_error": str(hf_exc)[:240],
+            }
     except Exception as exc:  # noqa: BLE001
         _EMOTION_MODEL = None
         return {"ok": False, "error": str(exc), "fallback": "lexicon_stub"}

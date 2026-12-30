@@ -47,7 +47,7 @@ MODEL_PLAN = {
     "vad": "silero_vad",
     "tts_en": "facebook/mms-tts-eng",
     "tts_te": "facebook/mms-tts-tel",
-    "emotion": "emotion2vec/emotion2vec_plus_base",
+    "emotion": "emotion2vec_plus_base",
     "translation_optional": "facebook/nllb-200-distilled-600M",
 }
 
