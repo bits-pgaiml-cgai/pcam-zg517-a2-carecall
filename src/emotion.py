@@ -1,4 +1,4 @@
-from src.config import EMOTION_ESCALATE_LABELS, EMOTION_ESCALATE_THRESHOLD
+from src.config import EMOTION_ESCALATE_LABELS, EMOTION_ESCALATE_THRESHOLD, MODEL_PLAN
 
 _EMOTION_MODEL = None
 
@@ -39,9 +39,9 @@ def mock_emotion_from_text(transcript: str) -> dict:
 
 def load_emotion2vec_note() -> str:
     return (
-        "Colab: pip install funasr modelscope; "
-        "load emotion2vec/emotion2vec_plus_base and map labels to "
-        f"{EMOTION_ESCALATE_LABELS} with threshold {EMOTION_ESCALATE_THRESHOLD}."
+        "Colab: pip install funasr; "
+        "load emotion2vec/emotion2vec_plus_base with model_hub='hf' (avoid slow ModelScope) "
+        f"and map labels to {EMOTION_ESCALATE_LABELS} with threshold {EMOTION_ESCALATE_THRESHOLD}."
     )
 
 
@@ -73,8 +73,20 @@ def load_emotion_model(*, min_free_vram_gb: float | None = 0.8) -> dict:
     try:
         from funasr import AutoModel
 
-        _EMOTION_MODEL = AutoModel(model="iic/emotion2vec_plus_base")
-        return {"ok": True, "backend": "emotion2vec_plus_base"}
+        model_id = MODEL_PLAN.get("emotion", "emotion2vec/emotion2vec_plus_base")
+        try:
+            _EMOTION_MODEL = AutoModel(
+                model=model_id,
+                model_hub="hf",
+                disable_update=True,
+            )
+            return {"ok": True, "backend": f"{model_id}@hf"}
+        except Exception:
+            _EMOTION_MODEL = AutoModel(
+                model="iic/emotion2vec_plus_base",
+                disable_update=True,
+            )
+            return {"ok": True, "backend": "iic/emotion2vec_plus_base@ms"}
     except Exception as exc:  # noqa: BLE001
         _EMOTION_MODEL = None
         return {"ok": False, "error": str(exc), "fallback": "lexicon_stub"}
