@@ -226,7 +226,7 @@ def build():
             "Both dedicated notebooks ship a Gradio UI (§7): microphone or wav upload → Silero+Whisper; "
             "image upload → CLIP (+ VLM when VRAM allows); typed code-mix; dialect/sub-dialect dropdowns; "
             "confirm gate for costly tools; TTS spoken gist. Optional polish cell loads MMS-TTS, "
-            "emotion2vec, and Qwen2.5-VL-3B 4-bit only when free VRAM clears gates (~1 / 0.8 / 3.5 GB). "
+            "emotion2vec, and Qwen2.5-VL-3B 4-bit only when free VRAM clears gates (~1 / 0.8 / 4.8 GB). "
             "Locally, `scripts/streamlit_carecall_chat.py` (or `run_local_carecall.py --ui`) provides the "
             "same Copilot-style R2 loop with mic/camera/upload, lexicon/phonetics dialect controls, and "
             "turn traces — closing the gap where the scripted §6 demo used transcript override only.",
@@ -285,7 +285,7 @@ def build():
     story.append(
         Paragraph(
             "Free Colab VRAM limits simultaneous 7B LLM + VLM; optional polish skips VLM when free "
-            "VRAM &lt; ~3.5 GB (common after Transformers 4-bit planner). Planner fallback used when LLM "
+            "VRAM &lt; ~4.8 GB (common after Transformers 4-bit planner). Planner fallback used when LLM "
             "weights unavailable. MMS-TTS has no district-specific Andhra voice. emotion2vec may "
             "need FunASR install; lexicon fallback used offline. District slang seeds are illustrative, "
             "not exhaustive. No real customer PII; RAVDESS optional for emotion bias probe.",

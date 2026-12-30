@@ -121,7 +121,7 @@ Offline D4 eval is **not** inside the notebooks — use `python scripts/run_offl
 |--|-----------------|------------------------|
 | LLM process | Separate `ollama serve` + pull | In-process HF 4-bit weights |
 | Typical VRAM for LLM | Outside notebook GPU budget | Shares T4 with perception |
-| §5b VLM headroom | Usually more free VRAM for VL-3B | May skip VLM if free &lt; ~3.5 GB |
+| §5b VLM headroom | Usually more free VRAM for VL-3B | May skip VLM if free &lt; ~4.8 GB |
 | CLIP path | Prefer `sentence-transformers` CLIP | Transformers CLIPModel/Processor fallback OK |
 | Submit as D1 | **Yes** (download `.ipynb` with outputs) | Optional companion evidence |
 

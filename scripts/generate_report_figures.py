@@ -76,7 +76,7 @@ def fig_perception_stack():
         "VRAM-aware polish",
         [
             ("Gate TTS", "load MMS-TTS if free ≥ ~1 GB"),
-            ("Gate VLM", "4-bit VL-3B if free ≥ ~3.5 GB"),
+            ("Gate VLM", "4-bit VL-3B if free ≥ ~4.8 GB"),
             ("Gate emotion", "emotion2vec if free ≥ ~0.8 GB"),
         ],
         accent="#9a3412",
